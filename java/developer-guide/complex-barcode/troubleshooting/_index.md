@@ -1,6 +1,6 @@
 ---
 title: "Troubleshoot Complex Barcodes"
-description: "Learn how to distinguish recognition failures, decoding failures, missing fields, and standard validation errors."
+description: "Learn how to diagnose complex barcode decoding failures, wrong decoder selection, missing fields, and standard validation errors."
 type: docs
 weight: 100
 url: /java/developer-guide/complex-barcode/troubleshooting/
@@ -8,93 +8,112 @@ url: /java/developer-guide/complex-barcode/troubleshooting/
 
 # Troubleshoot Complex Barcodes
 
-Complex barcode problems can occur at different stages: image recognition, standardized text decoding, required-field validation, or standard-specific range validation. Diagnosing the correct stage avoids misleading fixes.
+Complex barcode processing includes several independent stages. A barcode can be successfully recognized as a QR Code, Data Matrix, PDF417, or another symbology, while its payload still cannot be decoded as the expected complex barcode type.
+
+This article focuses only on issues specific to complex barcode processing: recognized symbology checks, complex codetext decoding, required-field validation, and standard-specific validation rules.
 
 The complete source code for this article is available on GitHub:
 
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/complex/troubleshooting/ComplexBarcodeTroubleshooting.java" target="_blank">View ComplexBarcodeTroubleshooting.java</a>
 
-## Barcode image is not recognized
+## Diagnose failures by stage
 
-A blank or damaged image produces no results:
+| Stage | Symptom | Typical cause |
+|---|---|---|
+| Barcode type check | Recognized `DecodeType` is not the expected symbology | The payload is encoded in a different barcode symbology than expected. |
+| Complex decoding | `tryDecode...()` returns `null` | The recognized text does not match the selected complex barcode format. |
+| Payload validation | `BarCodeException` is thrown during codetext construction | Required business fields are missing or invalid. |
+| Standard-specific validation | `BarCodeException` is thrown for a populated object | A field value violates a limit defined by the barcode specification. |
+
+## Verify the recognized barcode type
+
+Complex barcode decoding should begin with checking the recognized barcode symbology. For example, Swiss QR payments are encoded as QR Code symbols, while other complex formats may use another symbology.
+
+The following example generates a plain QR Code and recognizes it successfully. However, successful QR recognition does not mean that the payload is a Swiss QR payment payload:
 
 ```java
-BarCodeReader reader = new BarCodeReader(
-        outputPath,
-        DecodeType.ALL_SUPPORTED_TYPES
-);
+BarcodeGenerator generator = new BarcodeGenerator(EncodeTypes.QR, "NOT-A-SWISS-QR");
+String outputPath = ExampleAssist.pathCombine(FOLDER, "plain_qr_not_swiss.png");
+generator.save(outputPath, BarCodeImageFormat.PNG);
 
-BarCodeResult[] results =
-        reader.readBarCodes();
+BarCodeReader reader = new BarCodeReader(outputPath, DecodeType.ALL_SUPPORTED_TYPES);
+BarCodeResult[] results = reader.readBarCodes();
 
-Assert.assertEquals(results.length, 0);
+Assert.assertEquals(results.length, 1);
+Assert.assertEquals(results[0].getCodeType(), DecodeType.QR);
+Assert.assertNull(ComplexCodetextReader.tryDecodeSwissQR(results[0].getCodeText()));
 ```
 
-This is an image-recognition problem rather than a complex codetext problem. Check image quality, contrast, quiet zones, scaling, and the selected carrier type.
+This is a complex decoding failure, not a barcode recognition failure. The barcode was found, but its text does not follow the Swiss QR format.
 
-## Recognized text cannot be decoded
+## Decode using the matching complex decoder
 
-A carrier can be recognized while its text is invalid for the requested complex format:
+A valid complex barcode payload must be decoded with the matching `ComplexCodetextReader.tryDecode...()` method.
+
+For example, HIBC LIC codetext is valid complex barcode data, but it is not Swiss QR data:
 
 ```java
-String invalidCodetext =
-        "NOT-A-COMPLEX-BARCODE";
+HIBCLICCombinedCodetext hibcCodetext = createHIBCLICCodetext();
+String outputPath = ExampleAssist.pathCombine(FOLDER, "hibc_lic_for_decoder_check.png");
 
-Assert.assertNull(
-        ComplexCodetextReader.tryDecodeSwissQR(
-                invalidCodetext
-        )
-);
+ComplexBarcodeGenerator generator = new ComplexBarcodeGenerator(hibcCodetext);
+generator.save(outputPath, BarCodeImageFormat.PNG);
+
+BarCodeReader reader = new BarCodeReader(outputPath, DecodeType.HIBCQRLIC);
+BarCodeResult[] results = reader.readBarCodes();
+String recognizedText = results[0].getCodeText();
+
+Assert.assertNull(ComplexCodetextReader.tryDecodeSwissQR(recognizedText));
+Assert.assertNotNull(ComplexCodetextReader.tryDecodeHIBCLIC(recognizedText));
 ```
 
-The `tryDecode...` methods return `null` for unsupported data.
+Use a `null` result from a `tryDecode...()` method as a signal that the selected decoder does not match the payload or that the payload is not a supported instance of that complex barcode type.
 
-## Required fields are missing
+## Validation occurs before barcode generation
 
-Constructing codetext can raise `BarCodeException` when required data is absent:
+Complex barcode objects are validated when codetext is constructed. This allows applications to detect invalid business data before rendering an image.
 
 ```java
-SwissQRCodetext incomplete =
-        new SwissQRCodetext();
+SwissQRCodetext incompleteCodetext = new SwissQRCodetext();
 
 try {
-    incomplete.getConstructedCodetext();
+    incompleteCodetext.getConstructedCodetext();
+    Assert.fail("Expected BarCodeException for missing required Swiss QR fields.");
 } catch (BarCodeException exception) {
-    // Inspect the validation message.
+    Assert.assertTrue(exception.getMessage().contains("IBAN"));
 }
 ```
 
-For Swiss QR, a missing or invalid IBAN is one possible cause.
+For Swiss QR, a missing or invalid IBAN is one possible validation error.
 
-## Data violates a standard limit
+## Standard-specific limits are enforced
 
-The API validates standard-specific ranges before generation:
+Aspose.BarCode validates limits defined by a complex barcode specification instead of silently generating a non-compliant payload.
+
+The following example uses a Mailmark item identifier that exceeds the allowed maximum value:
 
 ```java
-MailmarkCodetext invalid =
-        new MailmarkCodetext();
+MailmarkCodetext invalidCodetext = new MailmarkCodetext();
+invalidCodetext.setFormat(1);
+invalidCodetext.setVersionID(1);
+invalidCodetext.setClass("1");
+invalidCodetext.setSupplychainID(99);
+invalidCodetext.setItemID(100_000_000);
+invalidCodetext.setDestinationPostCodePlusDPS("XY11     ");
 
-invalid.setItemID(100_000_000);
+try {
+    invalidCodetext.getConstructedCodetext();
+    Assert.fail("Expected BarCodeException for an out-of-range Mailmark item ID.");
+} catch (BarCodeException exception) {
+    Assert.assertTrue(exception.getMessage().contains("99999999"));
+}
 ```
-
-An out-of-range Mailmark item identifier causes `BarCodeException` during codetext construction.
-
-## Use a staged diagnostic workflow
-
-Check failures in this order:
-
-1. verify that the image exists and is readable;
-   2. recognize the carrier barcode;
-   3. confirm the recognized `DecodeType`;
-   4. inspect the recognized text;
-   5. call the matching complex decoder;
-   6. validate required decoded fields.
 
 ## Recommendations
 
-- Do not treat an empty recognition result as a decoding failure.
-  - Check for `null` from `tryDecode...` methods.
-  - Validate required fields before generation.
-  - Catch `BarCodeException` around codetext construction.
-  - Include standard-limit cases in automated tests.
-  - Log carrier type and recognized text when diagnosing failures.
+- Verify the recognized `DecodeType` before selecting a complex decoder.
+- Use the `tryDecode...()` method that matches the expected complex barcode format.
+- Treat `null` from `tryDecode...()` as a complex decoding failure, not as a barcode recognition failure.
+- Validate structured payloads before barcode generation.
+- Catch `BarCodeException` when constructing complex codetext objects.
+- Add automated tests for required fields and standard-specific limits.
