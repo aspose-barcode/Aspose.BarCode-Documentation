@@ -84,17 +84,17 @@ An out-of-range Mailmark item identifier causes `BarCodeException` during codete
 Check failures in this order:
 
 1. verify that the image exists and is readable;
-2. recognize the carrier barcode;
-3. confirm the recognized `DecodeType`;
-4. inspect the recognized text;
-5. call the matching complex decoder;
-6. validate required decoded fields.
+   2. recognize the carrier barcode;
+   3. confirm the recognized `DecodeType`;
+   4. inspect the recognized text;
+   5. call the matching complex decoder;
+   6. validate required decoded fields.
 
 ## Recommendations
 
 - Do not treat an empty recognition result as a decoding failure.
-- Check for `null` from `tryDecode...` methods.
-- Validate required fields before generation.
-- Catch `BarCodeException` around codetext construction.
-- Include standard-limit cases in automated tests.
-- Log carrier type and recognized text when diagnosing failures.
+  - Check for `null` from `tryDecode...` methods.
+  - Validate required fields before generation.
+  - Catch `BarCodeException` around codetext construction.
+  - Include standard-limit cases in automated tests.
+  - Log carrier type and recognized text when diagnosing failures.
