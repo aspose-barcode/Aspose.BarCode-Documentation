@@ -24,3 +24,4 @@ This section contains the following articles:
 - [MaxiCode Barcodes](supported_types/maxicode/)
 - [USA Driver ID Barcodes](supported_types/usa_driver_id/)
 - [Troubleshoot Complex Barcodes](troubleshooting/)
+-  [Complex Barcode API Overview](api_overview/)
