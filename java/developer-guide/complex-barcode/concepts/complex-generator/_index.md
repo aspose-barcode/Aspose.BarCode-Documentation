@@ -1,5 +1,5 @@
 ---
-title: "BarcodeGenerator vs ComplexBarcodeGenerator"
+title: "Using ComplexBarcodeGenerator"
 description: "Learn when to use BarcodeGenerator and when to use ComplexBarcodeGenerator for Complex Barcode standards."
 type: docs
 weight: 25
@@ -17,7 +17,7 @@ Use `BarcodeGenerator` when the application already has the exact text that must
 
 The complete source code for this article is available on GitHub:
 
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/complex/concepts/ComplexBarcodeGenerator.java" target="_blank">View ComplexBarcodeGenerator.java</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/complex/concepts/ComplexBarcodeGeneratorExample.java" target="_blank">View ComplexBarcodeGeneratorExample.java</a>
 
 ## Regular barcode generation
 
@@ -59,7 +59,7 @@ In this workflow, the application fills a structured Java object. Aspose.BarCode
 | `BarcodeGenerator` | Ready-to-encode string | Plain barcodes and custom application data |
 | `ComplexBarcodeGenerator` | Typed complex codetext object | Supported Complex Barcode standards |
 
-Both APIs can produce the same physical barcode if the final standardized payload is already known. However, only `ComplexBarcodeGenerator` lets the application work with a typed Complex Barcode object instead of manually building the standardized text.
+Both APIs can produce a barcode with the same encoded payload if the final standardized codetext is already known. However, only `ComplexBarcodeGenerator` lets the application work with a typed Complex Barcode object instead of manually building the standardized text.
 
 ## Encoding an already constructed payload
 
@@ -91,7 +91,7 @@ Use `ComplexBarcodeGenerator` when:
 - the barcode represents a supported Complex Barcode standard;
 - the application should work with typed business fields;
 - the standardized payload should be constructed by Aspose.BarCode;
-- the same data must later be decoded back into a typed object.
+- the encoded data may later need to be decoded back into a typed object.
 
 ## Complete workflow
 

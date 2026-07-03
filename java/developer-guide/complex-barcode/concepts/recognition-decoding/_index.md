@@ -17,7 +17,7 @@ These two steps are intentionally separate. `BarCodeReader` recognizes barcode s
 
 The complete source code for this article is available on GitHub:
 
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/complex/concepts/RecognitionDecoding.java" target="_blank">View RecognitionDecoding.java</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/complex/concepts/RecognitionVsDecoding.java" target="_blank">View RecognitionVsDecoding.java</a>
 
 ## Recognition reads the barcode symbol
 
