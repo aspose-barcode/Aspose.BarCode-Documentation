@@ -251,7 +251,7 @@ foreach (char val in secondMessage.ToCharArray())
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, firstMessage))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECIEncoding;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
     gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.UTF8;
     gen.Parameters.Barcode.QR.StructuredAppend.ParityByte = parity;
     gen.Parameters.Barcode.QR.StructuredAppend.TotalCount = 2;
@@ -270,7 +270,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, firstMessage)
 //generate second barcode
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, secondMessage)) { 
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECIEncoding;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
     gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.UTF8;
     gen.Parameters.Barcode.QR.StructuredAppend.ParityByte = parity;
     gen.Parameters.Barcode.QR.StructuredAppend.TotalCount = 2;

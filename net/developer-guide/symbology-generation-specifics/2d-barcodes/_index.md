@@ -22,7 +22,7 @@ The code sample below can be used to generate a *QR Code* barcode.
 
 {{< highlight csharp>}}
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "Aspose常に先を行く");
-gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECIEncoding;
+gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
 gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.UTF8;
 gen.Parameters.Barcode.XDimension.Pixels = 8;
 gen.Save($"{path}QrCode.png", BarCodeImageFormat.Png);
