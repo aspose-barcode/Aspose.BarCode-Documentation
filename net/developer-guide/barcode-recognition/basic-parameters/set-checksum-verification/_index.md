@@ -69,7 +69,7 @@ The following code sample illustrates the options of reading barcodes with optio
   
 {{< highlight csharp>}}
 //create barcode
-using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39Extended, "123456"))
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39FullASCII, "123456"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 2;
     gen.Parameters.Barcode.IsChecksumEnabled = EnableChecksum.Yes;
@@ -79,7 +79,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39Extended, "
 //read barcode image with ChecksumValidation.Default being set
 Console.WriteLine("ReadChecksumCode39:");
 Console.WriteLine("ChecksumValidation: Default");
-using (BarCodeReader read = new BarCodeReader($"{path}Code39.png", DecodeType.Code39Extended))
+using (BarCodeReader read = new BarCodeReader($"{path}Code39.png", DecodeType.Code39FullASCII))
 {
     read.BarcodeSettings.ChecksumValidation = ChecksumValidation.Default;
     foreach (BarCodeResult result in read.ReadBarCodes())
@@ -93,7 +93,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}Code39.png", DecodeType.Co
 
 //read barcode image with ChecksumValidation.On being set
 Console.WriteLine("ChecksumValidation: On");
-using (BarCodeReader read = new BarCodeReader($"{path}Code39.png", DecodeType.Code39Extended))
+using (BarCodeReader read = new BarCodeReader($"{path}Code39.png", DecodeType.Code39FullASCII))
 {
     read.BarcodeSettings.ChecksumValidation = ChecksumValidation.On;
     foreach (BarCodeResult result in read.ReadBarCodes())

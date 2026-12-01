@@ -58,7 +58,7 @@ Console.WriteLine("ReadQualityPresets:");
 //recognize image with HighPerformance
 Console.WriteLine("ReadQualityPresets: HighPerformance");
 using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality.png", DecodeType.Code128,
-    DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
+    DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
 {
     read.QualitySettings = QualitySettings.HighPerformance;
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
@@ -69,7 +69,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality
 //recognize image with NormalQuality
 Console.WriteLine("ReadQualityPresets: NormalQuality");
 using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality.png", DecodeType.Code128,
-    DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
+    DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
 {
     read.QualitySettings = QualitySettings.NormalQuality;
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
@@ -80,7 +80,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality
 //recognize image with HighQuality
 Console.WriteLine("ReadQualityPresets: HighQuality");
 using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality.png", DecodeType.Code128,
-    DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
+    DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
 {
     read.QualitySettings = QualitySettings.HighQuality;
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
@@ -91,7 +91,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality
 //recognize image with MaxQuality
 Console.WriteLine("ReadQualityPresets: MaxQuality");
 using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality.png", DecodeType.Code128,
-    DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
+    DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
 {
     read.QualitySettings = QualitySettings.MaxQuality;
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
@@ -104,7 +104,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality
 //Individual property overrides must be applied AFTER the preset assignment.
 Console.WriteLine("ReadQualityPresets: MaxQuality and Incorrect Barcodes");
 using (BarCodeReader read = new BarCodeReader($"{path}barcodes_different_quality.png", DecodeType.Code128,
-    DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
+    DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.Aztec))
 {
     read.QualitySettings = QualitySettings.MaxQuality;
     read.QualitySettings.AllowIncorrectBarcodes = true;  // override applied after preset
@@ -123,17 +123,17 @@ ReadQualityPresets: HighPerformance
 Barcodes read: 5
 Code128:Aspose Code 04
 Aztec:Aspose Regular
-Code39Extended:/YYAD25HL
 MicroQR:FV50CE
-Code39Extended:0058
+DataMatrix:D19-WQ9-F91046-0811
+Code39FullASCII:0058
 ReadQualityPresets: NormalQuality
 Barcodes read: 7
 Code128:Aspose Code 04
 Aztec:Aspose Regular
-Code39Extended:/YYAD25HL
+Code128:JJBEA129955634111200235
 MicroQR:FV50CE
 DataMatrix:D19-WQ9-F91046-0811
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 ReadQualityPresets: HighQuality
 Barcodes read: 10
@@ -145,7 +145,7 @@ Code128:JJBEA129955634111200235
 Code128:EASYAPANEXO
 MicroQR:FV50CE
 DataMatrix:D19-WQ9-F91046-0811
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 ReadQualityPresets: MaxQuality
 Barcodes read: 10
@@ -157,7 +157,7 @@ Code128:JJBEA129955634111200235
 Code128:EASYAPANEXO
 MicroQR:FV50CE
 DataMatrix:D19-WQ9-F91046-0811
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 ReadQualityPresets: MaxQuality and Incorrect Barcodes
 Barcodes read: 12
@@ -171,7 +171,7 @@ MicroQR:FV50CE
 QR:Aspose QR
 DataMatrix:D19-WQ9-F91046-0811
 Pdf417:Aspose Pdf417
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 ```
 

@@ -24,7 +24,7 @@ The following code snippet shows how to set the barcode reading source as a file
 
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png", DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadFromFile:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
@@ -39,7 +39,7 @@ using (BarCodeReader reader = new BarCodeReader())
 {
     //set path to image
     reader.SetBarCodeImage($"{path}multiple_codes.png");
-    reader.BarCodeReadType = new MultiDecodeType(DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR, DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC);
+    reader.BarCodeReadType = new MultiDecodeType(DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR, DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC);
     Console.WriteLine("ReadSetBarCodeImageFromFile:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
         Console.WriteLine($"{result.CodeTypeName}:{result.CodeText}");
@@ -52,7 +52,7 @@ In ***Aspose.BarCode for .NET***, it is possible to get a barcode image for read
 {{< highlight csharp>}}
 using (Bitmap bmp = new Bitmap($"{path}multiple_codes.png"))
 using (BarCodeReader reader = new BarCodeReader(bmp, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadFromBitmap:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
@@ -68,7 +68,7 @@ The following code snippet explains how to set a source stream for barcode recog
 {{< highlight csharp>}}
 using (Stream stream = new FileStream($"{path}multiple_codes.png", FileMode.Open, FileAccess.Read))
 using (BarCodeReader reader = new BarCodeReader(stream, DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadFromStream:");
     foreach (BarCodeResult result in reader.ReadBarCodes())

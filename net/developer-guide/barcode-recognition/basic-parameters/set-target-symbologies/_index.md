@@ -23,7 +23,7 @@ The following code snippet demonstrates how to set target symbologies (*Code 39*
   
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png",
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadDecodeTypeList:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
@@ -39,7 +39,7 @@ The following code sample explains how to define target symbologies for barcode 
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png"))
 {
-    reader.BarCodeReadType = new MultiDecodeType(DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC);
+    reader.BarCodeReadType = new MultiDecodeType(DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC);
     Console.WriteLine("ReadMultiDecodeType:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
         Console.WriteLine($"{result.CodeTypeName}:{result.CodeText}");
