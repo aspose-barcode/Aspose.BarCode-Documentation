@@ -203,7 +203,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1CompositeBar, 
 - punctuation symbols (!\"%&'()*+,-./:;<=>?_);
 - space symbol ( )
 
-All symbols can be used freely in [non GS1 encoding mode](https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/isallowonlygs1encoding/) or according *GS1 rules*, where it is allowed in *GS1 Application Identifier*.
+All symbols can be used freely in [non GS1 encoding mode](https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/allowonlygs1encoding/) or according *GS1 rules*, where it is allowed in *GS1 Application Identifier*.
 
 In the following list we give more detail about every *2D component*.
 - **CC_A** - is *2D* component, based on [MicroPDF417](/barcode/net/pdf417-barcodes/#micro-pdf417)-like symbology. Can encode up to 56 digits or any [ISO/IEC 646](https://www.iso.org/standard/4777.html) symbols with variable length. Can be used with any *1D linear component*.
@@ -252,7 +252,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1CompositeBar, 
 }
 ```
 ## **2D Component in non GS1 Mode**
-Sometimes we need to encode *non GS1* data in *2D* component. For this you can use property [IsAllowOnlyGS1Encoding](https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/isallowonlygs1encoding/).
+Sometimes we need to encode *non GS1* data in *2D* component. For this you can use property [AllowOnlyGS1Encoding](https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/allowonlygs1encoding/).
 <p align="center"><img src="GS1Composite2D_NotGS1TwoDSupplement.png"></p>
 
 ``` csharp
@@ -270,7 +270,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1CompositeBar, 
 ```
 ## **Encode Special Modes for 2D component**
 2D component data can be encoded in three modes with different compaction ability:
-- *Mode 0* - general-purpose data compaction which can be used to encode any [GS1 Application Identifier]( https://www.gs1.org/standards/barcodes/application-identifiers) or [non GS1 data]( https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/isallowonlygs1encoding/) with [ISO/IEC 646](https://www.iso.org/standard/4777.html) charset;
+- *Mode 0* - general-purpose data compaction which can be used to encode any [GS1 Application Identifier]( https://www.gs1.org/standards/barcodes/application-identifiers) or [non GS1 data]( https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1compositebarparameters/allowonlygs1encoding/) with [ISO/IEC 646](https://www.iso.org/standard/4777.html) charset;
 - *Mode 10* which can be used to encode data with GS1 AI *11*, *17* and *10* with maximal compaction;
 - *Mode 11* which can be used to encode data with GS1 AI *90* with maximal compaction.
 

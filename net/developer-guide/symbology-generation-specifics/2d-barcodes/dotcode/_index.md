@@ -57,7 +57,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DotCode, "Aspose"
 ```
 
 ## **Set Encoding Mode**
-The barcode library supports different encoding modes to generate DotCode barcodes. The required mode can be selected by setting the [*DotCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeparameters/dotcodeencodemode/) property of class [*DotCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeparameters/). The possible values are defined in the [*DotCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeencodemode/) enumeration. These modes are briefly described below:
+The barcode library supports different encoding modes to generate DotCode barcodes. The required mode can be selected by setting the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeparameters/encodemode/) property of class [*DotCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeparameters/). The possible values are defined in the [*DotCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/dotcodeencodemode/) enumeration. These modes are briefly described below:
 
 - *Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value. 
 - *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
