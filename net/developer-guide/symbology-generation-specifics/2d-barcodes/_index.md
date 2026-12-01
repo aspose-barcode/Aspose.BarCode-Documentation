@@ -77,8 +77,7 @@ The *Micro QR Code* symbology provides large data density; however, it has a squ
 The following code snippet illustrates how to generate a *Micro QR Code*.
   
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "Åspóse.Barcóde©");
-gen.Parameters.Barcode.QR.QrEncodeType = QREncodeType.ForceMicroQR;
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MicroQR, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.XDimension.Pixels = 8;
 gen.Save($"{path}MicroQR.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
