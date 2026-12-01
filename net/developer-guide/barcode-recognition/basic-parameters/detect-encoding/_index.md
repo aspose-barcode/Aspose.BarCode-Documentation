@@ -17,10 +17,10 @@ In ***Aspose.BarCode for .NET***, there is a special parameter called [*DetectEn
 The following code snippet shows how to automatically decode barcodes with UTF8 and UTF16 Unicode encodings (a sample *QR Code* barcode image shown below has been considered). 
 
 {{< highlight csharp>}}
-using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "بالقمة Aspose"))
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.QR.CodeTextEncoding = Encoding.UTF8;
+    gen.SetCodeText("بالقمة Aspose", Encoding.UTF8, false);
     gen.Save($"{path}QRDetectEncoding.png", BarCodeImageFormat.Png);
 }
 
