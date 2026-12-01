@@ -74,27 +74,31 @@ using (BarCodeReader read = new BarCodeReader($"{path}ExtCodeBytes.png", DecodeT
 <p align="center"><img src="extcodebytes.png"></p>
 
 ## **Decode Barcode Data in Unicode Format**
-In cases when the barcode data is encoded using a particular Unicode encoding, it can be read by calling the [*GetCodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcoderesult/methods/getcodetext) method and specifying the required encoding.  
+In cases when the barcode data is encoded using a particular Unicode encoding, it can be read by calling the [*GetCodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcoderesult/methods/getcodetext) method and specifying the required encoding. Before reading, set the [*DetectEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodesettings/properties/detectencoding) property to *false*, so that the reader does not detect the encoding automatically.  
   
 The following code snippet shows how to get the data encoded in UTF8 as a result of reading a sample *Data Matrix* barcode given below.
    
 {{< highlight csharp>}}
 //create encoded Unicode codetext
-using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Aspose常に先を行く"))
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.DataMatrix.CodeTextEncoding = Encoding.UTF8;
+    gen.SetCodeText("Aspose常に先を行く", Encoding.UTF8, false);
     gen.Save($"{path}ExtUnicodeCodeText.png", BarCodeImageFormat.Png);
 }
 
 //try to recognize Unicode codetext
 Console.WriteLine("ReadExtUnicodeCodeText:");
 using (BarCodeReader read = new BarCodeReader($"{path}ExtUnicodeCodeText.png", DecodeType.DataMatrix))
+{
+    //disable automatic encoding detection
+    read.BarcodeSettings.DetectEncoding = false;
     foreach (BarCodeResult result in read.ReadBarCodes())
     {
         Console.WriteLine($"CodeTypeName:{result.CodeTypeName}");
         Console.WriteLine($"GetCodeText:{result.GetCodeText(Encoding.UTF8)}");
     }
+}
 {{< /highlight >}}
 
 <p align="center"><img src="extunicodecodetext.png"></p>
