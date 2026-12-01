@@ -156,7 +156,7 @@ catch (Exception e)
 {{< /highlight >}}
 
 ### **Short Bar Height Settings**
-In general, **2-state** barcodes are composed of long and short bars so that the latter is usually defined as the half-length of the former. In ***Aspose.BarCode for .NET***, it is possible to customize the height of short bars manually by initializing the [*PostalShortBarHeight*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/postalparameters/properties/postalshortbarheight) property of class [*PostalParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/postalparameters).  
+In general, **2-state** barcodes are composed of long and short bars so that the latter is usually defined as the half-length of the former. In ***Aspose.BarCode for .NET***, it is possible to customize the height of short bars manually by initializing the [*ShortBarHeight*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/postalparameters/properties/shortbarheight) property of class [*PostalParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/postalparameters).  
   
 Sample barcode labels demonstrated below have been generated with different short bar settings.
   
@@ -247,7 +247,7 @@ gen.Save($"{path}PostalOneCodeBarcode31Digits.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
 
 ### **Australia Post Symbology**
-In the *Australia Post* symbology, input messages include specific 2-digit format control code (FCC) fields and 8-digit sorting code (SC) fields. FCC fields are used to indicate one of three available barcode types with different fixed lengths: 37, 52, or 67 bars. Depending on FCC, barcodes may contain a customer information (CI) field that identifies one of the encoding types that support numerical or alphanumeric symbols. They are predefined in the [*AustralianPostEncodingTable*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/australianpostparameters/properties/australianpostencodingtable) property. Customer information can occupy 16 bars in 52-length barcodes or 31 bars in 67-length ones. The *Australia Post* standard contains a checksum and information used for Reed-Solomon data recovery.  
+In the *Australia Post* symbology, input messages include specific 2-digit format control code (FCC) fields and 8-digit sorting code (SC) fields. FCC fields are used to indicate one of three available barcode types with different fixed lengths: 37, 52, or 67 bars. Depending on FCC, barcodes may contain a customer information (CI) field that identifies one of the encoding types that support numerical or alphanumeric symbols. They are predefined in the [*EncodingTable*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/australianpostparameters/properties/encodingtable) property. Customer information can occupy 16 bars in 52-length barcodes or 31 bars in 67-length ones. The *Australia Post* standard contains a checksum and information used for Reed-Solomon data recovery.  
   
 Input messages can be defined using one of the following formats specified in the table below.  
   
@@ -257,7 +257,7 @@ Input messages can be defined using one of the following formats specified in th
 |59|8 digits|16 bars|
 |62|8 digits|31 bars|
   
-The value of the FCC field can be defined using the [*AustralianPostEncodingTable*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/australianpostparameters/properties/australianpostencodingtable) property that needs to be initialized with one of the values from the [*CustomerInformationInterpretingType*](https://reference.aspose.com/barcode/net/aspose.barcode/customerinformationinterpretingtype) enumeration (as represented in the table below).
+The value of the FCC field can be defined using the [*EncodingTable*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/australianpostparameters/properties/encodingtable) property that needs to be initialized with one of the values from the [*CustomerInformationInterpretingType*](https://reference.aspose.com/barcode/net/aspose.barcode/customerinformationinterpretingtype) enumeration (as represented in the table below).
   
 |Australia Post Encoding Table|Supported Symbols|
 | :-: |---|

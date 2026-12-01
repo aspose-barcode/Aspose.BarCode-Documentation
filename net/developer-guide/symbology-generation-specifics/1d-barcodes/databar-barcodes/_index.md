@@ -96,7 +96,7 @@ gen.Save($"{path}DatabarCols6Rows10.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
   
 ## **Compatibility with GS1 Components**
-Given that *DataBar Expanded* and *DataBar Expanded Stacked* symbologies, in theory, allow encoding any text, it may be required to ensure that encoded information is fully compatible with GS1 standards. To enable such controls, class [*DataBarParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/databarparameters) provides the [*IsAllowOnlyGS1Encoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/databarparameters/properties/isallowonlygs1encoding) property that is aimed to verify the compatibility of the input barcode text with GS Application Identifiers and throws an exception in case of any mismatch. In addition, this property can be used to check the validity of input GTIN values for other *DataBar* standards.     
+Given that *DataBar Expanded* and *DataBar Expanded Stacked* symbologies, in theory, allow encoding any text, it may be required to ensure that encoded information is fully compatible with GS1 standards. To enable such controls, class [*DataBarParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/databarparameters) provides the [*AllowOnlyGS1Encoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/databarparameters/properties/allowonlygs1encoding) property that is aimed to verify the compatibility of the input barcode text with GS Application Identifiers and throws an exception in case of any mismatch. In addition, this property can be used to check the validity of input GTIN values for other *DataBar* standards.     
   
 *DataBar Expanded* barcode image examples provided below have been created using the GS1 compatible and alternate encodings.
   
@@ -104,7 +104,7 @@ Given that *DataBar Expanded* and *DataBar Expanded Stacked* symbologies, in the
 | :-: | :-: | :-: |
 | |<img src="databargs1rightencoding.png">|<img src="databargs1variableencoding.png">|
   
-The following code snippet explains how to enable the verification of compatibility with GS1 standards for *DataBar Expanded* barcodes. In case when the *IsAllowOnlyGS1Encoding* is set, and the used encoding does not match GS1 standards, the following exception is thrown: "*Exception: Wrong GS1 Application Identifiers format*".  
+The following code snippet explains how to enable the verification of compatibility with GS1 standards for *DataBar Expanded* barcodes. In case when the *AllowOnlyGS1Encoding* is set, and the used encoding does not match GS1 standards, the following exception is thrown: "*Exception: Wrong GS1 Application Identifiers format*".  
   
 {{< highlight csharp>}}
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpanded, "");

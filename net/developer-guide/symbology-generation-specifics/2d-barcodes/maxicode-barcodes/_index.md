@@ -18,7 +18,7 @@ The available size of information to be encoded (data capacity) depends on the i
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
 ## **MaxiCode Mode Settings**
-In ***Aspose.BarCode for .NET***, developers can set different generation modes to create *MaxiCode* barcodes using the [*MaxiCodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/maxicodemode) property of class [*MaxiCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters). The following data modes are supported: 
+In ***Aspose.BarCode for .NET***, developers can set different generation modes to create *MaxiCode* barcodes using the [*Mode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/mode) property of class [*MaxiCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters). The following data modes are supported: 
 - *Modes 2 and 3* - special industrial standards that are used in the transportation industry to store the information about shipping along with additional data
 - *Modes 4 and 5* - can store arbitrary text information or byte streams and differ from each other only by the number of codewords for error correction and potential data capacity
 - *Mode 6* - is the same as *Mode 4*, but the barcode information is used to set up hardware readers
@@ -95,7 +95,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MaxiCode, "Åspó
 
 
 ## **Encoding Mode Settings**
-The barcode library supports different encoding modes to generate *MaxiCode* barcodes. The required mode can be selected by setting the [*MaxiCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/maxicodeencodemode) property of class [*MaxiCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters). The possible values are defined in the [*MaxiCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeencodemode/) enumeration. These modes are briefly described below:
+The barcode library supports different encoding modes to generate *MaxiCode* barcodes. The required mode can be selected by setting the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/encodemode) property of class [*MaxiCodeParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters). The possible values are defined in the [*MaxiCodeEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeencodemode/) enumeration. These modes are briefly described below:
 
 - *Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value. 
 - *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
@@ -196,8 +196,8 @@ gen.Save($"{path}MaxiCodeAspectRatio0.5.png", BarCodeImageFormat.Png);
 
 ## **Structured Append**
 The structured append mode is a special generation regime that allows combining up to eight MaxiCode barcodes. To use this mode, it is necessary to initialize the following properties:
--	[*MaxiCodeStructuredAppendModeBarcodesCount*]( https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/maxicodestructuredappendmodebarcodescount/) – is used to set the number of MaxiCode barcodes to be generated (from 2 to 8)
--	[*MaxiCodeStructuredAppendModeBarcodeId*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/maxicodestructuredappendmodebarcodeid/) – sets the position of the barcode in the sequence
+-	[*StructuredAppendModeBarcodesCount*]( https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/structuredappendmodebarcodescount/) – is used to set the number of MaxiCode barcodes to be generated (from 2 to 8)
+-	[*StructuredAppendModeBarcodeId*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/maxicodeparameters/structuredappendmodebarcodeid/) – sets the position of the barcode in the sequence
 
 
 <p align="center"><img src="maxicodestructuredappendmode.png" width="20%" height="20%"></p>

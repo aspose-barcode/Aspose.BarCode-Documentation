@@ -49,7 +49,7 @@ gen.Save($"{path}Pdf417Basic.png", BarCodeImageFormat.Png);
 ### **Compact PDF417**
 <a name="compactpdf417"></a>
 
-The specification of *Compact PDF417* is similar to those of *Basic PDF417* and *Macro PDF417*; however, the right-side metainformation column and the right-side stop pattern are removed to save space for small-sized barcodes. Due to the absence of metainformation redundancy, it has difficulties with low-quality barcode image recognition. To set the *Compact PDF417* generation mode in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*Pdf417Truncate*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417truncate) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters).
+The specification of *Compact PDF417* is similar to those of *Basic PDF417* and *Macro PDF417*; however, the right-side metainformation column and the right-side stop pattern are removed to save space for small-sized barcodes. Due to the absence of metainformation redundancy, it has difficulties with low-quality barcode image recognition. To set the *Compact PDF417* generation mode in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*Truncate*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/truncate) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters).
 
 <p align="center"><img src="compactpdf417basic.png"></p>
 
@@ -178,7 +178,7 @@ gen.Save($"{path}MicroPdf417AspectRatio5.png", BarCodeImageFormat.Png);
 
 ## **PDF417 Encoding Modes**
 
-The barcode library supports different encoding modes to generate *Pdf417* barcodes. The required mode can be selected by setting the [*Pdf417EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417encodemode) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters). The possible values are defined in the [*Pdf417EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417encodemode/) enumeration. These modes are briefly described below:
+The barcode library supports different encoding modes to generate *Pdf417* barcodes. The required mode can be selected by setting the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/encodemode) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters). The possible values are defined in the [*Pdf417EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417encodemode/) enumeration. These modes are briefly described below:
 
 - *Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value. 
 - *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
@@ -186,7 +186,7 @@ The barcode library supports different encoding modes to generate *Pdf417* barco
 - *Extended*. The *Extended* mode provides flexible encoding controls and allows for manually specifying the required encoding for a part of Codetext.
 
 ### **Encoding Mode *Auto***
-In Auto mode, the CodeText is encoded with maximum data compactness. Unicode characters are re-encoded using the encoding specified in the [*Pdf417ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*Pdf417ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026"). The following code sample shows how to generate Pdf417 barcode in the *Auto* mode.    
+In Auto mode, the CodeText is encoded with maximum data compactness. Unicode characters are re-encoded using the encoding specified in the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026"). The following code sample shows how to generate Pdf417 barcode in the *Auto* mode.    
 
 <p align="center"><img src="pdf417encodemodeauto.png" width="20%" height="20%"></p>
 
@@ -216,7 +216,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417))
 ```
 
 ### **Encoding Mode *ECI***
-The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*Pdf417ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*Pdf417ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
+The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
 
 The following code sample demonstrates how to use the *ECI* mode.
 
@@ -260,7 +260,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, codetext)
 ```
 
 ## **PDF417 Error Correction Level Settings**
-The *PDF417* barcode family applies the [Reed-Solomon error correction](https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction) mechanism to perform data recovery and integrity check. In *Micro PDF417* barcodes, the amount of redundant recovery information is defined automatically. To set the error correction level for *Basic PDF417*, *Macro PDF417*, and *Compact PDF417* in ***Aspose.BarCode for .NET***, developers can use the [*Pdf417ErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417errorlevel) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters). Adding each two errors correction (EC) codewords allows recovering one unknown error or two known character removals. The higher is the EC level, the larger is the number of EC codewords in a barcode and accordingly, the better is the result of data recovery for severely damaged barcode images. The maximal *Level8* implies that from 255 to 511 errors can be corrected; at the same time, the barcode encoding capacity will be reduced by 512 bytes. All supported EC levels are listed below.    
+The *PDF417* barcode family applies the [Reed-Solomon error correction](https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction) mechanism to perform data recovery and integrity check. In *Micro PDF417* barcodes, the amount of redundant recovery information is defined automatically. To set the error correction level for *Basic PDF417*, *Macro PDF417*, and *Compact PDF417* in ***Aspose.BarCode for .NET***, developers can use the [*ErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/errorlevel) property of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters). Adding each two errors correction (EC) codewords allows recovering one unknown error or two known character removals. The higher is the EC level, the larger is the number of EC codewords in a barcode and accordingly, the better is the result of data recovery for severely damaged barcode images. The maximal *Level8* implies that from 255 to 511 errors can be corrected; at the same time, the barcode encoding capacity will be reduced by 512 bytes. All supported EC levels are listed below.    
 
 |EC Level|Number of EC Codewords|Error Correction Level|Number of EC Codewords|
 | :-: | :-: | :-: | :-: |
@@ -297,8 +297,8 @@ Main metadata that determine encoding the rest of the fields include the followi
 
 |Main Metadata Field|Description|
 |---|---|
-|[*Pdf417MacroFileID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofileid)|Unique identifier of a barcode series or PDF417 file that is set manually|
-|[*Pdf417MacroSegmentID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosegmentid)|Current segment identifier that starts with 0 and often is accompanied with an optional field called [*Pdf417MacroSegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosegmentscount) that specifies the number of barcodes in a series|
+|[*MacroPdf417FileID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417fileid)|Unique identifier of a barcode series or PDF417 file that is set manually|
+|[*MacroPdf417SegmentID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417segmentid)|Current segment identifier that starts with 0 and often is accompanied with an optional field called [*MacroPdf417SegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417segmentscount) that specifies the number of barcodes in a series|
 
 The following code snippet illustrates how to manage main metadata for *MacroPDF417* barcodes.
 
@@ -328,14 +328,14 @@ Optional metadata include various fields that are listed in the table below.
   
 |Optional Metadata Field|Description|
 |---|---|
-|[*Pdf417MacroSegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosegmentscount)|Number of barcodes in a series|
-|[*Pdf417MacroFileName*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofilename)|Name of a file|
-|[*Pdf417MacroChecksum*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrochecksum)|Checksum of a file that is calculated using CCITT-16 polynomial|
-|[*Pdf417MacroFileSize*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofilesize)|Total size of bytes in a series|
-|[*Pdf417MacroTimeStamp*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrotimestamp)|Time of creating/sending the file|
-|[*Pdf417MacroAddressee*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macroaddressee)|Address of the file sender|
-|[*Pdf417MacroSender*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosender)|Name of the file sender|
-|[*Pdf417MacroTerminator*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/pdf417macroterminator/)|Marker of Macro PDF417 last segment (codeword 922)|
+|[*MacroPdf417SegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417segmentscount)|Number of barcodes in a series|
+|[*MacroPdf417FileName*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417filename)|Name of a file|
+|[*MacroPdf417Checksum*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417checksum)|Checksum of a file that is calculated using CCITT-16 polynomial|
+|[*MacroPdf417FileSize*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417filesize)|Total size of bytes in a series|
+|[*MacroPdf417TimeStamp*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417timestamp)|Time of creating/sending the file|
+|[*MacroPdf417Addressee*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417addressee)|Address of the file sender|
+|[*MacroPdf417Sender*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417sender)|Name of the file sender|
+|[*MacroPdf417Terminator*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/macropdf417terminator/)|Marker of Macro PDF417 last segment (codeword 922)|
   
 The following code sample shows how to set optional metadata for *MacroPDF417* barcodes.
   
@@ -380,7 +380,7 @@ foreach (BarCodeResult result in read.ReadBarCodes())
 <p align="center"><img src="macropdf417optional.png"></p>
   
 ### **Unicode Metadata Settings**
-If required, it is possible to transmit optional metadata fields in the Unicode encoding by initializing the [*Pdf417MacroECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macroeciencoding) property that converts the data and sends it together with the corresponding encoding identifier. The following code sample illustrates how to use this setting for *Macro PDF417* barcodes.
+If required, it is possible to transmit optional metadata fields in the Unicode encoding by initializing the [*MacroPdf417ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417eciencoding) property that converts the data and sends it together with the corresponding encoding identifier. The following code sample illustrates how to use this setting for *Macro PDF417* barcodes.
   
 ``` csharp
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MacroPdf417, "Åspóse.Barcóde©");

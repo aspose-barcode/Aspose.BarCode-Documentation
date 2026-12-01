@@ -21,15 +21,15 @@ Described in the table Structured Append and Macro fields can be read from *PDF4
 
 |PDF417 Metadata Field|Description|
 |---|---|
-|[*Pdf417MacroFileID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofileid)|Unique identifier of a barcode series or PDF417 file|
-|[*Pdf417MacroSegmentID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosegmentid)|Current segment identifier|
-|[*Pdf417MacroSegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosegmentscount)|Number of barcodes in a series|
-|[*Pdf417MacroFileName*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofilename)|Name of a file|
-|[*Pdf417MacroChecksum*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrochecksum)|Checksum of a file that is calculated using CCITT-16 polynomial|
-|[*Pdf417MacroFileSize*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrofilesize)|Total size of bytes in a series|
-|[*Pdf417MacroTimeStamp*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrotimestamp)|Time of creating/sending the file|
-|[*Pdf417MacroAddressee*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macroaddressee)|Address of the file sender|
-|[*Pdf417MacroSender*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/pdf417macrosender)|Name of the file sender|
+|[*MacroPdf417FileID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417fileid)|Unique identifier of a barcode series or PDF417 file|
+|[*MacroPdf417SegmentID*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417segmentid)|Current segment identifier|
+|[*MacroPdf417SegmentsCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417segmentscount)|Number of barcodes in a series|
+|[*MacroPdf417FileName*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417filename)|Name of a file|
+|[*MacroPdf417Checksum*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417checksum)|Checksum of a file that is calculated using CCITT-16 polynomial|
+|[*MacroPdf417FileSize*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417filesize)|Total size of bytes in a series|
+|[*MacroPdf417TimeStamp*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417timestamp)|Time of creating/sending the file|
+|[*MacroPdf417Addressee*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417addressee)|Address of the file sender|
+|[*MacroPdf417Sender*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417parameters/properties/macropdf417sender)|Name of the file sender|
 
 The following code snippet shows how to get Structured Append and Macro fields from a sample *PDF417* barcode provided below.    
  
@@ -157,9 +157,9 @@ using (BarCodeReader read = new BarCodeReader($"{path}ExtPDF417MetaCode128Emulat
 ## **Read Metadata from QR Code with Structured Append**
 To read metadata from *QR Code* barcodes, it is necessary to use a group of properties called [*QrExtendedParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters). These properties enable reading the information about *QR Code* barcodes with structured append that allows combining several *QR Code* labels into one. This information includes the following fields:
 
-- [*StructuredAppendModeBarCodeIndex*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/qrstructuredappendmodebarcodeindex) - the sequence number of the current barcode (starting from 0)
-- [*StructuredAppendModeBarCodesQuantity*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/qrstructuredappendmodebarcodesquantity) - the number of barcodes in a composite *QR Code* image (can take values from 2 to 16)
-- [*StructuredAppendModeParityData*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/qrstructuredappendmodeparitydata) - a byte that serves as a checksum identifier. In the general case, it is calculated as *XOR* of all bytes in which UTF16BE symbols are encoded using two bytes  
+- [*StructuredAppendModeBarCodeIndex*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/structuredappendmodebarcodeindex) - the sequence number of the current barcode (starting from 0)
+- [*StructuredAppendModeBarCodesQuantity*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/structuredappendmodebarcodesquantity) - the number of barcodes in a composite *QR Code* image (can take values from 2 to 16)
+- [*StructuredAppendModeParityData*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/qrextendedparameters/properties/structuredappendmodeparitydata) - a byte that serves as a checksum identifier. In the general case, it is calculated as *XOR* of all bytes in which UTF16BE symbols are encoded using two bytes  
   
 The code snippet given below explains how to get metadata for a sample *QR Code* image with structured append.
    
@@ -332,9 +332,9 @@ using (BarCodeReader read = new BarCodeReader($"{path}ExtDotCodeMeta.png", Decod
 
 ## **Read Metadata from MaxiCode**
 Metadata can be read from *MaxiCode* barcodes with the group of properties called [*MaxiCodeExtendedParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/). These properties enable reading the extended information about *MaxiCode* barcodes like:
-- [*MaxiCodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/maxicodemode/) – indicates in which mode (from 2 to 6) the barcode data was encoded. Modes 4,5 are modes for general data encoding and mode 6 is instructions for initialization or reprogramming of the bar code reader;
-- [*MaxiCodeStructuredAppendModeBarcodeId*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/maxicodestructuredappendmodebarcodeid/) – identifier of barcode id in sequence, which starts from 1 and must be less or equal to barcodes count.
-- [*MaxiCodeStructuredAppendModeBarcodesCount*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/maxicodestructuredappendmodebarcodescount/)– count of barcodes in sequence, can be from 2 to 8.
+- [*Mode*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/mode/) – indicates in which mode (from 2 to 6) the barcode data was encoded. Modes 4,5 are modes for general data encoding and mode 6 is instructions for initialization or reprogramming of the bar code reader;
+- [*StructuredAppendModeBarcodeId*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/structuredappendmodebarcodeid/) – identifier of barcode id in sequence, which starts from 1 and must be less or equal to barcodes count.
+- [*StructuredAppendModeBarcodesCount*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/maxicodeextendedparameters/structuredappendmodebarcodescount/)– count of barcodes in sequence, can be from 2 to 8.
 
 ``` csharp
 //generate MaxiCode with metadata
