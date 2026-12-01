@@ -74,7 +74,7 @@ BarcodeGenerator generator = new BarcodeGenerator(EncodeTypes.Code128, "1234567"
 generator.Parameters.Barcode.XDimension.Millimeters = 1f;
 
 // save the image to your system and set its image format to PNG
-generator.Save(dir + "output.png", BarCodeImageFormat.PNG);
+generator.Save(dir + "output.png", BarCodeImageFormat.Png);
 {{< /highlight >}} 
 
 #### Read Barcodes from File
