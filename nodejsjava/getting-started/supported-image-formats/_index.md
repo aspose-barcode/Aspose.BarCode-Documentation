@@ -8,7 +8,7 @@ feedback: BARCODECOM
 url: /nodejsjava/image-formats/
 ---
 
-***Aspose.BarCode for Node.js via Java*** enables outputting barcode images using five most common raster image file formats and two vector image formats. The latter ones are available for rendering only by the SQL Server Reporting Services engine. Image formats supported for input and output are listed below.
+Aspose.BarCode for Node.js via Java can export barcode images in raster and vector formats. Use a supported raster format for recognition and choose SVG or EMF when you need scalable output. See [Save Generated Barcodes](/barcode/nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/) for examples.
 
 | **Format**                                                                                   | **Description**                                                  | **Recognition**         | **Generation**          |
 |:---------------------------------------------------------------------------------------------|:-----------------------------------------------------------------|:------------------------|:------------------------|
