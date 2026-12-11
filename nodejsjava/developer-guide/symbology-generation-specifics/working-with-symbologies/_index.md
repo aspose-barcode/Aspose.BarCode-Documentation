@@ -150,7 +150,5 @@ Postal symbologies correspond to the specific industrial barcode types that are 
 *Postnet* allows encoding only digits corresponding to ZIP or ZIP+4 codes in half- and full-height bars; its parameters are similar to those of 1D barcodes. In this barcode type, each digit is encoded by a set of five bars, two of which are of full height.
 Two type considered below, *Postnet* and *RM4SCC*, are provided as examples of postal barcodes. 
 <p align="center"><image src="postnet.png"></p>
-  
 
-
-
+For runnable examples of selecting a symbology and setting the payload, see [Symbology and Code Text](/barcode/nodejsjava/developer-guide/barcode-generation/symbology-and-text/).
