@@ -1,0 +1,54 @@
+---
+title: "Reading Metadata"
+description: "Read symbology-specific metadata from the recognition result."
+type: docs
+ai_search_scope: "barcode_nodejsjava_doc"
+ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
+weight: 50
+url: /nodejsjava/developer-guide/barcode-recognition/barcode-properties/reading-metadata/
+---
+
+# Reading Metadata
+
+Read symbology-specific metadata from the recognition result.
+
+Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-metadata.example.js" target="_blank" rel="noopener noreferrer">reading-metadata.example.js</a>
+
+Run the linked file with the Node.js test runner from the examples repository. Its imports and shared helpers are used in the snippets below.
+
+```bash
+node --test examples/recognition/barcode-properties/reading-metadata.example.js
+```
+
+## Read QR version and error level
+
+Branch on the recognized type before selecting an extended metadata object. For QR, `getExtended().getQR()` exposes information about the QR symbol.
+
+```javascript
+const image = generate(EncodeTypes.QR, 'Metadata QR', parameters => {
+    const qr = parameters.getBarcode().getQR();
+    qr.setVersion(QRVersion.VERSION_05);
+    qr.setErrorLevel(QRErrorLevel.LEVEL_Q);
+});
+const result = readOne(image, DecodeType.QR, 'Metadata QR');
+const qr = result.getExtended().getQR();
+assert.equal(qr.getVersion(), QRVersion.VERSION_05);
+assert.equal(qr.getErrorLevel(), QRErrorLevel.LEVEL_Q);
+```
+
+## Read Macro PDF417 metadata
+
+For Macro PDF417, inspect the file ID and segment information to associate symbols in the same message.
+
+```javascript
+const image = generate(EncodeTypes.MACRO_PDF_417, 'Structured PDF417 Data', parameters => {
+    const pdf = parameters.getBarcode().getPdf417();
+    pdf.setMacroPdf417FileID(123);
+    pdf.setMacroPdf417SegmentID(0);
+    pdf.setMacroPdf417SegmentsCount(2);
+});
+const result = readOne(image, DecodeType.MACRO_PDF_417, 'Structured PDF417 Data');
+const pdf = result.getExtended().getPdf417();
+assert.equal(Number(pdf.getMacroPdf417FileID()), 123);
+assert.equal(pdf.getMacroPdf417SegmentID(), 0);
+```
