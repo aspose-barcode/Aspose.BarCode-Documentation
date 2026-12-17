@@ -9,7 +9,7 @@ url: /nodejsjava/installation/
 
 ### **Platform and Compatibility**
 
-**Aspose.BarCode for Node.js via Java** is a cross-platform product that runs on any operating system (**Windows**, **Linux**, **macOS**, **Solaris**) where both **Node.js** and **Java** are installed.
+**Aspose.BarCode for Node.js via Java** runs on platforms supported by both the Java runtime and the native Node.js bridge. Install matching architectures of Node.js and the JDK.
 
 ### **System Requirements**
 
@@ -36,9 +36,9 @@ npm install aspose.barcode
 ```
 or specific version
 ```bash
-npm i aspose.barcode@25.6.0
+npm install aspose.barcode@26.11.0
 ```
-The library will be installed to `node_modules`.
+The library will be installed to `node_modules`. To run the published examples, use Node.js 22 or later and follow the [Developer Guide Quick Start](/barcode/nodejsjava/developer-guide/quick-start/).
 #### **2. Manual ZIP Installation**
 
 If you do not want to use npm to install the package, you can download Aspose.BarCode for Node.js via Java as a ZIP archive from the  

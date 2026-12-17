@@ -6,7 +6,7 @@ ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 50
 feedback: BARCODECOM
 description: "1D, 2D, and Postal Barcode Symbologies Supported in Aspose.BarCode for Node.js via Java"
-keywords: "Generate Barcodes, Read Barcodes, How to Generate Barcodes in Java, Barcode Type, Matrix Barcodes, 1D Barcode, 2D Barcode, QR Code, MicroQR Code, Code 128, Aspose.BarCode, Java"
+keywords: "Generate Barcodes, Read Barcodes, How to Generate Barcodes in Node.js, Barcode Type, Matrix Barcodes, 1D Barcode, 2D Barcode, QR Code, MicroQR Code, Code 128, Aspose.BarCode, Java"
 url: /nodejsjava/barcode-types/
 ---
 
@@ -14,7 +14,7 @@ url: /nodejsjava/barcode-types/
 different <a href="https://en.wikipedia.org/wiki/Barcode#Types_of_barcodes" target="_blank">barcode types</a> used in a
 variety of industries, namely, 1D (linear), 2D (including QR codes), and postal symbologies. The detailed information
 about generating barcodes using various barcode standards can be found in
-section <a href="/barcode/java/generate-barcode-types/" target="_blank">Generation Specifics for Symbologies</a>.
+the [Barcode Generation](/barcode/nodejsjava/generate-barcodes/) section of the Node.js Developer Guide.
 
 **Linear barcode types**, or *1D barcodes*, correspond to the first generation of one-dimensional barcodes (1D) that are
 used to represent information by varying the widths and spacings of parallel lines. Some 1D symbologies allow encoding

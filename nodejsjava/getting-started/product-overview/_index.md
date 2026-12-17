@@ -38,13 +38,12 @@ The most important features are the following:
 
 The fully functional library can be downloaded for evaluation:
 
-- <a href="https://releases.aspose.com/barcode/Node.js/" target="_blank">Download the Library</a>
-- <a href="https://packagist.org/packages/aspose/barcode" target="_blank">Packagist Repository</a>
+- <a href="https://releases.aspose.com/barcode/nodejs/" target="_blank" rel="noopener noreferrer">Download the library</a>
+- <a href="https://www.npmjs.com/package/aspose.barcode" target="_blank" rel="noopener noreferrer">Install from npm</a>
 
 ## System Compatibility
 
-**Aspose.BarCode for Node.js via Java** is a platform-independent API that works on any system (Windows, Linux, etc.)
-where Node.js and Java are installed.
+Check the [installation requirements](/barcode/nodejsjava/installation/) for the Node.js runtime, JDK, and native Java bridge.
 
 ## Licensing
 

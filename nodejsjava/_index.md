@@ -38,3 +38,6 @@ The following resources will help you get started and work efficiently with Aspo
 - <a href="https://forum.aspose.com/c/barcode" target="_blank">Free Support Forum</a>
 - <a href="https://helpdesk.aspose.com/" target="_blank">Paid Support Helpdesk</a>
 
+## Developer Guide
+
+Start with the [Quick Start examples](/barcode/nodejsjava/developer-guide/quick-start/) to generate or read a barcode. Explore [Barcode Generation](/barcode/nodejsjava/generate-barcodes/) and [Barcode Recognition](/barcode/nodejsjava/barcode-recognition/) for topic-specific examples.
