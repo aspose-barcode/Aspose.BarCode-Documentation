@@ -3,14 +3,14 @@ title: Quick Start
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 80
+weight: 50
 feedback: BARCODECOM
 url: /nodejsjava/quick-start
 ---
 
 Use Aspose.BarCode for Node.js via Java to read images and generate barcodes. Follow [Installation](/barcode/nodejsjava/installation/) to add the package to your own application.
 
-Run `npm ci` once in the examples repository. Each JavaScript block runs independently. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
+Run `npm ci` once in the examples repository. Each JavaScript block runs independently without the shared test helpers. The linked suites add test assertions. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
 
 ## Read a barcode from a file
 
@@ -25,7 +25,7 @@ for (const result of reader.readBarCodes()) {
 }
 ```
 
-## Generate and read a Unicode QR code in memory
+## Generate and read a Unicode QR Code in memory
 
 Specify UTF-8 ECI in the QR settings. Decode the generated Base64 image to a Node.js `Buffer` for recognition.
 
@@ -62,7 +62,7 @@ for (const result of reader.readBarCodes()) {
 }
 ```
 
-[Apply a license](/barcode/nodejsjava/developer-guide/quick-start/install-license/) before creating a reader or generator when you need unmasked decoded text. The [Developer Guide Quick Start](/barcode/nodejsjava/developer-guide/quick-start/) links to the complete generation and recognition suites.
+[Apply a license](/barcode/nodejsjava/developer-guide/quick-start/install-license/) before creating a reader or generator when you need unmasked decoded text. The [Run the Quick Start Examples](/barcode/nodejsjava/developer-guide/quick-start/) links to the complete generation and recognition suites.
 
-**Source on GitHub**  
+**Related tests and helpers on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-recognition.example.js" target="_blank" rel="noopener noreferrer">quick-recognition.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-generation.example.js" target="_blank" rel="noopener noreferrer">quick-generation.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a>

@@ -61,7 +61,7 @@ npm ci
 npm test
 ```
 
-`npm ci` installs the dependency versions in the lockfile. On Windows, you can run `.\scripts\install-dependencies.ps1` in PowerShell for this step. `npm test` runs the example suite. See [Quick Start](/barcode/nodejsjava/developer-guide/quick-start/) to run just the generation or recognition examples.
+`npm ci` installs the dependency versions in the lockfile. On Windows, you can run `.\scripts\install-dependencies.ps1` in PowerShell for this step. `npm test` runs the example suite. See [Run the Quick Start Examples](/barcode/nodejsjava/developer-guide/quick-start/) to run just the generation or recognition examples.
 
 ## Use a downloaded distribution
 

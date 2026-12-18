@@ -3,7 +3,7 @@ title: "Technical Support"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 60
+weight: 80
 description: "Report a reproducible issue or find guidance for a Node.js integration."
 url: /nodejsjava/technical-support/
 ---
