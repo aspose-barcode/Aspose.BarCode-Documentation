@@ -1,25 +1,33 @@
 ---
-title: Supported Image Formats
+title: "Supported Image Formats"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 60
 feedback: BARCODECOM
 url: /nodejsjava/image-formats/
+description: "Choose a raster format for recognition or export a barcode as vector artwork or a PDF document."
 ---
 
-Aspose.BarCode for Node.js via Java can export barcode images in raster and vector formats. Use a supported raster format for recognition and choose SVG or EMF when you need scalable output. See [Save Generated Barcodes](/barcode/nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/) for examples.
+# Supported Image Formats
 
-| **Format**                                                                                   | **Description**                                                  | **Recognition**         | **Generation**          |
-|:---------------------------------------------------------------------------------------------|:-----------------------------------------------------------------|:------------------------|:------------------------|
-| <a href="https://docs.fileformat.com/Image/JPEG/" target="_blank">JPEG</a>                   | File format standardized by the Joint Photographic Experts Group | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/Image/TIFF/" target="_blank">TIFF</a>                   | Tagged Image File Format                                         | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://en.wikipedia.org/wiki/TIFF" target="_blank">TIFF CMYK</a>                   | Tagged Image File Format with CMYK color model support           | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/Image/PNG/" target="_blank">PNG</a>                     | Portable Network Graphics Image                                  | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/Image/BMP/" target="_blank">BMP</a>                     | Bitmap Image File                                                | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/Image/GIF/" target="_blank">GIF</a>                     | Graphical Interchange Format Image                               | {{< emoticons/tick >}}  | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/Image/EMF/" target="_blank">EMF</a>                     | Enhanced Metafile Format                                         |                         | {{< emoticons/tick >}}  |
-| <a href="https://docs.fileformat.com/page-description-language/SVG/" target="_blank">SVG</a> | Scalable Vector Graphics Format                                  |                         | {{< emoticons/tick >}}  |
-| <a href="https://helpx.adobe.com/incopy/using/pdf.html" target="_blank">PDF</a>              | Portable Document Format                                         |                         | {{< emoticons/tick >}}  |
+Choose a raster format for recognition or export a barcode as vector artwork or a PDF document.
 
-  
+| Format | BarCodeImageFormat member | Generate | Recognize directly |
+| --- | --- | --- | --- |
+| BMP | `BMP` | Yes | Yes |
+| GIF | `GIF` | Yes | Yes |
+| JPEG | `JPEG` | Yes | Yes |
+| PNG | `PNG` | Yes | Yes |
+| TIFF | `TIFF` | Yes | Yes |
+| TIFF with CMYK colors | `TIFF_IN_CMYK` | Yes | Yes |
+| Enhanced Metafile | `EMF` | Yes | No |
+| Scalable Vector Graphics | `SVG` | Yes | No |
+| PDF document | `PDF` | Yes | No |
+
+For clean barcode edges, start with a lossless PNG. If an application supplies a PDF or vector file, render it as a raster image at a resolution that preserves the narrowest modules before recognition.
+
+Use `generator.save(path, format)` for file output. To work with image bytes in memory, convert the Base64 string returned by `generateBarCodeImage(format)` with `Buffer.from(value, 'base64')`. See [Save Generated Barcodes](/barcode/nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/) for the full examples.
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/input-sources/input-sources.example.js" target="_blank" rel="noopener noreferrer">input-sources.example.js</a>

@@ -1,22 +1,44 @@
 ---
-title: Licensing
+title: "Licensing"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 40
 url: /nodejsjava/licensing/
-
+description: "Apply a product license before creating a barcode reader or generator in each Node.js process."
 ---
 
-## **Overview**
-The evaluation mode of ***Aspose.BarCode for Node.js via Java*** allows generating barcode images without restrictions. However, a watermark will be displayed on the resulting barcode image (words “Aspose”). The unlicensed version can be used to read barcodes of all supported types. Please note that only *Code 39* can be decoded without limitations; as a result of reading barcodes corresponding to other types, 30% of decoded text will be masked with " * ". All other actions with barcodes using this barcode library need setting a license. After purchasing a license, you will get access to the whole functionality of the library and the ability to perform barcode generation and reading without limitations and watermark placement.  
+# Licensing
 
-## **How to Obtain License**
-If you want to try the full version of ***Aspose.BarCode for Node.js via Java***, you can try a temporary license that is valid for 30 days. Please read [How to get a Temporary License?](https://purchase.aspose.com/temporary-license) for more information. To use the library without limitations, purchasing a commercial license is necessary. You can get all information about pricing and conditions [here](https://purchase.aspose.com/admin/pricing/barcode/java). 
+Apply a product license before creating a barcode reader or generator in each Node.js process.
 
-Each Aspose license enables a one-year subscription with free upgrades to any new releases or fixes that are published during this period. Technical support is provided for free unlimitedly both to licensed and evaluation users.
+## Evaluation mode
 
-## **License Setting**
-The license is a plain-text XML file that includes details such as the product name, the number of developers it is licensed for, subscription expiry date, and others. The license file is signed digitally, so it must not be modified in any way. Adding even an extra line break into the license file will result in invalidating the license. You need to activate the license to enable the unlimited use of library functions. You only have to enable the license once per application (or process). 
+Without a license, generated images can include an evaluation watermark. Standard Code 39 returns its full text. For other symbologies, part of the recognized text may be masked. This can prevent a structured payload from being parsed even if the reader identifies the correct symbol.
 
-Create an `asposebarcode.License` instance, call its `setLicense()` method and pass the path to the license file. Use an absolute path when your application can start in different working directories. The [license example](/barcode/nodejsjava/developer-guide/quick-start/install-license/) shows how to load it from a path supplied via an environment variable.
+The example suite checks the complete standard Code 39 value in evaluation mode. For other types, the shared recognition helper checks the detected type and a nonempty value. With a license, it compares the full value whenever the test supplies one.
+
+## Set the license path
+
+Keep the signed license file unchanged and outside version control. The examples read its absolute path from `ASPOSE_BARCODE_NODEJS_LICENSE`. In PowerShell, set the variable in the session where you start Node.js.
+
+```powershell
+$env:ASPOSE_BARCODE_NODEJS_LICENSE = 'C:\licenses\Aspose.BarCode.lic'
+npm test
+```
+
+In Bash, you can set it for a single command.
+
+```bash
+ASPOSE_BARCODE_NODEJS_LICENSE=/path/to/Aspose.BarCode.lic npm test
+```
+
+In your own application, pass the file path to `new asposebarcode.License().setLicense(licensePath)`. The [license example](/barcode/nodejsjava/developer-guide/quick-start/install-license/) shows the import and initialization code. If an environment variable is set but the file is invalid, fix the path or file before continuing.
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/common/license.js" target="_blank" rel="noopener noreferrer">license.js</a>
+
+**API reference**  
+<a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/license/" target="_blank" rel="noopener noreferrer">License</a>
+
+To evaluate the full functionality, request a <a href="https://purchase.aspose.com/temporary-license/" target="_blank" rel="noopener noreferrer">temporary license</a>.

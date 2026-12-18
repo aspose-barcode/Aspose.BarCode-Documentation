@@ -1,31 +1,32 @@
 ---
-title: Features
+title: "Features"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 20
 url: /nodejsjava/features/
+description: "Generate barcode images and read their payloads using the generation, recognition and complexBarcode namespaces."
 ---
 
-## Features of Aspose.BarCode for Node.js via Java
+# Features
 
-### 🧾 Barcode Generation
-- Generate barcodes in over **80 symbologies**, including standard **1D** and **2D** types, as well as specialized **postal formats** such as **Royal Mail Mailmark** and **Australia Post**
-- Customize **barcode appearance**: size, rotation, resolution, colors, captions, margins, **bar height**, **X-dimension**, and more
-- Support for **error correction**, **Extended Channel Interpretation (ECI)**, and **checksum controls**
-- Export barcodes to popular **raster and vector formats**: **JPEG**, **PNG**, **BMP**, **GIF**, **TIFF**, **EMF**, **SVG**
-- Generate **complex barcode types** and apply **supplementary data**
+Generate barcode images and read their payloads using the generation, recognition and complexBarcode namespaces.
 
-### 🔍 Barcode Recognition
-- Recognize barcodes from supported **raster images** provided as files, buffers, or Base64 strings
-- Read barcodes at **any angle**, including **damaged** or **noisy** images
-- Define **target barcode types** and **detection regions** for optimized processing
-- Use **multithreaded recognition** for improved speed
-- Validate **checksums** (for **1D** and **postal barcodes**)
-- Tune the **recognition engine** using **manual settings** or **built-in presets**
+## Barcode generation
 
-### 🛠 Imaging and Output Options
-- Customize **image borders**, **colors**, **margins**, **quality**, and **resolution**
-- Support for **anti-aliasing**, **auto-sizing**, and **barcode rotation**
-- Full **Unicode support** for multilingual encoding/decoding
-- Load and save barcode images as files or use Node.js buffers to work with streams
+- Select a linear, matrix, stacked or postal format from the [supported barcode types](/barcode/nodejsjava/barcode-types/).
+- Encode text, byte sequences and GS1 Application Identifiers. For compatible types, specify a character encoding with ECI.
+- Configure the X-dimension, bar height, resolution, rotation, padding, text, captions and colors.
+- Set optional checksums or error correction levels where the selected type supports them.
+- [Save an image](/barcode/nodejsjava/save-barcodes/) to a file or convert its Base64 representation to a Node.js `Buffer`.
+
+## Barcode recognition
+
+- Read an image from a file, a `Buffer` or a Base64 string. Collect stream chunks into a buffer first.
+- Search the full image or selected rectangles for one or more barcode types.
+- Inspect decoded text, bytes, confidence, location and symbology-specific metadata.
+- [Tune recognition](/barcode/nodejsjava/optimize-barcode-reading/) for damaged, blurred, low-resolution or inverted input.
+
+## Complex barcodes
+
+Build a model from application fields, generate a symbol, recognize its carrier and parse its text. The [complex barcode guide](/barcode/nodejsjava/developer-guide/complex-barcode/) includes Swiss QR, HIBC LIC and PAS, Royal Mail Mailmark, MaxiCode and driver ID examples.
