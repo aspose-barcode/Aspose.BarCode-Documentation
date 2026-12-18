@@ -12,12 +12,13 @@ url: /nodejsjava/developer-guide/barcode-recognition/special-parameters/
 
 Apply symbology-specific checksum, encoding, and customer information settings.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a>
 
 ## In this section
 
-- [Allow incorrect barcodes](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/allow-incorrect-barcodes/). Inspect how permissive recognition affects a damaged barcode and review results before using them.
-- [Australian Post Parameters](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/australian-post-parameters/). Choose the customer information interpretation table for Australia Post barcodes.
-- [Checksum validation](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/checksum-validation/). Use DEFAULT, ON, and OFF for recognition-side checksum handling.
+- [Allow Incorrect Barcodes](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/allow-incorrect-barcodes/). Inspect how permissive recognition affects a damaged barcode and review results before using them.
+- [Australia Post Parameters](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/australian-post-parameters/). Choose the customer information interpretation table for Australia Post barcodes.
+- [Checksum Validation](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/checksum-validation/). Use DEFAULT, ON, and OFF for recognition-side checksum handling.
 - [Detect Encoding](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/detect-encoding/). Enable automatic text encoding detection or take responsibility for decoding the raw bytes.
 - [Strip FNC](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/strip-fnc/). Inspect how StripFNC changes Code 128 output and compare it with formatted GS1 output.

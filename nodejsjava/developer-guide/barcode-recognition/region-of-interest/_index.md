@@ -12,12 +12,24 @@ url: /nodejsjava/developer-guide/barcode-recognition/region-of-interest/
 
 Restrict recognition to known zones using pixel coordinates.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/roi/region-of-interest.example.js" target="_blank" rel="noopener noreferrer">region-of-interest.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/roi/region-of-interest.example.js" target="_blank" rel="noopener noreferrer">region-of-interest.example.js</a>
 
-Run the linked file with the Node.js test runner from the examples repository. Its imports and shared helpers are used in the snippets below.
+After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
 node --test examples/recognition/roi/region-of-interest.example.js
+```
+
+To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.
+
+```javascript
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { fixture, readOne } = require('./examples/common/helpers');
+
+const { BarCodeReader, DecodeType } = asposebarcode.recognition;
 ```
 
 ## Scan a single region or multiple regions
@@ -25,16 +37,19 @@ node --test examples/recognition/roi/region-of-interest.example.js
 Pass a rectangle or an array of rectangles as the second argument to `BarCodeReader`. The sample image contains Code 39 in the left region and QR in the right region.
 
 ```javascript
-const left = { x: 0, y: 0, width: 940, height: 300 };
-const right = { x: 960, y: 0, width: 240, height: 300 };
-const file = fixture('mixed.png');
-const types = [DecodeType.CODE_39, DecodeType.QR];
+test("Scan a single region or multiple regions", () => {
+    const left = { x: 0, y: 0, width: 940, height: 300 };
+    const right = { x: 960, y: 0, width: 240, height: 300 };
+    const file = fixture('mixed.png');
+    const types = [DecodeType.CODE_39, DecodeType.QR];
 
-const rightReader = new BarCodeReader(file, right, types);
-const rightTypes = rightReader.readBarCodes().map(result => result.getCodeType());
-assert.deepEqual(rightTypes, [DecodeType.QR]);
+    const qr = readOne(file, DecodeType.QR, 'https://example.com/quick-start', { area: right });
+    assert.equal(qr.getRegion().getPoints().length, 4);
 
-const zonesReader = new BarCodeReader(file, [left, right], types);
-const found = new Set(zonesReader.readBarCodes().map(result => result.getCodeType()));
-assert.deepEqual(found, new Set(types));
+    const zonesReader = new BarCodeReader(file, [left, right], types);
+    const results = zonesReader.readBarCodes();
+    assert.equal(results.length, 2);
+    const found = new Set(results.map(result => result.getCodeType()));
+    assert.deepEqual(found, new Set(types));
+});
 ```

@@ -12,24 +12,40 @@ url: /nodejsjava/developer-guide/barcode-recognition/performance/quality-mode/
 
 Tune the quality analysis after choosing an overall recognition preset.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/quality-mode.example.js" target="_blank" rel="noopener noreferrer">quality-mode.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/quality-mode.example.js" target="_blank" rel="noopener noreferrer">quality-mode.example.js</a>
 
-Run the linked file with the Node.js test runner from the examples repository. Its imports and shared helpers are used in the snippets below.
+After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
 node --test examples/recognition/performance/quality-mode.example.js
 ```
 
-## Set the expected barcode quality
-
-`BarcodeQualityMode` describes the quality of the input expected by the reader. Start with a preset and set `LOW` for a noisy or degraded input. Compare settings against a clean baseline.
+To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.
 
 ```javascript
-for (const [file, mode] of [['code128-clean.png', BarcodeQualityMode.HIGH], ['code128-noisy.png', BarcodeQualityMode.LOW]]) {
-    const quality = QualitySettings.getHighQuality();
-    quality.setBarcodeQuality(mode);
-    readOne(fixture(file, 'performance'), DecodeType.CODE_128, undefined, {
-        configure: reader => reader.setQualitySettings(quality)
-    });
-}
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { fixture, readOne } = require('./examples/common/helpers');
+
+const { BarcodeQualityMode, DecodeType, QualitySettings } = asposebarcode.recognition;
+```
+
+## Set the expected barcode quality
+
+The test applies `HIGH` and `LOW` to each of two Code 128 images while keeping the High Quality preset fixed. Each diagnostic line reports the input, the assumed quality and the confidence returned by the reader.
+
+```javascript
+test("Compare the expected quality on the same two inputs", t => {
+    for (const file of ['code128-clean.png', 'code128-noisy.png']) {
+        for (const mode of ['HIGH', 'LOW']) {
+            const quality = QualitySettings.getHighQuality();
+            quality.setBarcodeQuality(BarcodeQualityMode[mode]);
+            const result = readOne(fixture(file, 'performance'), DecodeType.CODE_128, undefined, {
+                configure: reader => reader.setQualitySettings(quality)
+            });
+            t.diagnostic([file, mode, 'confidence ' + result.getConfidence()].join(' | '));
+        }
+    }
+});
 ```

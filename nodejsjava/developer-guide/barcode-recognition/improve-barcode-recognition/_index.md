@@ -1,17 +1,23 @@
 ---
-title: Barcode Reading Quality and Speed
+title: "Improve Recognition Quality and Speed"
 type: docs
-keywords: Improve Barcode Recognition, Optimize Barcode Reading, Optimized Scan for Barcode Recognition, Speed Up Barcode Reading, Image Processing for Barcode, Improve Barcode Recognition, Read Many Barcodes from One Image, Aspose.BarCode, Read Barcode in Node.js
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 30
 url: /nodejsjava/optimize-barcode-reading/
+description: "Compare recognition presets and tune individual settings for the images in your application."
 ---
 
-This documentation part provides a detailed description of various recognition quality settings that can be customized to optimize the accuracy and speed of barcode reading in ***Aspose.BarCode for Node.js via Java***.
-   
-|Article|Description|
-|---|---|
-|[Barcode Reading Options and Presets](/barcode/nodejsjava/barcode-reading-presets/)|Gives an overview of available presets and options to optimize barcode reading quality and speed|
-|[Read Damaged Barcodes](/barcode/nodejsjava/read-damaged-barcodes/)|Describes special quality settings and median filtering options that can be used to improve recognition results in cases of various distortions and peculiarities in barcode images, such as Gaussian noise, white spots, colored barcodes on a colored background, inverted images, visual artifacts, erased bars, severely corrupted QR Codes, industrial DataMatrix barcodes, and others|
-  
+# Improve Recognition Quality and Speed
+
+Compare recognition presets and tune individual settings for the images in your application.
+
+Start with a group of labeled images. Include ordinary scans and the cases where detection fails. Measure the number of correct results and the processing time on the same inputs.
+
+- [Choose a Recognition Preset](/barcode/nodejsjava/barcode-reading-presets/). Compare four QualitySettings presets on the same clean and low-contrast Code 39 images.
+- [Read Damaged, Blurred and Inverted Barcodes](/barcode/nodejsjava/read-damaged-barcodes/). Select a recognition setting based on the image defect and check the result on a known sample.
+
+For individual settings, see [Performance](/barcode/nodejsjava/developer-guide/barcode-recognition/performance/).
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/recognition-presets.example.js" target="_blank" rel="noopener noreferrer">recognition-presets.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/reading-damaged-barcode.example.js" target="_blank" rel="noopener noreferrer">reading-damaged-barcode.example.js</a>

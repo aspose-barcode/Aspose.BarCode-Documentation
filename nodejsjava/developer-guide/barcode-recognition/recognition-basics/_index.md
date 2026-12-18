@@ -1,128 +1,86 @@
 ---
-title: Barcode Reading Basics
+title: "Read Barcodes from an Image"
 type: docs
-description: "This Article Describes How to Read Barcodes of Different Symbologies from Images or Stream and How to Recognize All 1D Barcodes Presented in an Image"
-keywords: "Read barcode, Read Barcode from Stream, Scan Barcode from Image, Many Barcodes in One Image, Read PDF417 Barcode, Aspose.BarCode, Read Barcodes in Node.js"
+description: "Use BarCodeReader to select an image, limit the search to expected barcode types and inspect the results."
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 10
 url: /nodejsjava/barcode-reading-basics/
-
 ---
-{{% alert color="primary" %}}[Read Barcodes Online](https://products.aspose.app/barcode/recognize): You can test the quality of ***Aspose.BarCode*** recognition functionality and view the results online.{{% /alert %}}
 
-## **Overview**
-Class [*BarCodeReader*](https://reference.aspose.com/barcode/nodejs/BarCodeReader) in ***Aspose.BarCode for Node.js via Java*** is the most important to implement barcode recognition for more than 60 symbologies. First, it is necessary to indentify a barcode source that can be represented as a file, a stream, or a bitmap object. After that, target symbologies needs to be specified using values from the [*DecodeType*](https://reference.aspose.com/barcode/nodejs/global#DecodeType) global property. By default, the library uses the *DecodeType.ALL_SUPPORTED_TYPES* setting that implies iterating over all supported barcode types to check for their presence in the source image. In this case, barcode scanning and recognition takes much more time. Developers can specify explicitly not only the desired symbologies but also a target region or regions in the source image. This allows optimizing the scanning process by avoiding areas without barcodes. Target regions can be determined using class [*Rectangle*](https://reference.aspose.com/barcode/nodejs/Rectangle).
+# Read Barcodes from an Image
 
-{{% alert color="primary" %}}*If you need any clarifications, feel free to reach out to [Aspose Technical Support](/barcode/nodejsjava/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
+Use BarCodeReader to select an image, limit the search to expected barcode types and inspect the results.
 
-## **Main Recognition Parameters**
-In ***Aspose.BarCode for Node.js via Java***, barcode reading is performed according to the following steps:
--	Determine the barcode source (image file, stream, or bitmap), e.g. set the path to a source image
--	Select target barcode types. [*DecodeType*](https://reference.aspose.com/barcode/nodejs/global#DecodeType) is set to *DecodeType.ALL_SUPPORTED_TYPES* by default meaning that the sources image will be scanned to search for all supported barcode types; in this case, time required to finish the barcode detection process will increase.  
-  
-The library contains the *ReadBarCodes* method of class [*BarCodeReader*](https://reference.aspose.com/barcode/nodejs/BarCodeReader) that returns the result of barcode reading in an array of the [*BarCodeResult*](https://reference.aspose.com/barcode/nodejs/BarCodeResult) type.  
+## Choose the input and search area
 
-<p align="center"><img src="multiple_codes.png" hight="50%" width="50%"></p>  
+Use `new BarCodeReader(source, area, types)`. The source can be a file path, an image `Buffer` or a Base64 string containing the image. For a readable stream, collect the image bytes into a `Buffer` first.
 
-``` java
-//This sample shows how to detect and read Code39 and Code128 barcodes
-let reader = new BarCodeReader("test.png", null,  [DecodeType.CODE_39_STANDARD, DecodeType.CODE_128]);
-reader.readBarCodes().forEach(function(result, i, results)
-{
-   console.log("BarCode Type: " + result.getCodeTypeName());
-   console.log("BarCode CodeText: " + result.getCodeText());
+Pass `null` for the entire image. If a label always appears in the same position, pass an object with `x`, `y`, `width` and `height` in image pixels. An array of rectangles limits the search to several areas. Leave enough room for the quiet zones.
+
+![Example of a label with multiple symbols](multiple_codes.png)
+
+## Select one or more types
+
+Use a `DecodeType` value for a known type or an array for a mixed label. The first test reads the Code 39 and QR symbols from `data/quickstart/mixed.png`. It checks the set of types because their order is immaterial. The second test reads separate images with known types.
+
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a> from the examples repository after `npm ci`.
+
+```bash
+node --test examples/recognition/choose-symbology/work-with-symbology-types.example.js
+```
+
+To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
+
+```javascript
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { fixture, readOne } = require('./examples/common/helpers');
+
+const { BarCodeReader, DecodeType, QualitySettings } = asposebarcode.recognition;
+
+test("Scan for a known set of types", () => {
+    const types = [DecodeType.CODE_39, DecodeType.QR];
+    const reader = new BarCodeReader(fixture('mixed.png'), null, types);
+    reader.setTimeout(10000);
+    assert.equal(Number(reader.getTimeout()), 10000);
+    const results = reader.readBarCodes();
+    assert.equal(results.length, 2);
+    const actual = new Set(results.map(result => result.getCodeType()));
+    assert.deepEqual(actual, new Set(types));
 });
-```
-  
-## **Get Barcode Reading Results**
-To load barcode reading results, it is needed to call the *ReadBarCodes* method that provides a [*BarCodeResult*](https://reference.aspose.com/barcode/nodejs/BarCodeResult) array. The current output can be accessed using the *getFoundBarCodes* method that enables getting decoding results or the *getFoundCount* method that returns the number of detected barcodes.  
 
-``` java
-//This sample shows how to obtain the barcode reading result
-let generator = new BarcodeGenerator(EncodeTypes.Code128, "12345");
-generator.save("test.png");
-let reader = new BarCodeReader("test.png", null,  [ DecodeType.CODE_39_STANDARD, DecodeType.CODE_128 ]);
-reader.readBarCodes().forEach(function(result, i, results)
-{
-    console.log("BarCode Type: " + result.getCodeTypeName());
-    console.log("BarCode CodeText: " + result.getCodeText());
-    console.log("BarCode Confidence: " + result.getConfidence());
-    console.log("BarCode ReadingQuality: " + result.getReadingQuality());
-    console.log("BarCode Angle: " + result.getRegion().getAngle());
-});
-```
-
-``` java
-//This sample shows how to read barcodes with BarCodeReader
-let reader = new BarCodeReader("test.png", null,  [ DecodeType.CODE_39_STANDARD, DecodeType.CODE_128 ]);
-reader.readBarCodes();
-for(let i = 0; reader.getFoundCount() > i; ++i)
-   console.log("BarCode CodeText: " +  reader.getFoundBarCodes()[i].getCodeText());
-```
-
-``` java
-//This sample shows how to read barcodes with BarCodeReader
-let reader = new BarCodeReader("test.png", null,  [ DecodeType.CODE_39_STANDARD, DecodeType.CODE_128 ]);
-reader.readBarCodes();
-for(let i = 0; reader.getFoundCount() > i; ++i)
-   console.log("BarCode CodeText: " + reader.getFoundBarCodes()[i].getCodeText());
-Value: The recognized barcodes count
-```
-
-## **Set Source Barcode**
-In ***Aspose.BarCode for Node.js via Java***, there are three ways to set the barcode recognition source: from an image file, from a bitmap, or from a stream. The following five raster image formats are supported: PNG, JPEG, BMP, TIFF, or GIF. Three options to set the source for barcodes reading are explained further. 
-
-### **Read Barcodes from Files**
-First of all, barcodes can be scanned and recognized from image files. The full or relative path to the source needs to be specified in the *BarCodeReader* constructor. Alternatively, the *setBarCodeImage* method can be used to pass the path to the existing object of class [*BarCodeReader*](https://reference.aspose.com/barcode/nodejs/BarCodeReader).  
-  
-### **Read Barcodes from Bitmap Objects**
-In ***Aspose.BarCode for Node.js via Java***, it is possible to use a graphical object or a bitmap as a source for barcode reading. Bitmap objects allow working with images consisting of pixel data. To read barcodes from a bitmap, the created bitmap object needs to be passed to the *BarCodeReader()* constructor or the *setBarCodeImage* method.  
-
-
-### **Read Barcodes from Streams**
-In ***Aspose.BarCode for Node.js via Java***, a stream (in a binary format) can be also used as a source for barcode recognition. This option can be useful in some situations owing to its versatility and accessibility without file systems. A stream to read barcodes from needs to be passed to the *BarCodeReader()* constructor or the *setBarCodeImage* method.
-
-
-## **Setting Target Barcode Types**
-***Aspose.BarCode for Node.js via Java*** supports barcode recognition for 60+ various barcode types. To improve the efficiency of the recognition process and optimize its timing, it is recommended to set target symbologies in advance. Otheriwse, the *DecodeType.ALL_SUPPORTED_TYPES* setting of the [*DecodeType*](https://reference.aspose.com/barcode/nodejs/global#DecodeType) global property will be used by default meaning that the library will look over all supported barcode types to check for their presence in the source image. Using this setting will increase the time needed to complete barcode recognition. 
-
-### **Listing Target Barcode Types in DecodeType**
-Target barcode types can be specified by grouping them in a list and passing it to the *BarCodeReader()* constructor or the *setBarCodeReadType* method.  
-
-
-### **Using Predefined Sets for Barcode Types**
-The [*DecodeType*](https://reference.aspose.com/barcode/nodejs/global#DecodeType) global property enables the following options for barcode reading:
--	*ALL_SUPPORTED_TYPES* - all available barcode types
--	*TYPES_1D* - all supported 1D types
--	*TYPES_2D* - all supported 2D types
--	*POSTAL_TYPES* - all available postal types
--	*MOST_COMMON_TYPES* - a set of most widespread barcode types defined according to Aspose recommendations
-
-The required set can be specified in the *BarCodeReader* constructor or passed to the *setBarCodeReadType* method.
-
-``` java
-//This sample shows how to detect 1D barcodes
-let reader = new BarCodeReader("test.png", null,  [DecodeType.TYPES_1D]);
-reader.readBarCodes().forEach(function(result, i, results)
-{
-   console.log("BarCode Type: " + result.getCodeTypeName());
-   console.log("BarCode CodeText: " + result.getCodeText());
+test("Read common linear, 2D, and postal types", () => {
+    const samples = [
+        ['code128.png', DecodeType.CODE_128, 'QUICK-START-128'],
+        ['ean13.png', DecodeType.EAN_13, '5901234123457'],
+        ['datamatrix.png', DecodeType.DATA_MATRIX, 'QUICK-START-DM'],
+        ['pdf417.png', DecodeType.PDF_417, 'QUICK-START-PDF417'],
+        ['postnet.png', DecodeType.POSTNET, '12345']
+    ];
+    for (const [name, type, text] of samples) {
+        readOne(fixture(name), type, text, {
+            configure: reader => reader.setQualitySettings(QualitySettings.getHighQuality())
+        });
+    }
 });
 ```
 
-## **Setting Target Barcode Regions**
-In ***Aspose.BarCode for Node.js via Java***, it is possible to specify target areas for barcode detection by creating one or several objects of class [*Rectangle*](https://reference.aspose.com/barcode/nodejs/Rectangle). Setting target regions allows improving recognition efficiency and avoiding the regions without any barcodes. Target areas have to be determined accurately as the Aspose library apply heuristic approaches to identify target barcode detection areas. Focusing on too many image regions can lead to recognition efficiency deterioration.
+## Handle the outcome
 
-### **Unique Target Region**
-To set one target area for barcode recognition, it is necessary to create an object of class [*Rectangle*](https://reference.aspose.com/barcode/nodejs/Rectangle) and then pass it to the *BarCodeReader* constructor or the *setBarCodeImage* method.  
-  
+`readBarCodes()` returns an array of `BarCodeResult` objects. Iterate over it or check its length before using the first element. An empty array means the reader returned no symbols for those settings. Handle unreadable input and recognition errors separately.
 
-### **Several Target Regions**
-It is also possible to set several target areas for barcode detection within the one source image. This can be done in the same way as described above for one target region, i.e., using the *BarCodeReader* constructor or the *setBarCodeImage* method.  
-  
+`setTimeout(10000)` sets a recognition time limit in milliseconds. The test reads the value back with `getTimeout()`. It does not deliberately trigger a timeout.
 
+## Reuse a reader for a batch
 
-## **Recognition Abortion Using Manual and Timeout Methods**
-Class [*BarCodeReader*](https://reference.aspose.com/barcode/nodejs/BarCodeReader) enables a method to interrupt the barcode reading process if it becomes unfeasible to complete. This method is called *setTimeOut* and is aimed to interrupt the barcode reading process immediately after the timeout value gets exceeded. By default, the *TimeOut* value is set to 0. It throws an exception called [*RecognitionAbortedException*](https://reference.aspose.com/barcode/nodejs/RecognitionAbortedException) if the recognition process could not be completed successfully.
-  
+When scanning several images, update the source with `setBarCodeImage()` before each call to `readBarCodes()`. Use `setBarCodeReadType()` if the candidate types change. Keep each returned result array with its source image. The [Quick Recognition examples](/barcode/nodejsjava/developer-guide/quick-start/quick-recognition-examples/) include a batch test.
+
+The Node.js call to `readBarCodes()` runs synchronously. A timer callback on the same JavaScript thread cannot interrupt a scan while that call is blocking. Set the reader timeout before starting recognition.
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/input-sources/input-sources.example.js" target="_blank" rel="noopener noreferrer">input-sources.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/roi/region-of-interest.example.js" target="_blank" rel="noopener noreferrer">region-of-interest.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/result-validation.example.js" target="_blank" rel="noopener noreferrer">result-validation.example.js</a>
+
+**API reference**  
+<a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcodereader/" target="_blank" rel="noopener noreferrer">BarCodeReader</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcoderesult/" target="_blank" rel="noopener noreferrer">BarCodeResult</a>
