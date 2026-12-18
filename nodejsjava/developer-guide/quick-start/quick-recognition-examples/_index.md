@@ -12,7 +12,10 @@ url: /nodejsjava/developer-guide/quick-start/quick-recognition-examples/
 
 Read symbols from files and image buffers, choose decode types, and adjust recognition settings.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-recognition.example.js" target="_blank" rel="noopener noreferrer">quick-recognition.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-recognition.example.js" target="_blank" rel="noopener noreferrer">quick-recognition.example.js</a>
+
+Run `npm ci` once in the examples repository. Each JavaScript block runs independently. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
 
 ## Read Code 39 from a file
 
@@ -22,23 +25,28 @@ Pass the image path, a region or `null` for the full image, and the expected sym
 const { asposebarcode } = require('aspose.barcode');
 const { BarCodeReader, DecodeType } = asposebarcode.recognition;
 
-const file = 'data/recognition/quickstart/code39.png';
+const file = 'data/quickstart/code39.png';
 const reader = new BarCodeReader(file, null, DecodeType.CODE_39);
 for (const result of reader.readBarCodes()) {
     console.log(result.getCodeTypeName(), result.getCodeText());
 }
 ```
 
-## Read bytes or Base64 from memory
+## Read image bytes or Base64 from memory
 
 Pass the encoded image bytes as a Buffer. You can pass the same value as a Base64 string when the application already holds the encoded representation.
 
 ```javascript
+const { asposebarcode } = require('aspose.barcode');
+const { BarCodeReader, DecodeType } = asposebarcode.recognition;
+
 const { readFileSync } = require('node:fs');
-const bytes = readFileSync('data/recognition/quickstart/code39.png');
+const bytes = readFileSync('data/quickstart/code39.png');
 for (const input of [bytes, bytes.toString('base64')]) {
     const reader = new BarCodeReader(input, null, DecodeType.CODE_39);
-    console.log(reader.readBarCodes()[0].getCodeText());
+    for (const result of reader.readBarCodes()) {
+        console.log(result.getCodeText());
+    }
 }
 ```
 
@@ -47,7 +55,10 @@ for (const input of [bytes, bytes.toString('base64')]) {
 A single scan can search for several known types. On the mixed fixture, the region shown below covers the QR code at the right side of the image.
 
 ```javascript
-const file = 'data/recognition/quickstart/mixed.png';
+const { asposebarcode } = require('aspose.barcode');
+const { BarCodeReader, DecodeType } = asposebarcode.recognition;
+
+const file = 'data/quickstart/mixed.png';
 const region = { x: 960, y: 0, width: 240, height: 300 };
 const types = [DecodeType.CODE_39, DecodeType.QR];
 const reader = new BarCodeReader(file, region, types);
@@ -56,15 +67,22 @@ console.log(reader.readBarCodes().map(result => result.getCodeTypeName()));
 
 ## Read a light-on-dark barcode
 
-Select a quality preset and enable inverse image recognition for the inverted QR fixture. Use the predefined decode groups or postal and GS1 types in the complete recognition example.
+Select a quality preset and enable inverse image recognition for the inverted QR fixture. The complete example also covers postal and GS1 types.
 
 ```javascript
+const { asposebarcode } = require('aspose.barcode');
+const { BarCodeReader, DecodeType } = asposebarcode.recognition;
+
 const { InverseImageMode, QualitySettings } = asposebarcode.recognition;
 const settings = QualitySettings.getNormalQuality();
 settings.setInverseImage(InverseImageMode.ENABLED);
-const reader = new BarCodeReader('data/recognition/quickstart/inverted-qr.png', null, DecodeType.QR);
+const reader = new BarCodeReader('data/quickstart/inverted-qr.png', null, DecodeType.QR);
 reader.setQualitySettings(settings);
 console.log(reader.readBarCodes().map(result => result.getCodeText()));
 ```
 
-Run `npm run quickstart:recognition` from the examples repository to check the complete suite. Fixtures are in `data/recognition/quickstart/`. With an optional product license, the tests can check the full output for all supported sample types.
+Run `npm run quickstart:recognition` from the examples repository to check the complete suite. Fixtures are in `data/quickstart/`. With an optional product license, the tests can check the full output for all supported sample types.
+
+## Distinguish an empty result from an invalid image
+
+The suite passes two different inputs to `BarCodeReader`. The valid image `data/quickstart/blank.png` contains no barcode, so `readBarCodes()` returns an empty array. The second input is a buffer containing the string `not an image`. The test expects an exception and the library may print `Invalid arguments`. Check that the test named `throws for invalid image data` passes.
