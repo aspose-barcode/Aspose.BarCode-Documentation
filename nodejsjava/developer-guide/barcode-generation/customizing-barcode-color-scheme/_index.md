@@ -3,7 +3,7 @@ title: "Set Barcode Colors"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 60
+weight: 100
 description: "Choose contrasting colors for the bars and background and style the text separately."
 url: /nodejsjava/modify-barcode-color/
 ---
@@ -32,32 +32,7 @@ The generator accepts hexadecimal color strings such as `#172A4A`. Keep a light 
 
 The example saves a dark blue Code 39 symbol on a light background. Reading the PNG verifies that the customized label still contains `COLOR-39`.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/colors.example.js" target="_blank" rel="noopener noreferrer">colors.example.js</a> from the examples repository after `npm ci`.
-
-```bash
-node --test examples/generation/visual-parameters/colors.example.js
-```
-
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
-
-```javascript
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { readOne, save } = require('./examples/common/helpers');
-
-const { BarcodeGenerator, EncodeTypes } = asposebarcode.generation;
-const { DecodeType } = asposebarcode.recognition;
-
-test("Color bars, background, and human-readable text", () => {
-    const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'COLOR-39');
-    const parameters = generator.getParameters();
-    parameters.setBackColor('#FAF5DF');
-    const barcode = parameters.getBarcode();
-    barcode.setBarColor('#172A4A');
-    barcode.getCodeTextParameters().setColor('#39567C');
-    readOne(save(generator, 'colors', 'color-scheme.png'), DecodeType.CODE_39, 'COLOR-39');
-});
-```
+For the complete example, see [Customize Barcode Colors](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/colors/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/colors.example.js" target="_blank" rel="noopener noreferrer">colors.example.js</a> on GitHub.
 
 ## Style a caption or border
 

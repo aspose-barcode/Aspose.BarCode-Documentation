@@ -4,7 +4,7 @@ description: "Set X-dimension for a narrow bar in a linear code or for a module 
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 100
+weight: 70
 url: /nodejsjava/developer-guide/barcode-generation/xdimension/
 ---
 

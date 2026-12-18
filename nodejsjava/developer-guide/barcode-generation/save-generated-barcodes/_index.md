@@ -1,16 +1,16 @@
 ---
 title: "Save Generated Barcodes"
-description: "Save a barcode as a raster image or as vector artwork and export encoded image data to a Node.js stream."
+description: "Save a barcode as a raster or vector image and create a Node.js readable stream from a PNG buffer."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 60
+weight: 140
 url: /nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/
 ---
 
 # Save Generated Barcodes
 
-Save a barcode as a raster image or as vector artwork and export encoded image data to a Node.js stream.
+Save a barcode as a raster or vector image and create a Node.js readable stream from a PNG buffer.
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a>
@@ -37,7 +37,7 @@ const { DecodeType } = asposebarcode.recognition;
 
 ## Save raster and vector output
 
-Select the format explicitly. PNG and GIF are raster formats. SVG is useful for scalable artwork. Verify a raster image with the reader and treat the vector file as output for a compatible renderer.
+Select the format explicitly. The test reads the PNG, checks the GIF signature and inspects the SVG markup. To check the appearance of the SVG, open it in a compatible renderer.
 
 ```javascript
 test("Save raster and vector output", () => {
@@ -52,12 +52,12 @@ test("Save raster and vector output", () => {
 });
 ```
 
-## Return a PNG stream
+## Create a Node.js readable stream from a PNG buffer
 
-`generateBarCodeImage()` returns Base64. Convert it to a `Buffer` before creating a Node.js readable stream or writing it to an HTTP response.
+`generateBarCodeImage(BarCodeImageFormat.PNG)` returns the complete PNG as a Base64 string. Decode it into a `Buffer` before calling `Readable.from()`. The stream makes the bytes available to Node.js consumers. The entire image is already in memory when the stream is created.
 
 ```javascript
-test("Return a PNG stream", async () => {
+test("Create a Node.js readable stream from a PNG buffer", async () => {
     const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'STREAM-39');
     const base64 = generator.generateBarCodeImage(BarCodeImageFormat.PNG);
     const stream = Readable.from([Buffer.from(base64, 'base64')]);

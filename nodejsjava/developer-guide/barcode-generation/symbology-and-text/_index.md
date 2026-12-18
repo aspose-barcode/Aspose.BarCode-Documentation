@@ -1,16 +1,16 @@
 ---
 title: "Barcode Symbology and Text"
-description: "Select an encoding type and choose between string, Unicode ECI, and binary input."
+description: "Set the barcode text, switch from Code 39 to Code 128, and encode binary data in a QR Code."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 80
+weight: 10
 url: /nodejsjava/developer-guide/barcode-generation/symbology-and-text/
 ---
 
 # Barcode Symbology and Text
 
-Select an encoding type and choose between string, Unicode ECI, and binary input.
+Set the barcode text, switch from Code 39 to Code 128, and encode binary data in a QR Code.
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-codetext/symbology-and-text.example.js" target="_blank" rel="noopener noreferrer">symbology-and-text.example.js</a>
@@ -33,21 +33,35 @@ const { BarcodeGenerator, EncodeTypes, QREncodeMode } = asposebarcode.generation
 const { BarCodeReader, DecodeType } = asposebarcode.recognition;
 ```
 
-## Set the symbology and payload
+## Select Code 39 and update the payload
 
-Choose the symbology that fits your payload and scanner. Use `setCodeText()` when the payload is available after constructing the generator.
+Choose the symbology in the constructor. Call `setCodeText()` to replace `INITIAL` with `ITEM-39` before generating the image.
 
 ```javascript
-test("Set the symbology and payload", () => {
+test("Select Code 39 and update the payload", () => {
     const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'INITIAL');
     generator.setCodeText('ITEM-39');
     readOne(png(generator), DecodeType.CODE_39, 'ITEM-39');
 });
 ```
 
+## Switch from Code 39 to Code 128
+
+Call `setBarcodeType()` on the same generator. The test checks that the new type is Code 128, the text is unchanged and the resulting image can be read as Code 128. Choose data that both types support.
+
+```javascript
+test("Change the symbology and keep the payload", () => {
+    const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'ITEM-39');
+    generator.setBarcodeType(EncodeTypes.CODE_128);
+    assert.equal(generator.getBarcodeType(), EncodeTypes.CODE_128);
+    assert.equal(generator.getCodeText(), 'ITEM-39');
+    readOne(png(generator), DecodeType.CODE_128, 'ITEM-39');
+});
+```
+
 ## Encode binary data
 
-Pass a `Buffer` for binary data. For QR, select binary mode and compare the raw decoded bytes. Use the UTF-8 ECI example under Generate QR Code for a Unicode string.
+For a QR Code, select binary mode and pass a `Buffer` to `setCodeText()`. The test checks the result count and type. With a license, it also compares the decoded bytes with the input. For Unicode strings, see [Generate QR Codes](/barcode/nodejsjava/developer-guide/barcode-generation/generate-qr-code/).
 
 ```javascript
 test("Encode binary data", () => {

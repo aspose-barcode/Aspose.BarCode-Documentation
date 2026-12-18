@@ -3,7 +3,7 @@ title: "Customize Barcode Appearance"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 30
+weight: 80
 description: "Control the space occupied by a barcode, its quiet zones, rotation and border."
 url: /nodejsjava/customize-barcodes/
 ---
@@ -30,45 +30,7 @@ The image width and height describe the whole label. The X-dimension, bar height
 
 The first test controls the module width and bar height of Code 39. The second uses a fixed 600 × 150 pixel canvas. If a longer value no longer fits, increase the available width or reconsider the module size. Keep sufficient blank space to the left and right.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> from the examples repository after `npm ci`.
-
-```bash
-node --test examples/generation/size/barcode-size.example.js
-```
-
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
-
-```javascript
-const assert = require('node:assert/strict');
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { generate, pngSize, readOne, save } = require('./examples/common/helpers');
-
-const { AutoSizeMode, BarcodeGenerator, EncodeTypes } = asposebarcode.generation;
-const { DecodeType } = asposebarcode.recognition;
-
-test("Control module size and bar height", () => {
-    const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'SIZE-39');
-    const parameters = generator.getParameters();
-    parameters.setResolution(300);
-    const barcode = parameters.getBarcode();
-    barcode.getXDimension().setMillimeters(0.34);
-    barcode.getBarHeight().setMillimeters(16);
-    barcode.getPadding().getLeft().setMillimeters(4);
-    barcode.getPadding().getRight().setMillimeters(4);
-    readOne(save(generator, 'size', 'physical-size.png'), DecodeType.CODE_39, 'SIZE-39');
-});
-
-test("Fit the symbol into a fixed image", () => {
-    const image = generate(EncodeTypes.CODE_39, 'SIZE-39', parameters => {
-        parameters.setAutoSizeMode(AutoSizeMode.NEAREST);
-        parameters.getImageWidth().setPixels(600);
-        parameters.getImageHeight().setPixels(150);
-    });
-    assert.deepEqual(pngSize(image), { width: 600, height: 150 });
-    readOne(image, DecodeType.CODE_39, 'SIZE-39');
-});
-```
+For the complete example, see [Customize Barcode Size](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/barcode-size/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> on GitHub.
 
 ## Adjust the surrounding layout
 
@@ -84,11 +46,29 @@ Set the rotation angle through `setRotationAngle()` on the image parameters. A d
 | --- | --- |
 | ![45 degrees](rotationangle+45.png) | ![90 degrees](rotationangle+90.png) |
 
+Use negative angles to rotate in the opposite direction.
+
+| −45 degrees | −90 degrees | 180 degrees |
+| --- | --- | --- |
+| ![−45 degrees](rotationangle-45.png) | ![−90 degrees](rotationangle-90.png) | ![180 degrees](rotationangle180.png) |
+
 The image border and the bearer bars of an ITF-14 symbol serve different purposes. Change them independently. For measured ink spread on the target printer, use `getBarWidthReduction().setPixels()` to specify the reduction.
 
 | Solid border | Dashed border | Dotted border |
 | --- | --- | --- |
 | ![Solid border](bordersolid.png) | ![Dashed border](borderdash.png) | ![Dotted border](borderdot.png) |
+
+## Compensate for ink spread
+
+Compare the original symbol with a reduced version at the same print resolution. Excessive reduction can break narrow bars or leave gaps in a matrix. Print and scan a test sheet before choosing a value.
+
+| Code 128 without reduction | Code 128 with a 3 px reduction |
+| --- | --- |
+| ![Code 128 without reduction](code128barwidthreduction0.png) | ![Code 128 with a 3 px reduction](code128barwidthreduction3.png) |
+
+| Data Matrix without reduction | Data Matrix with a 4 px reduction |
+| --- | --- |
+| ![Data Matrix without reduction](datamatrixbarwidthreduction0.png) | ![Data Matrix with a 4 px reduction](datamatrixbarwidthreduction4.png) |
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/image-and-layout-parameters.example.js" target="_blank" rel="noopener noreferrer">image-and-layout-parameters.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/rotation.example.js" target="_blank" rel="noopener noreferrer">rotation.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/borders.example.js" target="_blank" rel="noopener noreferrer">borders.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a>
