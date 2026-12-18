@@ -1,139 +1,87 @@
 ---
-title: Set Barcode Text
+title: "Format Barcode Text and Captions"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 50
-description: "How to Set Barcode Text and Captions in Aspose.BarCode for Node.js"
-keywords: "Generate Barcodes, Customize Barcode Image, Change Barcode Text, Barcode Appearance in Aspose.BarCode for Node.js, Work with Barcode Image in Aspose.BarCode for Node.js, Set Barcode Text in Aspose.BarCode, Generate Barcode with Caption, Generate Barcodes in Aspose.BarCode"
+description: "Control where the encoded value appears and add separate captions above or below a barcode."
 url: /nodejsjava/set-barcode-text/
 ---
 
-This article describes how to work with text placed on barcode images. ***Aspose.BarCode for Node.js via Java*** enables customizing various parameters of barcode text: visibility, font, spacings, text location, and wrapping modes.
+# Format Barcode Text and Captions
 
-{{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/nodejsjava/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
+Control where the encoded value appears and add separate captions above or below a barcode.
 
-## **Overview**
-***Aspose.BarCode for Node.js via Java*** allows developers to add human-readable text on barcode images in three different forms shown in the scheme below: main text label, top caption, and bottom caption. Any of these elements can be placed optionally or hidden.
-    
-<p align="center"><img src="barcode_text_scheme.png"></p>
-   
-## **Barcode Text**
-The main barcode text label contains short text information detached from bars by spacings. This text label can take six positions, as explained in the figure below: top center, top left, top right, bottom center, bottom left, or bottom right.
-  
-<p align="center"><img src="codetext_scheme.png"></p>
-   
-### **Text Visibility**
-***Aspose.BarCode for Node.js via Java*** allows developers to visualize or hide barcode text. If there is no need to put human-readable text on a barcode image, barcode images can be generated without text labels, as shown below.
-  
-<p align="center"><img src="codetexthide.png"></p>  
-   
-  
-### **Text Positioning**
-The position of a barcode text label can be modified by customizing two parameters: alignment and location. These parameters can be set using *setLocation* and *setAlignment* methods of class [CodetextParameters](https://reference.aspose.com/barcode/nodejs/CodetextParameters).
-  
-#### **Location**
-  
-The *setLocation* method allows setting the vertical position of a text label, namely, placing it above or below bars, as shown in figures below. The default setting is *Below*. 
-  
-|Text Location|Above Barcode|Below Barcode|
-| :-: | :-: | :-: |
-| |<img src="codetextlocationabove.png">|<img src="codetextlocationbelow.png">|
-  
-  
-#### **Alignment**
-  
-The *setAlignment* method is used to set the horizontal position of a text label in a barcode image: right-side, left-side, or center, as illustrated in figures below. The default setting of barcode text alignment is *CENTER*. 
-  
-|Text Alignment|Left|Center|Right|
-| :-: | :-: | :-: | :-: |
-| |<img src="codetextaligmentleft.png">|<img src="codetextaligmentcenter.png">|<img src="codetextaligmentright.png">|
-  
-### **Spacing between Bars and Text Label**
-The default spacing (gap) between bars and a text label is equal to 2pt. It is possible to modify this spacing using the *setSpace* method of class [*CodetextParameters*](https://reference.aspose.com/barcode/nodejs/CodetextParameters). This method is not applicable to several barcode types, including EAN-13, EAN-8, UPC-E, UPC-A, ISMN, ISBN, ISSN, and UpcaGs1DatabarCoupon.  
-  
-Sample barcode images shown below have been created with various spacing settings (five and forty pixels).
-  
-|Text Spacing|Is Set to 5 Pixels|Is Set to 40 Pixels|
-| :-: | :-: | :-: |
-| |<img src="codetextspace5pixels.png">|<img src="codetextspace40pixels.png">|
-  
-  
-### **Font Settings**
-To manage barcode text font, ***Aspose.BarCode for Node.js via Java*** provides *setFont* and *setFontMode* methods of class [*CodetextParameters*](https://reference.aspose.com/barcode/nodejs/CodetextParameters). The default font setting is Arial 5pt regular. This setting is ignored if the *Auto* mode is enabled using the *setFontMode* method. This method is used to manage font size settings automatically. If it is called passing the *Auto* value, font size is determined automatically based on *xDimension* in such a way that the text label should take only one text line. *FontMode.AUTO* is recommended when *AutoSizeMode.NEAREST* or *AutoSizeMode.INTERPOLATION* settings are enabled. Alternatilvely, setting *FontMode.MANUAL* allows managing font size manually. Other font parameters, including font style, are set similarly in both *Auto* and *Manual* modes.  
-  
-Barcode images shown below have been created with these two font modes. 
-    
-|Font Setting Mode|Auto|Manual|
-| :-: | :-: | :-: |
-| |<img src="codetextfontmodeauto.png">|<img src="codetextfontmodemanual.png">|
-  
+The code text is the data supplied to the encoder. Human-readable text displays that data on the label. Captions are independent strings such as a department name or a handling instruction.
 
-### **NoWrap Mode for Text**
-It is possible to avoid line breaks in text that is too long for a single row using the *setNoWrap* method of class [*CodetextParameters*](https://reference.aspose.com/barcode/nodejs/CodetextParameters). When the *True* setting is enabled, the text label is displayed in a single row regardless of the text length. The default setting is *False*. Barcode images shown below have been created with different *NoWrap* settings.
+![Encoded text and caption positions on a label](barcode_text_scheme.png)
 
-|Text Wrapping Mode|Wrap|No Wrap|
-| :-: | :-: | :-: |
-| |<img src="codetextlongtextwrap.png">|<img src="codetextlongtextnowrap.png">|
-  
-  
-## **Replacing Barcode Text in 2D Barcodes**
-To replace barcode text in 2D barcodes with some other text label with improved readability without modifications of the barcode image itself, it is possible to call the *setTwoDDisplayText* method of class [*CodetextParameters*](https://reference.aspose.com/barcode/nodejs/CodetextParameters) and pass new text to be placed. This is applicable to selected 2D types, including QR Code, Aztec, DataMatrix, MaxiCode, PDF417, and DotCode.  
-  
-The sample barcode image shown below has been created using the *TwoDDisplayText* setting.
-  
-<p align="center"><img src="codetexttwoddisplaytext.png"></p>
-  
-  
-## **Caption**  
-***Aspose.BarCode for Node.js via Java*** allows developers to place additional text labels in a barcode image in form of captions above and below barcodes. As demonstrated in the figure below, such text captions have a parameter called *Padding* that allows modifying spacing size between captions and the nearest element (barcodes, main text label, or borders). Both text captions are disabled by default. If required, they can be shown by one or both simulteneously.
-     
-<p align="center"><img src="caption_scheme.png"></p>
-  
-### **Caption Visibility**
+## Add two captions
 
-As stated above, additional text captions *CaptionAbove* and *CaptionBelow* are disabled by default. When required, top and bottom caption labels can be shown independently from each other or enabled simulteneously. The *setVisible* method of class [*CaptionParameters*](https://reference.aspose.com/barcode/nodejs/CaptionParameters) can be used to display one or two captions. Then, caption text can be inserted through the *setText* method. If required, caption labels can replace main text in 1D barcodes by enabling the former and disabling the latter. Figures given below demonstrate how caption positioning options.
-  
-|Caption Visibility|Above|Below|
-| :-: | :-: | :-: |
-| |<img src="captionvisibleabove.png">|<img src="captionvisiblebelow.png">|
-  
-    
-### **Text Positioning**
-The *setAlignment* method of class [*CaptionParameters*](https://reference.aspose.com/barcode/nodejs/CaptionParameters) allows modifying horizontal positions of caption labels in three directions: right, left, and center. The default position of captions is center. Figures shown below demonstrate barcode images with the top caption label with different alignment positions.
-  
-|Caption Alignment|Left|Center|Right|
-| :-: | :-: | :-: | :-: |
-| |<img src="captionalignmentleft.png">|<img src="captionalignmentcenter.png">|<img src="captionalignmentright.png">|
-  
-   
-### **Caption Padding**
-The *setPadding* method of class [*CaptionParameters*](https://reference.aspose.com/barcode/nodejs/CaptionParameters) can be used to manage spacings for text captions. By default, the spacinng value is set to {5pt; 5pt; 0; 5pt} for the top caption and {0; 5pt; 5pt; 5pt} for the bottom one according to the standard Rectangle setting {Top, Left, Bottom, Right}. This method is inapplicable when captions are disabled. Barcode images shown below have been generated with different padding settings.
-  
-|Caption Padding|Is Set to 5 Pixels|Is Set to 40 Pixels|
-| :-: | :-: | :-: |
-| |<img src="captionpadding5pixels.png">|<img src="captionpadding40pixels.png">|
-  
+Get the upper and lower caption objects from the image parameters. Set the text and visibility for each. The example reads the generated label to verify that its encoded value remains `BOX-39`.
 
-### **Caption Font**
-***Aspose.BarCode for Node.js via Java*** does not enable automatic font size setting based on barcode size. Accordingly, caption font size requires manual setting. For top and bottom captions, various parameters, including font style and size can be set independently. Caption font can be customized through special methods of class [*FontUnit*](https://reference.aspose.com/barcode/nodejs/FontUnit), *setStyle* and *getSize*. The default setting for caption font is Arial 8pt regular. 
-The barcode image shown below explains different caption font settings.
-   
-<p align="center"><img src="captionfont.png"></p>
-  
-``` java
- let generator = new BarcodeGenerator(EncodeTypes.CODE_128);
-  generator.getParameters().getCaptionAbove().setText("CAPTION ABOOVE");
-  generator.getParameters().getCaptionAbove().setVisible(true);
-  generator.getParameters().getCaptionAbove().getFont().setStyle(FontStyle.ITALIC);
-  generator.getParameters().getCaptionAbove().getFont().getSize().setPoint(25);
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/customize-captions.example.js" target="_blank" rel="noopener noreferrer">customize-captions.example.js</a> from the examples repository after `npm ci`.
+
+```bash
+node --test examples/generation/visual-parameters/customize-captions.example.js
 ```
 
-### **NoWrap Mode for Caption**
+To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
 
-The *setNoWrap* method of class [*CaptionParameters*](https://reference.aspose.com/barcode/nodejs/CaptionParameters) allows disabling text line breaks when a text string is too large to fit in one line. When this method is called passing the *True* value, caption text is always displayed as a single line. Barcode images below show the difference between *setNoWrap.TRUE* and *setNoWrap.FALSE* settings.
-  
-|Caption Wrapping|Is Set to *Wrap*|Is Set to *No Wrap*|
-| :-: | :-: | :-: |
-| |<img src="captiontextwrap.png">|<img src="captiontextnowrap.png">|
-  
+```javascript
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { readOne, save } = require('./examples/common/helpers');
+
+const { BarcodeGenerator, EncodeTypes, TextAlignment } = asposebarcode.generation;
+const { DecodeType } = asposebarcode.recognition;
+
+test("Add captions above and below", () => {
+    const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'BOX-39');
+    const parameters = generator.getParameters();
+    const caption = parameters.getCaptionAbove();
+    caption.setText('Warehouse inventory');
+    caption.setVisible(true);
+    caption.setAlignment(TextAlignment.CENTER);
+    caption.setTextColor('#234063');
+    caption.getFont().getSize().setPoint(12);
+    caption.getPadding().getBottom().setPixels(8);
+
+    const below = parameters.getCaptionBelow();
+    below.setText('Receiving');
+    below.setVisible(true);
+    readOne(save(generator, 'captions', 'two-captions.png'), DecodeType.CODE_39, 'BOX-39');
+});
+```
+
+| Left alignment | Center alignment | Right alignment |
+| --- | --- | --- |
+| ![Left alignment](captionalignmentleft.png) | ![Center alignment](captionalignmentcenter.png) | ![Right alignment](captionalignmentright.png) |
+
+## Move or hide the human-readable value
+
+Obtain `getCodeTextParameters()` from the barcode parameters. Choose `CodeLocation.ABOVE`, `BELOW` or `NONE` through `setLocation()`. Hiding the visible text leaves the data encoded in the symbol.
+
+| Text above | Text below | Text hidden |
+| --- | --- | --- |
+| ![Text above](codetextlocationabove.png) | ![Text below](codetextlocationbelow.png) | ![Text hidden](codetexthide.png) |
+
+For a fixed font size, select `FontMode.MANUAL` and configure `getFont().getSize()`. Use `getSpace()` to separate text from bars and `setAlignment()` to align the line. Call `setNoWrap(true)` to keep a caption on one line. Use `setNoWrap(false)` to allow wrapping when space is limited.
+
+| Single line | Wrapping enabled |
+| --- | --- |
+| ![Single line](captiontextnowrap.png) | ![Wrapping enabled](captiontextwrap.png) |
+
+See [Customize Text and Font](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/customize-text-font/) for the complete text visibility test.
+
+## Label a 2D symbol
+
+For QR Code, Data Matrix, PDF417, Aztec, MaxiCode and DotCode, use `getCodeTextParameters().setTwoDDisplayText(label)` to display a short label instead of a long encoded string. Select a visible location. Read the symbol back to check the encoded value independently of the label.
+
+Caption padding controls the space around the caption itself. For example, `getCaptionAbove().getPadding().getBottom().setPixels(8)` adds space below the upper caption. The barcode padding remains a separate setting.
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/customize-text-font.example.js" target="_blank" rel="noopener noreferrer">customize-text-font.example.js</a>
+
+**API reference**  
+<a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/captionparameters/" target="_blank" rel="noopener noreferrer">CaptionParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/codetextparameters/" target="_blank" rel="noopener noreferrer">CodetextParameters</a>
