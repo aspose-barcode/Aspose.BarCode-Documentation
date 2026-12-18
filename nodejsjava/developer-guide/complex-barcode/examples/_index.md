@@ -12,41 +12,38 @@ url: /nodejsjava/developer-guide/complex-barcode/examples/
 
 Check carrier recognition and business fields in complete generation and decoding workflows.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/examples/complex-barcode-examples.example.js" target="_blank" rel="noopener noreferrer">complex-barcode-examples.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/examples/complex-barcode-examples.example.js" target="_blank" rel="noopener noreferrer">complex-barcode-examples.example.js</a>
 
-Run the linked file with the Node.js test runner from the examples repository. Its imports and shared helpers are used in the snippets below.
+After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
 node --test examples/complex/examples/complex-barcode-examples.example.js
 ```
 
-## Round-trip Swiss QR and HIBC PAS
+The sample data comes from <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/sample-models.js" target="_blank" rel="noopener noreferrer">sample-models.js</a>.
 
-Use the appropriate decoder for each business standard. For batch jobs, associate the expected carrier and parser with each entry rather than assuming a single parser can decode every image.
+To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.
 
 ```javascript
-const codetext = new SwissQRCodetext();
-const bill = codetext.getBill();
-bill.setVersion(QrBillStandardVersion.V2_0);
-bill.setAccount('CH4431999123000889012');
-bill.setAmount(100.25);
-bill.setCurrency('CHF');
-const creditor = new Address();
-creditor.setName('Demo Supplies AG');
-creditor.setStreet('Rue du Lac');
-creditor.setHouseNo('12');
-creditor.setPostalCode('2501');
-creditor.setTown('Biel');
-creditor.setCountryCode('CH');
-bill.setCreditor(creditor);
-bill.setReference('210000000003139471430009017');
-bill.setUnstructuredMessage('Invoice DEMO-1');
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { licensed, png, readOne } = require('./examples/common/helpers');
+const { createSwissQR, createHibcPas } = require('./examples/complex/sample-models');
 
-const pas = new HIBCPASCodetext();
-pas.setBarcodeType(EncodeTypes.HIBC_DATA_MATRIX_PAS);
-pas.setDataLocation(HIBCPASDataLocation.PATIENT);
-pas.addRecord(HIBCPASDataType.LABELER_IDENTIFICATION_CODE, 'A123');
-pas.addRecord(HIBCPASDataType.MANUFACTURER_SERIAL_NUMBER, 'SERIAL123');
+const { DecodeType } = asposebarcode.recognition;
+const { ComplexBarcodeGenerator, ComplexCodetextReader } = asposebarcode.complexBarcode;
+```
+
+## Verify Swiss QR and HIBC PAS data
+
+Use the appropriate decoder for each business standard. For batch jobs, associate the expected carrier and parser with each entry.
+
+```javascript
+test("Verify Swiss QR and HIBC PAS carriers and structured fields", () => {
+    const codetext = createSwissQR();
+    const pas = createHibcPas();
 
     const cases = [
         [codetext, DecodeType.QR, ComplexCodetextReader.tryDecodeSwissQR],
@@ -55,8 +52,13 @@ pas.addRecord(HIBCPASDataType.MANUFACTURER_SERIAL_NUMBER, 'SERIAL123');
     const models = cases.map(([source, type, decode]) => {
         const result = readOne(png(new ComplexBarcodeGenerator(source)), type);
         const text = licensed ? result.getCodeText() : source.getConstructedCodetext();
-        return decode(text);
+        const model = decode(text);
+        assert.ok(model);
+        return model;
     });
     assert.equal(models[0].getBill().getReference(), '210000000003139471430009017');
     assert.equal(models[1].getRecords()[1].getData(), 'SERIAL123');
+});
 ```
+
+With a license, the test decodes the recognized text. In evaluation mode the text may be masked, so the test verifies the carrier image and parses the original constructed payload separately.

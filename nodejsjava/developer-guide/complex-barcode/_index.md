@@ -1,5 +1,5 @@
 ---
-title: "Complex Barcode"
+title: "Complex Barcodes"
 description: "Work with barcodes carrying industry-specific data models, from Swiss QR payments to postal labels."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
@@ -8,11 +8,12 @@ weight: 60
 url: /nodejsjava/developer-guide/complex-barcode/
 ---
 
-# Complex Barcode
+# Complex Barcodes
 
 Work with barcodes carrying industry-specific data models, from Swiss QR payments to postal labels.
 
-Complete example. <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/examples/complex-barcode-examples.example.js" target="_blank" rel="noopener noreferrer">complex-barcode-examples.example.js</a>
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/examples/complex-barcode-examples.example.js" target="_blank" rel="noopener noreferrer">complex-barcode-examples.example.js</a>
 
 ## In this section
 
