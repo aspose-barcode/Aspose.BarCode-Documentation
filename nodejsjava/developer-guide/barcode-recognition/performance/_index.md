@@ -4,7 +4,7 @@ description: "Choose recognition presets and refine the settings for scale, cont
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 60
+weight: 90
 url: /nodejsjava/developer-guide/barcode-recognition/performance/
 ---
 

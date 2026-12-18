@@ -4,7 +4,7 @@ type: docs
 description: "Choose how the reader validates checksums and interprets the data stored in a symbol."
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 20
+weight: 40
 url: /nodejsjava/barcode-reading-settings/
 ---
 
@@ -24,49 +24,33 @@ A Code 39 label can carry an optional check character. Choose a policy that matc
 | `OFF` | Reads it without requiring an optional checksum. |
 | `ON` | Rejects the ordinary sample and accepts the sample with a valid check character. |
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a> from the examples repository after `npm ci`.
-
-```bash
-node --test examples/recognition/special-parameters/checksum-validation.example.js
-```
-
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
-
-```javascript
-const assert = require('node:assert/strict');
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { fixture, readOne } = require('./examples/common/helpers');
-
-const { BarCodeReader, ChecksumValidation, DecodeType } = asposebarcode.recognition;
-
-test("Compare checksum modes", () => {
-    const file = fixture('code39.png');
-    for (const mode of [ChecksumValidation.DEFAULT, ChecksumValidation.OFF]) {
-        readOne(file, DecodeType.CODE_39, 'QUICK-START-39', {
-            configure: reader => reader.getBarcodeSettings().setChecksumValidation(mode)
-        });
-    }
-    const required = new BarCodeReader(file, null, DecodeType.CODE_39);
-    required.getBarcodeSettings().setChecksumValidation(ChecksumValidation.ON);
-    assert.deepEqual(required.readBarCodes(), []);
-    readOne(fixture('code39-checksum.png'), DecodeType.CODE_39, 'QUICK-START-39C', {
-        configure: reader => reader.getBarcodeSettings().setChecksumValidation(ChecksumValidation.ON)
-    });
-});
-```
+For the complete example, see [Checksum Validation](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/checksum-validation/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a> on GitHub.
 
 For the checked sample, the assertion expects `QUICK-START-39C`, including the check character `C`. Other symbologies can have mandatory checksums and different rules for returning check digits.
 
 ## Interpret the payload
 
-- Use `setStripFNC()` to control how function characters are handled. Verify the separators required by the receiving application before stripping them.
+- Use `setStripFNC(true)` to remove function characters. The default setting is `false`. See [Strip FNC](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/strip-fnc/) for an example with GS1-128. Verify the separators required by the receiving application before stripping them.
 - Use `setDetectEncoding()` to control encoding detection. Retain `getCodeBytes()` when the original bytes matter.
 - For Australia Post, use `getAustraliaPost()` to match the customer information table used by the sender.
 
 ## Handle Australia Post fill patterns
 
 The C table can interpret trailing fill patterns as data. For example, three final `3` bar states can decode to the letter `z`. Call `setIgnoreEndingFillingPatternsForCTable(true)` on the Australia Post settings if the sender uses those states for padding. Verify labels with meaningful trailing characters before enabling this option.
+
+## Match the settings to the data
+
+Function characters in Code 128, character encoding in QR Code and customer information in Australia Post require different decisions. Check the expected output with the system that created the label.
+
+| Code 128 with function characters | QR Code with multilingual text |
+| --- | --- |
+| ![Code 128 with function characters](code128fnc.png) | ![QR Code with multilingual text](qrdetectencoding.png) |
+
+For Australia Post, confirm which interpretation applies to the customer information field. See [Australia Post Parameters](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/australian-post-parameters/) for a working example.
+
+| C table | N table |
+| --- | --- |
+| ![C table](australiapostctable.png) | ![N table](australiapostntable.png) |
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/detect-encoding.example.js" target="_blank" rel="noopener noreferrer">detect-encoding.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/strip-fnc.example.js" target="_blank" rel="noopener noreferrer">strip-fnc.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/australian-post-parameters.example.js" target="_blank" rel="noopener noreferrer">australian-post-parameters.example.js</a>

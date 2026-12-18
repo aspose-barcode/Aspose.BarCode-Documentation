@@ -4,7 +4,7 @@ description: "Search for a list of candidate symbologies or choose a single expe
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 40
+weight: 10
 url: /nodejsjava/developer-guide/barcode-recognition/barcode-properties/work-with-symbology-types/
 ---
 

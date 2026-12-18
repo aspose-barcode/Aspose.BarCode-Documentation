@@ -4,7 +4,7 @@ description: "Provide encoded image data as a file path, a Node.js Buffer, or Ba
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 30
+weight: 20
 url: /nodejsjava/developer-guide/barcode-recognition/input-sources/
 ---
 

@@ -4,7 +4,7 @@ description: "Locate recognized barcodes in source image pixel coordinates."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 20
+weight: 40
 url: /nodejsjava/developer-guide/barcode-recognition/barcode-properties/coordinates/
 ---
 

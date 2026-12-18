@@ -4,7 +4,7 @@ description: "Apply symbology-specific checksum, encoding, and customer informat
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 80
+weight: 50
 url: /nodejsjava/developer-guide/barcode-recognition/special-parameters/
 ---
 
@@ -21,4 +21,4 @@ Apply symbology-specific checksum, encoding, and customer information settings.
 - [Australia Post Parameters](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/australian-post-parameters/). Choose the customer information interpretation table for Australia Post barcodes.
 - [Checksum Validation](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/checksum-validation/). Use DEFAULT, ON, and OFF for recognition-side checksum handling.
 - [Detect Encoding](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/detect-encoding/). Enable automatic text encoding detection or take responsibility for decoding the raw bytes.
-- [Strip FNC](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/strip-fnc/). Inspect how StripFNC changes Code 128 output and compare it with formatted GS1 output.
+- [Strip FNC](/barcode/nodejsjava/developer-guide/barcode-recognition/special-parameters/strip-fnc/). Compare Code 128 text with and without FNC characters and inspect formatted GS1 output.

@@ -24,48 +24,7 @@ Pass `null` for the entire image. If a label always appears in the same position
 
 Use a `DecodeType` value for a known type or an array for a mixed label. The first test reads the Code 39 and QR symbols from `data/quickstart/mixed.png`. It checks the set of types because their order is immaterial. The second test reads separate images with known types.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a> from the examples repository after `npm ci`.
-
-```bash
-node --test examples/recognition/choose-symbology/work-with-symbology-types.example.js
-```
-
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
-
-```javascript
-const assert = require('node:assert/strict');
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { fixture, readOne } = require('./examples/common/helpers');
-
-const { BarCodeReader, DecodeType, QualitySettings } = asposebarcode.recognition;
-
-test("Scan for a known set of types", () => {
-    const types = [DecodeType.CODE_39, DecodeType.QR];
-    const reader = new BarCodeReader(fixture('mixed.png'), null, types);
-    reader.setTimeout(10000);
-    assert.equal(Number(reader.getTimeout()), 10000);
-    const results = reader.readBarCodes();
-    assert.equal(results.length, 2);
-    const actual = new Set(results.map(result => result.getCodeType()));
-    assert.deepEqual(actual, new Set(types));
-});
-
-test("Read common linear, 2D, and postal types", () => {
-    const samples = [
-        ['code128.png', DecodeType.CODE_128, 'QUICK-START-128'],
-        ['ean13.png', DecodeType.EAN_13, '5901234123457'],
-        ['datamatrix.png', DecodeType.DATA_MATRIX, 'QUICK-START-DM'],
-        ['pdf417.png', DecodeType.PDF_417, 'QUICK-START-PDF417'],
-        ['postnet.png', DecodeType.POSTNET, '12345']
-    ];
-    for (const [name, type, text] of samples) {
-        readOne(fixture(name), type, text, {
-            configure: reader => reader.setQualitySettings(QualitySettings.getHighQuality())
-        });
-    }
-});
-```
+For the complete example, see [Work with Symbology Types](/barcode/nodejsjava/developer-guide/barcode-recognition/barcode-properties/work-with-symbology-types/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a> on GitHub.
 
 ## Handle the outcome
 

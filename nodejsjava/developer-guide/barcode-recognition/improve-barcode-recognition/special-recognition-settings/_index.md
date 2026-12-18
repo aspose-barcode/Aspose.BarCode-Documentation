@@ -18,37 +18,9 @@ Select a recognition setting based on the image defect and check the result on a
 | --- | --- |
 | ![Missing ink in Code 128](code128_whitespots.png) | ![Noise in Data Matrix](datamatrix_noised.png) |
 
-Start with a known barcode type and a fresh preset for each experiment. The first sample contains noise. `BarcodeQualityMode.LOW` describes the expected quality of the input. The second image is blurred, so the example selects `DeconvolutionMode.SLOW`. Both settings refine the High Quality preset.
+Start with a known barcode type and a fresh preset for each experiment. In the linked tests, `BarcodeQualityMode.LOW` describes the expected quality of a noisy input. For a blurred input, the example selects `DeconvolutionMode.SLOW`. Both settings refine the High Quality preset.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/reading-damaged-barcode.example.js" target="_blank" rel="noopener noreferrer">reading-damaged-barcode.example.js</a> from the examples repository after `npm ci`.
-
-```bash
-node --test examples/recognition/performance/reading-damaged-barcode.example.js
-```
-
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
-
-```javascript
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { fixture, readOne } = require('./examples/common/helpers');
-
-const { BarcodeQualityMode, DecodeType, DeconvolutionMode, QualitySettings } = asposebarcode.recognition;
-
-test("Recover recognizable data from degraded inputs", () => {
-    const noisySettings = QualitySettings.getHighQuality();
-    noisySettings.setBarcodeQuality(BarcodeQualityMode.LOW);
-    readOne(fixture('code128-noisy.png', 'performance'), DecodeType.CODE_128, undefined, {
-        configure: reader => reader.setQualitySettings(noisySettings)
-    });
-
-    const blurredSettings = QualitySettings.getHighQuality();
-    blurredSettings.setDeconvolution(DeconvolutionMode.SLOW);
-    readOne(fixture('qr-blurred-mild.png', 'performance'), DecodeType.QR, undefined, {
-        configure: reader => reader.setQualitySettings(blurredSettings)
-    });
-});
-```
+For the complete example, see [Read Damaged Barcodes](/barcode/nodejsjava/developer-guide/barcode-recognition/performance/reading-damaged-barcode/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/reading-damaged-barcode.example.js" target="_blank" rel="noopener noreferrer">reading-damaged-barcode.example.js</a> on GitHub.
 
 The helper checks that one symbol of the requested type was found. In an application, also verify the decoded value against the expected format.
 
@@ -69,6 +41,24 @@ When allowing potentially incorrect results, record the confidence and check the
 ## Distinguish background clutter from symbol damage
 
 For labels surrounded by patterns or other print, try `settings.setComplexBackground(ComplexBackgroundMode.ENABLED)`. Compare the results with a crop containing just the symbol and its quiet zones. If the cropped image is also unreadable, inspect the module edges, contrast and resolution before changing additional settings.
+
+## Distinguish noise from lost data
+
+Scattered noise and missing bars present different problems. Compare the decoded value with a known reference. If essential bars are missing, request another image.
+
+| Scattered pixel noise | Partially erased Code 128 |
+| --- | --- |
+| ![Scattered pixel noise](saltandpaper.png) | ![Partially erased Code 128](code128_wipedbars.png) |
+
+| Noise on a PLANET symbol | Obstructions on PDF417 and QR Code |
+| --- | --- |
+| ![Noise on a PLANET symbol](planet_noised.png) | ![Obstructions on PDF417 and QR Code](pdf417_qr_corrupted.png) |
+
+When a curved label or an oblique camera angle distorts the grid, try a front-facing capture on a flatter surface. For colored symbols, check the contrast after conversion to grayscale.
+
+| Distorted Data Matrix | Micro QR viewed at an angle | Colored QR Code |
+| --- | --- | --- |
+| ![Distorted Data Matrix](datamatrix_waved.png) | ![Micro QR viewed at an angle](microqr_3d_distorted.png) | ![Colored QR Code](qr_color.png) |
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/reading-color-inverted.example.js" target="_blank" rel="noopener noreferrer">reading-color-inverted.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/reading-low-resolution-barcode.example.js" target="_blank" rel="noopener noreferrer">reading-low-resolution-barcode.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/deconvolution-mode.example.js" target="_blank" rel="noopener noreferrer">deconvolution-mode.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/performance/minimal-xdimension.example.js" target="_blank" rel="noopener noreferrer">minimal-xdimension.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/allow-incorrect-barcodes.example.js" target="_blank" rel="noopener noreferrer">allow-incorrect-barcodes.example.js</a>

@@ -1,6 +1,6 @@
 ---
 title: "Strip FNC"
-description: "Inspect how StripFNC changes Code 128 output and compare it with formatted GS1 output."
+description: "Compare Code 128 text with and without FNC characters and inspect formatted GS1 output."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
@@ -10,7 +10,7 @@ url: /nodejsjava/developer-guide/barcode-recognition/special-parameters/strip-fn
 
 # Strip FNC
 
-Inspect how StripFNC changes Code 128 output and compare it with formatted GS1 output.
+Compare Code 128 text with and without FNC characters and inspect formatted GS1 output.
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/strip-fnc.example.js" target="_blank" rel="noopener noreferrer">strip-fnc.example.js</a>
@@ -34,7 +34,7 @@ const { BarCodeReader, DecodeType } = asposebarcode.recognition;
 
 ## Compare FNC1 output when reading GS1-128 as Code 128
 
-The sample contains a GS1-128 symbol. Request Code 128 to see the function character representation in the decoded text. When stripping is enabled, the text omits the leading FNC1 marker.
+The sample contains a GS1-128 symbol. Request Code 128 to see the function character representation in the decoded text. By default, `getStripFNC()` returns `false`. In this sample the text begins with `<FNC1>01`. Call `reader.getBarcodeSettings().setStripFNC(true)` before reading to remove the marker. The text then begins with `01`.
 
 ```javascript
 test("Compare FNC1 output when reading GS1-128 as Code 128", () => {

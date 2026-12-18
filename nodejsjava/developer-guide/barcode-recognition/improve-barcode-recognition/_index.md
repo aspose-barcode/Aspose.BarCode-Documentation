@@ -3,7 +3,7 @@ title: "Improve Recognition Quality and Speed"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 30
+weight: 80
 url: /nodejsjava/optimize-barcode-reading/
 description: "Compare recognition presets and tune individual settings for the images in your application."
 ---
