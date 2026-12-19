@@ -62,6 +62,12 @@ test("Choose an ECC 200 Data Matrix size and encoding", () => {
 
 When using structured append, allow space for the extra header in each symbol.
 
+The samples illustrate different encoding choices. Keep the payload constant when measuring the effect of an encoding mode on symbol size.
+
+| Automatic mode | C40 for uppercase data | Byte input |
+| --- | --- | --- |
+| ![Automatic mode](datamatrixencodemodeauto.png) | ![C40 for uppercase data](datamatrixencodemodec40.png) | ![Byte input](datamatrixencodemodefullbytes.png) |
+
 ## Handle specialized Data Matrix payloads
 
 `DataMatrixEccType` includes `ECC_000`, `ECC_050`, `ECC_080`, `ECC_100` and `ECC_140` for older profiles. Use a version compatible with the ECC family. For new ECC 200 labels, always check the scanner requirements before fixing a version.

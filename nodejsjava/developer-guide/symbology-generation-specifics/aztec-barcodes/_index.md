@@ -62,9 +62,21 @@ Increasing the error correction percentage can require additional layers. When c
 | --- | --- |
 | ![5 percent error correction](aztecerrorlevel5.png) | ![50 percent error correction](aztecerrorlevel50.png) |
 
+Use square modules for a conventional Aztec symbol. A ratio below 1 compresses the grid vertically. Check any scaling applied by a label template or printer.
+
+| Aspect ratio 1 | Aspect ratio 0.5 |
+| --- | --- |
+| ![Aspect ratio 1](aztecaspectratio1.png) | ![Aspect ratio 0.5](aztecaspectratio0.5.png) |
+
 ## Specify the data encoding
 
 Use `AztecEncodeMode.AUTO` for automatic selection. For Unicode data, select `AztecEncodeMode.ECI` and set the encoding through `setECIEncoding()`. For binary input, select `AztecEncodeMode.BINARY` and pass a `Buffer` to the generator. Keep the input and the error correction level fixed when comparing symbol modes.
+
+Verify multilingual text as characters and binary input as bytes. The label displayed below the symbol can differ from the encoded data.
+
+| Multilingual text | Binary input |
+| --- | --- |
+| ![Multilingual text](azteccodetextencoding.png) | ![Binary input](aztecbytesencoding.png) |
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/aztecparameters/" target="_blank" rel="noopener noreferrer">AztecParameters</a>

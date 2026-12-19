@@ -67,6 +67,18 @@ Use `setRows()` and `setColumns()` together only when the layout has sufficient 
 | --- | --- |
 | ![Aspect ratio 2](pdf417aspectratio2.png) | ![Aspect ratio 5](pdf417aspectratio5.png) |
 
+These layouts illustrate the choices available for a narrow label or a label with a fixed height. They are independent of the column settings in the tests above.
+
+| Two columns | Six rows | Nine rows and four columns |
+| --- | --- | --- |
+| ![Two columns](pdf417columns2.png) | ![Six rows](pdf417row6.png) | ![Nine rows and four columns](pdf417row9columns4.png) |
+
+A higher error correction level requires more codewords. Allow space for the additional rows when keeping the column count fixed.
+
+| Error correction level 2 | Error correction level 5 |
+| --- | --- |
+| ![Error correction level 2](pdf417errorlevel2.png) | ![Error correction level 5](pdf417errorlevel5.png) |
+
 ## Identify Macro PDF417 segments
 
 For a message spanning several symbols, use `EncodeTypes.MACRO_PDF_417`. Give each segment the same file ID and a distinct zero-based segment ID. Supply the total number of segments if known. The metadata example writes the file ID, segment ID and segment count, then reads back the two identifiers.
@@ -76,6 +88,12 @@ For a message spanning several symbols, use `EncodeTypes.MACRO_PDF_417`. Give ea
 Select `Pdf417EncodeMode.AUTO` for automatic encoding. For raw data, choose `Pdf417EncodeMode.BINARY` and pass the bytes to `setCodeText()`. With `Pdf417EncodeMode.ECI`, set the character encoding through `setECIEncoding()`. The `EXTENDED` mode supports an extended payload.
 
 A Macro PDF417 file can include optional metadata. For example, call `setMacroPdf417FileName()`, `setMacroPdf417Sender()` or `setMacroPdf417Addressee()` on the PDF417 parameters. Read the matching fields on `result.getExtended().getPdf417()`. Group segments by file ID and check for missing or duplicate indices before joining their data.
+
+Select compaction according to the payload. Compare the output with automatic compaction on your own data before fixing a mode.
+
+| Text compaction | Numeric compaction | Binary compaction |
+| --- | --- | --- |
+| ![Text compaction](pdf417compactiontext.png) | ![Numeric compaction](pdf417compactionnumeric.png) | ![Binary compaction](pdf417compactionbinary.png) |
 
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-metadata.example.js" target="_blank" rel="noopener noreferrer">reading-metadata.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-code-text-raw.example.js" target="_blank" rel="noopener noreferrer">reading-code-text-raw.example.js</a>

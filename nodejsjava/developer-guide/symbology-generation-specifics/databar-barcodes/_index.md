@@ -79,6 +79,18 @@ Check the original Application Identifiers and field lengths when exchanging the
 
 For supported stacked variants, use `getDataBar().setRows()` or `setColumns()` to constrain the layout. Adjust `setAspectRatio()` to change row proportions. Use a representative message with the longest expected lot number to check the result.
 
+Increasing the row height makes a stacked symbol taller. Choose a layout that preserves the required row proportions on the final label.
+
+| Aspect ratio 15 | Aspect ratio 30 |
+| --- | --- |
+| ![Aspect ratio 15](databaraspectratio15.png) | ![Aspect ratio 30](databaraspectratio30.png) |
+
+Check both the width of each row and the overall height when you limit the number of columns or rows.
+
+| Four columns | Three rows |
+| --- | --- |
+| ![Four columns](databarcols4.png) | ![Three rows](databarrows3.png) |
+
 **Source on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/strip-fnc.example.js" target="_blank" rel="noopener noreferrer">strip-fnc.example.js</a>
 

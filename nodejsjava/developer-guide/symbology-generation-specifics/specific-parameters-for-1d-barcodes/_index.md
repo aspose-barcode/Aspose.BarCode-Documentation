@@ -56,6 +56,12 @@ test("Compare two wide-to-narrow ratios for Code 39", () => {
 });
 ```
 
+The following Code 39 labels illustrate the effect of widening the wide elements. The larger ratio is an exaggerated comparison. Check your scanner and printing specification before choosing a ratio.
+
+| Ratio 2 | Ratio 5 |
+| --- | --- |
+| ![Ratio 2](widenarrow2code39.png) | ![Ratio 5](widenarrow5code39.png) |
+
 ## Check the finished label
 
 Use `setFilledBars()` to change how bars are drawn where the type supports this option. Keep bars solid for ordinary scanner input. Test the final printed size and leave the required quiet zones clear.

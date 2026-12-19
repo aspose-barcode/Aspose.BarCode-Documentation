@@ -22,59 +22,19 @@ Use `EncodeTypes.QR` for a regular QR Code and `EncodeTypes.MICRO_QR` for Micro 
 
 ## Select error correction and encoding
 
-Regular QR supports levels L, M, Q and H. More error correction reduces the space available for data at a fixed version. Micro QR supports a subset of combinations, depending on the version. The tests below use level Q for a URL, UTF-8 ECI for multilingual text and level L with version M3 for five digits.
+Regular QR supports levels L, M, Q and H. More error correction reduces the space available for data at a fixed version. Micro QR supports a subset of combinations, depending on the version. The basic generation tests use level Q for a URL, UTF-8 ECI for multilingual text and level L with version M3 for five digits.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> from the examples repository after `npm ci`.
+For the complete example, see [Generate QR Codes](/barcode/nodejsjava/developer-guide/barcode-generation/generate-qr-code/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> on GitHub.
 
-```bash
-node --test examples/generation/overview/generate-qr-code.example.js
-```
+With automatic version selection, increasing error correction can increase the grid size. Compare the four levels for regular QR Code.
 
-To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
+| Level L | Level M |
+| --- | --- |
+| ![Level L](qrerrorlevell.png) | ![Level M](qrerrorlevelm.png) |
 
-```javascript
-const { test } = require('node:test');
-const { asposebarcode } = require('aspose.barcode');
-const { generate, readOne, save } = require('./examples/common/helpers');
-
-const {
-    BarcodeGenerator,
-    ECIEncodings,
-    EncodeTypes,
-    MicroQRVersion,
-    QREncodeMode,
-    QRErrorLevel
-} = asposebarcode.generation;
-const { DecodeType } = asposebarcode.recognition;
-
-test("Generate QR with error correction", () => {
-    const generator = new BarcodeGenerator(EncodeTypes.QR, 'https://example.com/quick-start');
-    const barcode = generator.getParameters().getBarcode();
-    barcode.getXDimension().setPixels(5);
-    barcode.getQR().setErrorLevel(QRErrorLevel.LEVEL_Q);
-    readOne(save(generator, 'qr', 'url.png'), DecodeType.QR, 'https://example.com/quick-start');
-});
-
-test("Encode Unicode using UTF-8 ECI", () => {
-    const text = 'QR Café 東京';
-    const image = generate(EncodeTypes.QR, text, parameters => {
-        const qr = parameters.getBarcode().getQR();
-        qr.setEncodeMode(QREncodeMode.ECI);
-        qr.setECIEncoding(ECIEncodings.UTF8);
-    });
-    readOne(image, DecodeType.QR, text);
-});
-
-test("Generate a Micro QR symbol", () => {
-    const image = generate(EncodeTypes.MICRO_QR, '12345', parameters => {
-        const barcode = parameters.getBarcode();
-        barcode.getXDimension().setPixels(6);
-        barcode.getQR().setMicroQRVersion(MicroQRVersion.M3);
-        barcode.getQR().setErrorLevel(QRErrorLevel.LEVEL_L);
-    });
-    readOne(image, DecodeType.MICRO_QR, '12345');
-});
-```
+| Level Q | Level H |
+| --- | --- |
+| ![Level Q](qrerrorlevelq.png) | ![Level H](qrerrorlevelh.png) |
 
 ## Split a message across symbols
 
@@ -86,14 +46,59 @@ The structured append example splits an ASCII payload into two symbols. It compu
 
 On the reading side, use `getExtended().getQR()` to inspect `getStructuredAppendModeBarCodeIndex()`, `getStructuredAppendModeBarCodesQuantity()` and `getStructuredAppendModeParityData()`. Check that all positions are present before reassembling the message.
 
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/qr-structured-append.example.js" target="_blank" rel="noopener noreferrer">qr-structured-append.example.js</a> from the examples repository after `npm ci`.
+
+```bash
+node --test examples/generation/symbology-specifics/qr-structured-append.example.js
+```
+
+To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
+
+```javascript
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { readOne, save } = require('./examples/common/helpers');
+
+const { BarcodeGenerator, EncodeTypes } = asposebarcode.generation;
+const { DecodeType } = asposebarcode.recognition;
+
+test("Generate two QR symbols and read their structured append metadata", () => {
+    const parts = ['PART1', 'PART2'];
+    const bytes = Buffer.from(parts.join(''), 'ascii');
+    const parity = bytes.reduce((value, byte) => value ^ byte, 0);
+    for (const [index, text] of parts.entries()) {
+        const generator = new BarcodeGenerator(EncodeTypes.QR, text);
+        const barcode = generator.getParameters().getBarcode();
+        barcode.getXDimension().setPixels(3);
+        const sequence = barcode.getQR().getStructuredAppend();
+        sequence.setTotalCount(parts.length);
+        sequence.setSequenceIndicator(index);
+        sequence.setParityByte(parity);
+        const file = save(generator, 'qr', 'part-' + index + '.png');
+        const result = readOne(file, DecodeType.QR, text);
+        const metadata = result.getExtended().getQR();
+        assert.equal(metadata.getStructuredAppendModeBarCodeIndex(), index);
+        assert.equal(metadata.getStructuredAppendModeBarCodesQuantity(), parts.length);
+        assert.equal(metadata.getStructuredAppendModeParityData(), parity);
+    }
+});
+```
+
 ## Choose between text and bytes
 
 Use `QREncodeMode.AUTO` for automatic encoding, `ECI` for an explicit character encoding, `BINARY` for byte input and `EXTENDED` for a payload that combines encoding instructions. In binary mode, pass a `Buffer` to `setCodeText()` and compare the returned bytes with the original data.
 
 The QR version controls the module grid. The X-dimension controls the size of each module. Changing the version to fit more data can increase the printed dimensions at the same X-dimension.
 
+These illustrations show different kinds of input. A visual check cannot establish the character encoding. Verify the decoded string or the raw bytes.
+
+| Automatic mode | Text with ECI | Byte input |
+| --- | --- | --- |
+| ![Automatic mode](qrencodemodeauto.png) | ![Text with ECI](qrencodemodeeciencoding.png) | ![Byte input](qrencodemodebytes.png) |
+
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/qr-structured-append.example.js" target="_blank" rel="noopener noreferrer">qr-structured-append.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-metadata.example.js" target="_blank" rel="noopener noreferrer">reading-metadata.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-metadata.example.js" target="_blank" rel="noopener noreferrer">reading-metadata.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/qrparameters/" target="_blank" rel="noopener noreferrer">QrParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/qrstructuredappendparameters/" target="_blank" rel="noopener noreferrer">QrStructuredAppendParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/qrextendedparameters/" target="_blank" rel="noopener noreferrer">QRExtendedParameters</a>

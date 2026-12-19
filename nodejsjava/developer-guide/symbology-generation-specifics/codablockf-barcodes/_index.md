@@ -61,5 +61,9 @@ At a constant module width, increasing the aspect ratio makes the rows taller. T
 | --- | --- |
 | ![Aspect ratio 15](codablockfaspectratio15.png) | ![Aspect ratio 30](codablockfaspectratio30.png) |
 
+Compare the four-row example with a layout constrained to four columns. A column constraint can change the number of rows required to fit the payload.
+
+![Codablock F with four columns](codablockfcol4.png)
+
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/codablockparameters/" target="_blank" rel="noopener noreferrer">CodablockParameters</a>

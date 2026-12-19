@@ -22,9 +22,9 @@ The `readOne()` helper expects exactly one barcode of the requested type. When a
 
 ## In this section
 
-- [Quick Start](/barcode/nodejsjava/developer-guide/quick-start/). Generate your first barcode, read an image, and apply a product license when needed.
-- [Barcode Recognition](/barcode/nodejsjava/barcode-recognition/). Read barcodes from images, interpret results, and adapt recognition settings to your input.
+- [Run the Quick Start Examples](/barcode/nodejsjava/developer-guide/quick-start/). Generate your first barcode, read an image, and apply a product license when needed.
 - [Barcode Generation](/barcode/nodejsjava/generate-barcodes/). Create barcode images, choose a symbology, adjust the layout, and save the output.
 - [Barcode Settings by Symbology](/barcode/nodejsjava/barcode-type-specifics/). Choose a symbology and learn which parameters affect its data, layout and readability.
+- [Barcode Recognition](/barcode/nodejsjava/barcode-recognition/). Read barcodes from images, interpret results, and adapt recognition settings to your input.
 - [Linear Barcodes Overview](/barcode/nodejsjava/developer-guide/linear-barcodes-overview/). Choose a linear barcode for product identifiers, inventory data, or structured GS1 fields.
 - [Complex Barcodes](/barcode/nodejsjava/developer-guide/complex-barcode/). Work with barcodes carrying industry-specific data models, from Swiss QR payments to postal labels.

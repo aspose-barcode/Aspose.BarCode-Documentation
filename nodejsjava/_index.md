@@ -14,10 +14,7 @@ is_root: true
 ![Aspose.BarCode for Node.js via Java](aspose-barcode-for-node-js-via-java-home_1)
 
 **Aspose.BarCode for Node.js via Java** generates barcode images and reads barcodes in Node.js applications. The package loads its Java engine through `java-bridge`.
-It enables developers to quickly and easily add barcode generation and recognition
-capabilities to their Node.js applications.
-Aspose.BarCode supports a wide range of modern barcode standards and specifications.  
-It allows exporting barcodes to various image formats.
+
 {{% /alert %}}
 
 ## Getting started

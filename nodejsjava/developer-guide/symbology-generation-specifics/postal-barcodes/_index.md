@@ -66,6 +66,16 @@ test("Match the Australia Post customer information table", () => {
 });
 ```
 
+The difference between long and short bars carries information. Inspect a printed sample at the target resolution.
+
+| PLANET with 10 px short bars | PLANET with 30 px short bars |
+| --- | --- |
+| ![PLANET with 10 px short bars](postalplanetshortbarheight10pixels.png) | ![PLANET with 30 px short bars](postalplanetshortbarheight30pixels.png) |
+
+| RM4SCC at default height | RM4SCC at 100 px |
+| --- | --- |
+| ![RM4SCC at default height](postalrm4sccbarheightnone.png) | ![RM4SCC at 100 px](postalrm4sccbarheight100pixels.png) |
+
 ## Match the encoding table
 
 Use `getAustralianPost()` on the generator and `getAustraliaPost()` on the reader's barcode settings. Select the table specified by the sender. Reading the delivery point identifier successfully does not guarantee that the customer information was interpreted correctly.
@@ -75,6 +85,12 @@ Use `getAustralianPost()` on the generator and `getAustraliaPost()` on the reade
 | ![Australia Post with the C table](postalaustraliapostfcc62ctable.png) | ![Australia Post with the N table](postalaustraliapostfcc62ntable.png) |
 
 For structured Mailmark fields, follow the Royal Mail example linked below.
+
+The Australia Post format control code (FCC) determines the available space for customer information. Match the table used for reading to the one used for encoding.
+
+| FCC 11 | FCC 59 with N table | FCC 62 with a custom table |
+| --- | --- | --- |
+| ![FCC 11](postalaustraliapostfcc11.png) | ![FCC 59 with N table](postalaustraliapostfcc59ntable.png) | ![FCC 62 with a custom table](postalaustraliapostfcc62othertable.png) |
 
 ## Check the postal data
 

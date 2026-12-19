@@ -20,6 +20,12 @@ Supply the data digits to the generator and choose the guards separately through
 | --- | --- |
 | ![Start A and stop A](codabarstartastopa.png) | ![Start D and stop D](codabarstartdstopd.png) |
 
+The following examples use matching guards at both ends to show how the outer bars change while the digits stay the same.
+
+| B at both ends | C at both ends |
+| --- | --- |
+| ![B at both ends](codabarstartbstopb.png) | ![C at both ends](codabarstartcstopc.png) |
+
 ## Select a checksum
 
 The example uses B and D for the guards. It enables the optional checksum on the barcode and selects `CodabarChecksumMode.MOD_10` on the Codabar parameters. The test reads both guards from the detected Codabar symbol and checks the beginning of the decoded text.
