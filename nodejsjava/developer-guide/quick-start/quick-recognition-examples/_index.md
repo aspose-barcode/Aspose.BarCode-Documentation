@@ -4,7 +4,7 @@ description: "Read symbols from files and image buffers, choose decode types, an
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 20
+weight: 30
 url: /nodejsjava/developer-guide/quick-start/quick-recognition-examples/
 ---
 
@@ -12,10 +12,10 @@ url: /nodejsjava/developer-guide/quick-start/quick-recognition-examples/
 
 Read symbols from files and image buffers, choose decode types, and adjust recognition settings.
 
-**Source on GitHub**  
+**Related test suite on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-recognition.example.js" target="_blank" rel="noopener noreferrer">quick-recognition.example.js</a>
 
-Run `npm ci` once in the examples repository. Each JavaScript block runs independently. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
+Run `npm ci` once in the examples repository. Each JavaScript block runs independently without the shared test helpers. The linked suite exercises these operations with test assertions. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
 
 ## Read Code 39 from a file
 
@@ -52,7 +52,7 @@ for (const input of [bytes, bytes.toString('base64')]) {
 
 ## Select a region and expected types
 
-A single scan can search for several known types. On the mixed fixture, the region shown below covers the QR code at the right side of the image.
+A single scan can search for several known types. On the mixed fixture, the region shown below covers the QR Code at the right side of the image.
 
 ```javascript
 const { asposebarcode } = require('aspose.barcode');
@@ -85,4 +85,4 @@ Run `npm run quickstart:recognition` from the examples repository to check the c
 
 ## Distinguish an empty result from an invalid image
 
-The suite passes two different inputs to `BarCodeReader`. The valid image `data/quickstart/blank.png` contains no barcode, so `readBarCodes()` returns an empty array. The second input is a buffer containing the string `not an image`. The test expects an exception and the library may print `Invalid arguments`. Check that the test named `throws for invalid image data` passes.
+The suite passes two different inputs to `BarCodeReader`. The valid image `data/quickstart/blank.png` contains no barcode, so `readBarCodes()` returns an empty array. The second input is a buffer containing the string `not an image`. The test expects an exception and the library may print `Invalid arguments`. Check that the test named `Reject invalid image data` passes.

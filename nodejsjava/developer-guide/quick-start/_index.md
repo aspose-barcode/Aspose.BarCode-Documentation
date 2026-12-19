@@ -1,5 +1,5 @@
 ---
-title: "Quick Start"
+title: "Run the Quick Start Examples"
 description: "Generate your first barcode, read an image, and apply a product license when needed."
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
@@ -8,7 +8,7 @@ weight: 10
 url: /nodejsjava/developer-guide/quick-start/
 ---
 
-# Quick Start
+# Run the Quick Start Examples
 
 Generate your first barcode, read an image, and apply a product license when needed.
 

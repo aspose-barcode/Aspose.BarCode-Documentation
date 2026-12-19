@@ -4,7 +4,7 @@ description: "Save QR Code, Code 128 and EAN-13 images as PNG files and generate
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 10
+weight: 20
 url: /nodejsjava/developer-guide/quick-start/quick-generation-examples/
 ---
 
@@ -12,12 +12,12 @@ url: /nodejsjava/developer-guide/quick-start/quick-generation-examples/
 
 Save QR Code, Code 128 and EAN-13 images as PNG files and generate a Code 39 image in memory.
 
-**Source on GitHub**  
+**Related test suite on GitHub**  
 <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-generation.example.js" target="_blank" rel="noopener noreferrer">quick-generation.example.js</a>
 
-Run `npm ci` once in the examples repository. Each JavaScript block runs independently. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
+Run `npm ci` once in the examples repository. Each JavaScript block runs independently without the shared test helpers. The linked suite exercises these operations with test assertions. Save one block as `sample.cjs` in the repository root and run `node sample.cjs`.
 
-## Generate and save a QR code
+## Generate and save a QR Code
 
 Import the generation classes from the package. Pass the symbology and text to the constructor, configure the symbol, and save it as a PNG.
 
