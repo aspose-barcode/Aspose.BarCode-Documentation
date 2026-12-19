@@ -67,7 +67,7 @@ test("Generate and decode Mailmark 4-state", () => {
 
 ## Generate and decode Mailmark 2D
 
-Mailmark 2D uses a Data Matrix carrier. For evaluation-mode parser checks, remove the Data Matrix compaction marker from the constructed codetext before decoding. The scanner already removes that marker from recognized text.
+Mailmark 2D uses a Data Matrix carrier. For evaluation-mode parser checks, remove the Data Matrix compaction marker from the constructed code text before decoding. The scanner already removes that marker from recognized text.
 
 ```javascript
 test("Generate and decode Mailmark 2D", () => {

@@ -77,6 +77,6 @@ test("Build a typed payload", () => {
 });
 ```
 
-The guide covers Swiss QR, HIBC LIC and PAS, Royal Mail Mailmark, MaxiCode, and AAMVA Driver ID data.
+The guide covers Swiss QR, HIBC LIC and PAS, Royal Mail Mailmark, MaxiCode, and US Driver ID (AAMVA) data.
 
 With a license, the test decodes the recognized text. In evaluation mode the text may be masked, so the test verifies the carrier image and parses the original constructed payload separately.

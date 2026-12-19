@@ -52,7 +52,7 @@ function createHibcPas() {
 
 ## Recognize the carrier and decode the model
 
-Pass a typed codetext object to `ComplexBarcodeGenerator` to create the carrier image. Use `BarCodeReader` to recognize it. Select the matching `ComplexCodetextReader` method to interpret its text.
+Pass a typed code text object to `ComplexBarcodeGenerator` to create the carrier image. Use `BarCodeReader` to recognize it. Select the matching `ComplexCodetextReader` method to interpret its text.
 
 ```javascript
 test("Recognize the carrier and decode the model", () => {
