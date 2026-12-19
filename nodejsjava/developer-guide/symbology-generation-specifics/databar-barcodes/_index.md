@@ -22,10 +22,10 @@ The first test uses Application Identifier `(01)` and a 14-digit GTIN. The secon
 
 ## Generate and read the label
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/databar.example.js" target="_blank" rel="noopener noreferrer">databar.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/databar.example.js" target="_blank" rel="noopener noreferrer">databar.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/databar.example.js
+node --test examples/symbology-generation-specifics/databar.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
@@ -92,7 +92,7 @@ Check both the width of each row and the overall height when you limit the numbe
 | ![Four columns](databarcols4.png) | ![Three rows](databarrows3.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/strip-fnc.example.js" target="_blank" rel="noopener noreferrer">strip-fnc.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/strip-fnc.example.js" target="_blank" rel="noopener noreferrer">strip-fnc.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/databarparameters/" target="_blank" rel="noopener noreferrer">DataBarParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/databarextendedparameters/" target="_blank" rel="noopener noreferrer">DataBarExtendedParameters</a>

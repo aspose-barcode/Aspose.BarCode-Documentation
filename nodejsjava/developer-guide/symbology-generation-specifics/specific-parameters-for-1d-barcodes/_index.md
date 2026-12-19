@@ -24,10 +24,10 @@ Use `getXDimension()` for the narrow module and `getBarHeight()` for the height 
 
 For Code 39, `setWideNarrowRatio()` scales the wide elements relative to the narrow ones. The two PNGs in this test use the same payload, three-pixel narrow elements and a bar height of 90 pixels. The image with a ratio of 3 should be wider than the one with a ratio of 2.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/linear-dimensions.example.js" target="_blank" rel="noopener noreferrer">linear-dimensions.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/linear-dimensions.example.js" target="_blank" rel="noopener noreferrer">linear-dimensions.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/linear-dimensions.example.js
+node --test examples/symbology-generation-specifics/linear-dimensions.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
@@ -71,7 +71,7 @@ Use `setFilledBars()` to change how bars are drawn where the type supports this 
 | ![Filled Code 128 bars](barsfilledcode128.png) | ![Outlined Code 128 bars](barsemptycode128.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/appearance/printing.example.js" target="_blank" rel="noopener noreferrer">printing.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/appearance/printing.example.js" target="_blank" rel="noopener noreferrer">printing.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcodeparameters/" target="_blank" rel="noopener noreferrer">BarcodeParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/unit/" target="_blank" rel="noopener noreferrer">Unit</a>

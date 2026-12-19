@@ -24,10 +24,10 @@ Use `EncodeTypes.CODABLOCK_F` and obtain the format settings through `getCodablo
 
 The example sets four rows and an aspect ratio of 15. It saves the symbol and applies the High Quality preset when checking the result. Change one layout parameter at a time and compare the output dimensions.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/codablock-f.example.js" target="_blank" rel="noopener noreferrer">codablock-f.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/codablock-f.example.js" target="_blank" rel="noopener noreferrer">codablock-f.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/codablock-f.example.js
+node --test examples/symbology-generation-specifics/codablock-f.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.

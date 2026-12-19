@@ -24,10 +24,10 @@ Use `EncodeTypes.PDF_417` for a standard symbol. For a truncated PDF417 symbol, 
 
 The first test sets four data columns, automatic compaction and error correction level 2. The second uses the Micro PDF417 type with three columns. Both tests save PNG files and read them back with the corresponding decoder.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/pdf417.example.js" target="_blank" rel="noopener noreferrer">pdf417.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/pdf417.example.js" target="_blank" rel="noopener noreferrer">pdf417.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/pdf417.example.js
+node --test examples/symbology-generation-specifics/pdf417.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.

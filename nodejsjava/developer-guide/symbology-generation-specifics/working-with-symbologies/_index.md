@@ -32,7 +32,7 @@ Code 39 has a restricted character set. The size of that alphabet does not defin
 
 Pass an `EncodeTypes` value to `BarcodeGenerator`. Use `setCodeText()` to change the payload and `setBarcodeType()` to switch to another symbology. If the application supplies arbitrary bytes, choose a compatible encoding such as QR binary mode and verify the decoded bytes with `getCodeBytes()`.
 
-For the complete example, see [Barcode Symbology and Text](/barcode/nodejsjava/developer-guide/barcode-generation/symbology-and-text/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-codetext/symbology-and-text.example.js" target="_blank" rel="noopener noreferrer">symbology-and-text.example.js</a> on GitHub.
+For the complete example, see [Barcode Symbology and Text](/barcode/nodejsjava/developer-guide/barcode-generation/symbology-and-text/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/symbology-codetext/symbology-and-text.example.js" target="_blank" rel="noopener noreferrer">symbology-and-text.example.js</a> on GitHub.
 
 Use the matching `DecodeType` when reading a known label. Check the [list of supported barcode types](/barcode/nodejsjava/barcode-types/) when a workflow needs both generation and recognition.
 
@@ -59,7 +59,7 @@ For mail, follow the operator’s specification for the barcode type and field l
 | ![POSTNET](postnet.png) | ![Royal Mail 4-State Customer Code](rm4scc.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcodegenerator/" target="_blank" rel="noopener noreferrer">BarcodeGenerator</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcoderesult/" target="_blank" rel="noopener noreferrer">BarCodeResult</a>

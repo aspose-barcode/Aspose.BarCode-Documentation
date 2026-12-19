@@ -24,7 +24,7 @@ Use `EncodeTypes.QR` for a regular QR Code and `EncodeTypes.MICRO_QR` for Micro 
 
 Regular QR supports levels L, M, Q and H. More error correction reduces the space available for data at a fixed version. Micro QR supports a subset of combinations, depending on the version. The basic generation tests use level Q for a URL, UTF-8 ECI for multilingual text and level L with version M3 for five digits.
 
-For the complete example, see [Generate QR Codes](/barcode/nodejsjava/developer-guide/barcode-generation/generate-qr-code/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> on GitHub.
+For the complete example, see [Generate QR Codes](/barcode/nodejsjava/developer-guide/barcode-generation/generate-qr-code/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a> on GitHub.
 
 With automatic version selection, increasing error correction can increase the grid size. Compare the four levels for regular QR Code.
 
@@ -46,10 +46,10 @@ The structured append example splits an ASCII payload into two symbols. It compu
 
 On the reading side, use `getExtended().getQR()` to inspect `getStructuredAppendModeBarCodeIndex()`, `getStructuredAppendModeBarCodesQuantity()` and `getStructuredAppendModeParityData()`. Check that all positions are present before reassembling the message.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/qr-structured-append.example.js" target="_blank" rel="noopener noreferrer">qr-structured-append.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/qr-structured-append.example.js" target="_blank" rel="noopener noreferrer">qr-structured-append.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/qr-structured-append.example.js
+node --test examples/symbology-generation-specifics/qr-structured-append.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.

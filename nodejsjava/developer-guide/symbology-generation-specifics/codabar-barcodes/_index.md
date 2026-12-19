@@ -30,10 +30,10 @@ The following examples use matching guards at both ends to show how the outer ba
 
 The example uses B and D for the guards. It enables the optional checksum on the barcode and selects `CodabarChecksumMode.MOD_10` on the Codabar parameters. The test reads both guards from the detected Codabar symbol and checks the beginning of the decoded text.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/codabar.example.js" target="_blank" rel="noopener noreferrer">codabar.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/codabar.example.js" target="_blank" rel="noopener noreferrer">codabar.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/codabar.example.js
+node --test examples/symbology-generation-specifics/codabar.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
@@ -72,7 +72,7 @@ For a modulo 16 workflow select `CodabarChecksumMode.MOD_16`. To omit the option
 | ![No checksum](codabarchecksumnone.png) | ![Modulo 10](codabarchecksummod10.png) | ![Modulo 16](codabarchecksummod16.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/checksum/barcode-checksum.example.js" target="_blank" rel="noopener noreferrer">barcode-checksum.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/checksum/barcode-checksum.example.js" target="_blank" rel="noopener noreferrer">barcode-checksum.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/special-parameters/checksum-validation.example.js" target="_blank" rel="noopener noreferrer">checksum-validation.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/codabarparameters/" target="_blank" rel="noopener noreferrer">CodabarParameters</a>

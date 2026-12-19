@@ -24,10 +24,10 @@ Select `EncodeTypes.CODE_16_K` and use `getCode16K()`. Its `setAspectRatio()` me
 
 `setQuietZoneLeftCoef()` and `setQuietZoneRightCoef()` set coefficients relative to the module width. Adjust them independently if nearby print or label edges could interfere with detection. The example sets both coefficients to 12 and checks the saved PNG with the Code 16K reader.
 
-Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-specifics/code16k.example.js" target="_blank" rel="noopener noreferrer">code16k.example.js</a> from the examples repository after `npm ci`.
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/code16k.example.js" target="_blank" rel="noopener noreferrer">code16k.example.js</a> from the examples repository after `npm ci`.
 
 ```bash
-node --test examples/generation/symbology-specifics/code16k.example.js
+node --test examples/symbology-generation-specifics/code16k.example.js
 ```
 
 To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
@@ -63,7 +63,7 @@ The space reserved on each side changes with the module size. Recheck the final 
 | ![Both coefficients set to 10](code16kquietzonel10r10.png) | ![Both coefficients set to 20](code16kquietzonel20r20.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/code16kparameters/" target="_blank" rel="noopener noreferrer">Code16KParameters</a>
