@@ -30,7 +30,7 @@ Pass a file path and an explicit format to `generator.save(path, format)`. The r
 
 For in-memory PNG output, `generateBarCodeImage(BarCodeImageFormat.PNG)` returns Base64 text. Decode the text with `Buffer.from(base64, 'base64')` before writing it to a stream or HTTP response. The entire image is in memory before the stream starts delivering bytes.
 
-For the complete example, see [Save Generated Barcodes](/barcode/nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a> on GitHub.
+For the complete example, see [Save Generated Barcodes](/barcode/nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a> on GitHub.
 
 ## Verify the output
 

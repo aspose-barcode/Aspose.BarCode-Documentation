@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/save-generated-barcodes/
 Save a barcode as a raster or vector image and create a Node.js readable stream from a PNG buffer.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/save-options/save-generated-barcodes.example.js" target="_blank" rel="noopener noreferrer">save-generated-barcodes.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/save-options/save-generated-barcodes.example.js
+node --test examples/barcode-generation/save-options/save-generated-barcodes.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.

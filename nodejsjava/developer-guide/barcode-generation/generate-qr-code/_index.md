@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/generate-qr-code/
 Set QR module size and error correction, encode Unicode, and generate compact Micro QR symbols.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-qr-code.example.js" target="_blank" rel="noopener noreferrer">generate-qr-code.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/overview/generate-qr-code.example.js
+node --test examples/barcode-generation/overview/generate-qr-code.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.

@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/symbology-and-text/
 Set the barcode text, switch from Code 39 to Code 128, and encode binary data in a QR Code.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/symbology-codetext/symbology-and-text.example.js" target="_blank" rel="noopener noreferrer">symbology-and-text.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/symbology-codetext/symbology-and-text.example.js" target="_blank" rel="noopener noreferrer">symbology-and-text.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/symbology-codetext/symbology-and-text.example.js
+node --test examples/barcode-generation/symbology-codetext/symbology-and-text.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.

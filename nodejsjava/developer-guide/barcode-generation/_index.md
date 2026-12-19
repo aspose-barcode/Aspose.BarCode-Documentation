@@ -14,7 +14,7 @@ aliases: ["/nodejsjava/developer-guide/barcode-generation/"]
 Create barcode images, choose a symbology, adjust the layout, and save the output.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/overview/generate-code128.example.js" target="_blank" rel="noopener noreferrer">generate-code128.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-code128.example.js" target="_blank" rel="noopener noreferrer">generate-code128.example.js</a>
 
 For options specific to a barcode type, see [Barcode Settings by Symbology](/barcode/nodejsjava/barcode-type-specifics/).
 

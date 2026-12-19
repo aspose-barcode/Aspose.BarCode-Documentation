@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/visual-parameters/customize-
 Add presentation labels to an image with independent text, alignment, size, color, and spacing.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/customize-captions.example.js" target="_blank" rel="noopener noreferrer">customize-captions.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/customize-captions.example.js" target="_blank" rel="noopener noreferrer">customize-captions.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/visual-parameters/customize-captions.example.js
+node --test examples/barcode-generation/visual-parameters/customize-captions.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.

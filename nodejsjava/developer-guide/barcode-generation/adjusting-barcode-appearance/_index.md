@@ -30,7 +30,7 @@ The image width and height describe the whole label. The X-dimension, bar height
 
 The first test controls the module width and bar height of Code 39. The second uses a fixed 600 × 150 pixel canvas. If a longer value no longer fits, increase the available width or reconsider the module size. Keep sufficient blank space to the left and right.
 
-For the complete example, see [Customize Barcode Size](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/barcode-size/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> on GitHub.
+For the complete example, see [Customize Barcode Size](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/barcode-size/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/size/barcode-size.example.js" target="_blank" rel="noopener noreferrer">barcode-size.example.js</a> on GitHub.
 
 ## Adjust the surrounding layout
 
@@ -71,7 +71,7 @@ Compare the original symbol with a reduced version at the same print resolution.
 | ![Data Matrix without reduction](datamatrixbarwidthreduction0.png) | ![Data Matrix with a 4 px reduction](datamatrixbarwidthreduction4.png) |
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/image-and-layout-parameters.example.js" target="_blank" rel="noopener noreferrer">image-and-layout-parameters.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/rotation.example.js" target="_blank" rel="noopener noreferrer">rotation.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/borders.example.js" target="_blank" rel="noopener noreferrer">borders.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/image-and-layout-parameters.example.js" target="_blank" rel="noopener noreferrer">image-and-layout-parameters.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/rotation.example.js" target="_blank" rel="noopener noreferrer">rotation.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/borders.example.js" target="_blank" rel="noopener noreferrer">borders.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/size/xdimension.example.js" target="_blank" rel="noopener noreferrer">xdimension.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/basegenerationparameters/" target="_blank" rel="noopener noreferrer">BaseGenerationParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/barcodeparameters/" target="_blank" rel="noopener noreferrer">BarcodeParameters</a>

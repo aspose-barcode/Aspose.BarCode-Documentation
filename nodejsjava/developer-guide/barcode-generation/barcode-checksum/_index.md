@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/barcode-checksum/
 Configure optional checksums and supply valid check digits for symbologies that require them.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/checksum/barcode-checksum.example.js" target="_blank" rel="noopener noreferrer">barcode-checksum.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/checksum/barcode-checksum.example.js" target="_blank" rel="noopener noreferrer">barcode-checksum.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/checksum/barcode-checksum.example.js
+node --test examples/barcode-generation/checksum/barcode-checksum.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.

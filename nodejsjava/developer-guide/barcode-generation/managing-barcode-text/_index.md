@@ -20,7 +20,7 @@ The code text is the data supplied to the encoder. Human-readable text displays 
 
 Get the upper and lower caption objects from the image parameters. Set the text and visibility for each. The example reads the generated label to verify that its encoded value remains `BOX-39`.
 
-For the complete example, see [Customize Barcode Captions](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/customize-captions/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/customize-captions.example.js" target="_blank" rel="noopener noreferrer">customize-captions.example.js</a> on GitHub.
+For the complete example, see [Customize Barcode Captions](/barcode/nodejsjava/developer-guide/barcode-generation/visual-parameters/customize-captions/) or open <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/customize-captions.example.js" target="_blank" rel="noopener noreferrer">customize-captions.example.js</a> on GitHub.
 
 | Left alignment | Center alignment | Right alignment |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ For QR Code, Data Matrix, PDF417, Aztec, MaxiCode and DotCode, use `getCodeTextP
 Caption padding controls the space around the caption itself. For example, `getCaptionAbove().getPadding().getBottom().setPixels(8)` adds space below the upper caption. The barcode padding remains a separate setting.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/customize-text-font.example.js" target="_blank" rel="noopener noreferrer">customize-text-font.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/customize-text-font.example.js" target="_blank" rel="noopener noreferrer">customize-text-font.example.js</a>
 
 **API reference**  
 <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/captionparameters/" target="_blank" rel="noopener noreferrer">CaptionParameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/codetextparameters/" target="_blank" rel="noopener noreferrer">CodetextParameters</a>

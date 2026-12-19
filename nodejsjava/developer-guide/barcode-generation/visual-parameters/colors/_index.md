@@ -13,12 +13,12 @@ url: /nodejsjava/developer-guide/barcode-generation/visual-parameters/colors/
 Set distinct colors for bars or modules, the background, and text elements.
 
 **Source on GitHub**  
-<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/generation/visual-parameters/colors.example.js" target="_blank" rel="noopener noreferrer">colors.example.js</a>
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/visual-parameters/colors.example.js" target="_blank" rel="noopener noreferrer">colors.example.js</a>
 
 After running `npm ci` in the repository root, run the example with the following command.
 
 ```bash
-node --test examples/generation/visual-parameters/colors.example.js
+node --test examples/barcode-generation/visual-parameters/colors.example.js
 ```
 
 To run the code below, save the JavaScript blocks in order in a single `sample.cjs` file in the repository root. Run `node --test sample.cjs`.
