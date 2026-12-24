@@ -52,7 +52,7 @@ This example demonstrates how to generate *Swiss Post Parcel* barcodes for *Dome
 ``` csharp
 
 //generate a Swiss Post Domestic Mail barcode with the original identifier
-gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "98.34.123456.12345678");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "98.34.123456.12345678");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 gen.Parameters.Barcode.BarHeight.Pixels = 40;
 gen.Save($"{path}SwissPostDomesticMailAsIs.png", BarCodeImageFormat.Png);
@@ -80,12 +80,12 @@ The code example provided below explains how to generate *Swiss Post Parcel* bar
   
 |International Mail Barcode|With Correct Checksum|Without Checksum|With Erroneous Checksum|
 |:--:|:--:|:--:|:--:|
-| |![Swiss Post Parcel With Correct Checksum](swisspostinternationalmailasis.png)|![Swiss Post Parcel With Correct Checksum](swisspostinternationalmailwithoutchecksum.png)|![Swiss Post Parcel witth Erroneous Checksum](swisspostinternationalmailwithwrongchecksum.png)|
+| |![Swiss Post Parcel With Correct Checksum](swisspostinternationalmailasis.png)|![Swiss Post Parcel Without Checksum](swisspostinternationalmailwithoutchecksum.png)|![Swiss Post Parcel with Erroneous Checksum](swisspostinternationalmailwithwrongchecksum.png)|
   
 ``` csharp
 
 //generate a Swiss Post International Mail barcode
-gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "RM999605013CH");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "RM999605013CH");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 gen.Parameters.Barcode.BarHeight.Pixels = 40;
 gen.Save($"{path}SwissPostInternationalMailAsIs.png", BarCodeImageFormat.Png);
@@ -140,7 +140,7 @@ This example shows how to generate *Swiss Post Parcel* barcodes to indicate *Add
 //Business reply label (GAS) 0203
 
 //generate a Swiss Post Additional Service barcode
-gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "0327");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.SwissPostParcel, "0327");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 gen.Parameters.Barcode.BarHeight.Pixels = 40;
 gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.None;
@@ -148,7 +148,7 @@ gen.Parameters.CaptionAbove.Visible = true;
 gen.Parameters.CaptionAbove.Alignment = TextAlignment.Left;
 gen.Parameters.CaptionAbove.Text = "AR";
 gen.Parameters.CaptionAbove.Font.Size.Pixels = 24;
-gen.Parameters.CaptionAbove.Font.Style = System.Drawing.FontStyle.Bold;
+gen.Parameters.CaptionAbove.Font.Style = FontStyle.Bold;
 gen.Save($"{path}SwissPostAdditionalServiceAsIs.png", BarCodeImageFormat.Png);
 
 //read the current barcode value
@@ -164,7 +164,7 @@ gen.Parameters.CaptionAbove.Visible = true;
 gen.Parameters.CaptionAbove.Alignment = TextAlignment.Left;
 gen.Parameters.CaptionAbove.Text = "AR";
 gen.Parameters.CaptionAbove.Font.Size.Pixels = 24;
-gen.Parameters.CaptionAbove.Font.Style = System.Drawing.FontStyle.Bold;
+gen.Parameters.CaptionAbove.Font.Style = FontStyle.Bold;
 gen.Save($"{path}SwissPostAdditionalServiceAsCode128.png", BarCodeImageFormat.Png);
 
 //read the current barcode value

@@ -81,15 +81,15 @@ The following code snippet shows how to specify various layout settings for *Dat
    
 {{< highlight csharp>}}
 //set 4 columns
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "Databar Expanded Stacked long");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "(01)12345678901231(10)DATABAR(21)ASPOSE(30)9876(240)BARCODE");
 gen.Parameters.Barcode.DataBar.Columns = 4;
 gen.Save($"{path}DatabarCols4.png", BarCodeImageFormat.Png);
 //set 3 rows
-gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "Databar Expanded Stacked long");
+gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "(01)12345678901231(10)DATABAR(21)ASPOSE(30)9876(240)BARCODE");
 gen.Parameters.Barcode.DataBar.Rows = 3;
 gen.Save($"{path}DatabarRows3.png", BarCodeImageFormat.Png);
 //set 6 columns 10 rows
-gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "Databar Expanded Stacked long");
+gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "(01)12345678901231(10)DATABAR(21)ASPOSE(30)9876(240)BARCODE");
 gen.Parameters.Barcode.DataBar.Columns = 6;
 gen.Parameters.Barcode.DataBar.Rows = 10;
 gen.Save($"{path}DatabarCols6Rows10.png", BarCodeImageFormat.Png);
@@ -104,7 +104,7 @@ Given that *DataBar Expanded* and *DataBar Expanded Stacked* symbologies, in the
 | :-: | :-: | :-: |
 | |<img src="databargs1rightencoding.png">|<img src="databargs1variableencoding.png">|
   
-The following code snippet explains how to enable the verification of compatibility with GS1 standards for *DataBar Expanded* barcodes. In case when the *AllowOnlyGS1Encoding* is set, and the used encoding does not match GS1 standards, the following exception is thrown: "*Exception: Wrong GS1 Application Identifiers format*".  
+The following code snippet explains how to enable the verification of compatibility with GS1 standards for *DataBar Expanded* barcodes. The *AllowOnlyGS1Encoding* property is enabled by default. When it is enabled and the barcode text does not match GS1 standards, an exception that describes the problem is thrown, for example: "*Expected '(' in GS1 element string.*"  
   
 {{< highlight csharp>}}
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpanded, "");

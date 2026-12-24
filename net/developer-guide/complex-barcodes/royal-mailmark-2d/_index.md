@@ -41,7 +41,7 @@ Mailmark2DCodetext mailmark2D = new Mailmark2DCodetext();
 mailmark2D.UPUCountryID = "JGB ";
 mailmark2D.InformationTypeID = "0";
 mailmark2D.VersionID = "1";
-mailmark2D.Class = "1";
+mailmark2D.MailClass = "1";
 mailmark2D.SupplyChainID = 123;
 mailmark2D.ItemID = 1234;
 mailmark2D.DestinationPostCodeAndDPS = "QWE1";
@@ -86,7 +86,7 @@ foreach (BarCodeResult result in reader.ReadBarCodes())
     Console.WriteLine($"UPUCountryID:{mailmarkResult.UPUCountryID}");
     Console.WriteLine($"InformationTypeID:{mailmarkResult.InformationTypeID}");
     Console.WriteLine($"VersionID:{mailmarkResult.VersionID}");
-    Console.WriteLine($"Class:{mailmarkResult.Class}");
+    Console.WriteLine($"MailClass:{mailmarkResult.MailClass}");
     Console.WriteLine($"SupplyChainID:{mailmarkResult.SupplyChainID}");
     Console.WriteLine($"ItemID:{mailmarkResult.ItemID}");
     Console.WriteLine($"DestinationPostCodeAndDPS:{mailmarkResult.DestinationPostCodeAndDPS}");

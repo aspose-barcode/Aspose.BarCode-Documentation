@@ -29,7 +29,7 @@ Main barcode text represents short text information that is separated from the b
    
 ### **Set Text Visibility**
 
-In ***Aspose.BarCode for .NET***, developers can decide whether barcode text needs to be displayed or not. In case, when there is no necessity to place additional text on a barcode image, it can be hidden as in the barcode sample image shown below.
+In ***Aspose.BarCode for .NET***, developers can decide whether barcode text needs to be displayed or not. In case, when there is no necessity to place additional text on a barcode image, it can be hidden as in the barcode sample image shown below. For 2D barcodes, barcode text is hidden by default.
   
 <p align="center"><img src="codetexthide.png"></p>  
    
@@ -37,8 +37,7 @@ The following code snippet explains how to hide barcode text.
   
 ``` csharp
 
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
-gen.Parameters.Barcode.Pdf417.Rows = 12;
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code128, "Aspose.BarCode");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 //hide codetext
 gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.None;
@@ -51,7 +50,7 @@ Barcode text can be adjusted on a barcode image in terms of its positioning, nam
   
 **Location**
   
-The [*Location*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/codetextparameters/properties/location) property is used to adjust the vertical position of barcode text: above or below the barcode label, as demonstrated in the figures below. By default, it is set to "Below". 
+The [*Location*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/codetextparameters/properties/location) property is used to adjust the vertical position of barcode text: above or below the barcode label, as demonstrated in the figures below. By default, it is set to "Below" for 1D barcodes and to "None" for 2D barcodes, so the text of 2D barcodes is displayed only when this property is set to "Above" or "Below". 
   
 |Text Location|Above Barcode|Below Barcode|
 | :-: | :-: | :-: |
@@ -88,6 +87,7 @@ The following code example shows how to specify the required barcode text alignm
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 //set Codetext Left alignment
 gen.Parameters.Barcode.CodeTextParameters.Alignment = TextAlignment.Left;
 gen.Save($"{path}CodetextAligmentLeft.png", BarCodeImageFormat.Png);
@@ -115,6 +115,7 @@ The following code snippet is provided to demonstrate how to adjust the spacing 
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 //codetext space 5 pixels
 gen.Parameters.Barcode.CodeTextParameters.Space.Pixels = 5;
 gen.Save($"{path}CodetextSpace5Pixels.png", BarCodeImageFormat.Png);
@@ -143,6 +144,7 @@ The following code sample illustrates how to set barcode text font in the *Auto*
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 //automatic font set
 gen.Parameters.Barcode.CodeTextParameters.FontMode = FontMode.Auto;
 gen.Parameters.Barcode.CodeTextParameters.Font.FamilyName = "Lucida Handwriting";
@@ -162,6 +164,7 @@ The code snippet provided below explains how to set barcode text font in the *Ma
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 //manual font set
 gen.Parameters.Barcode.CodeTextParameters.FontMode = FontMode.Manual;
 gen.Parameters.Barcode.CodeTextParameters.Font.FamilyName = "Lucida Handwriting";
@@ -187,6 +190,7 @@ The following code sample illustrates how to enable and disable the *NoWrap* mod
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Extremely long codetext for one row");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 gen.Parameters.Barcode.CodeTextParameters.FontMode = FontMode.Manual;
 gen.Parameters.Barcode.CodeTextParameters.Font.Size.Point = 12;
 //text wrapping mode on
@@ -212,6 +216,7 @@ The following code snippet explains how to replace barcode text for 2D barcodes.
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.Pdf417.Rows = 12;
 gen.Parameters.Barcode.XDimension.Pixels = 2;
+gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
 //replace visible codetext for 2D barcodes: Aztec, Pdf417, DataMatrix, QR, MaxiCode, DotCode
 gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Replace Codetext";
 gen.Save($"{path}CodetextTwoDDisplayText.png", BarCodeImageFormat.Png);

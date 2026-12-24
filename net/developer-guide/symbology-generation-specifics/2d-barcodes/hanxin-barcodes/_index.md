@@ -14,14 +14,14 @@ aliases:
 ## **Overview**
 Han Xin Code, alternatively referred to as Chinese Sensible, is a matrix symbology introduced in 2007. It was developed to encode both simplified Chinese characters and all ASCII characters and digits. Han Xin Code symbols are two-dimensional and have a variable-size matrix structure. They comprise an arrangement of black and white modules arranged in a square pattern. The ownership and governance of this barcode standard are held by GS1 China.
 
-With the minimum error correction level settings, Han Xin Code can encode up to 2,174 common Chinese characters, 3,261 binary bytes, 4,350 ASCII characters, or 7,827 digits. Multiple data types can be encoded in a single barcode. This standard is defined the in AIMD-015 barcode symbology specification - Han Xin Code.
+With the minimum error correction level settings, Han Xin Code can encode up to 2,174 common Chinese characters, 3,261 binary bytes, 4,350 ASCII characters, or 7,827 digits. Multiple data types can be encoded in a single barcode. This standard is defined in the AIMD-015 barcode symbology specification - Han Xin Code.
 
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
 ## **Version Settings**
-Han Xin Code provides 84 variants of different sizes denoted as Version 1, Version 2 … Version 84. Version 1 has 23 modules × 23 modules; Version 2 contains 25 modules × 25 modules, and so on, increasing by modules per side up to Version 84, which has 189 modules × 189 modules.
+Han Xin Code provides 84 variants of different sizes denoted as Version 1, Version 2 … Version 84. Version 1 has 23 modules × 23 modules; Version 2 contains 25 modules × 25 modules, and so on, increasing by 2 modules per side up to Version 84, which has 189 modules × 189 modules.
 
-By default, the [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters) is set to *HanXinVersion.Auto*. In this mode, the encoder automatically picks the smallest possible version. To set a specific version, [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) needs to be initizalized with the corresponding value: from *HanXinVersion.Version01* to *HanXinVersion.Version84*.
+By default, the [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters) is set to *HanXinVersion.Auto*. In this mode, the encoder automatically picks the smallest possible version. To set a specific version, [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) needs to be initialized with the corresponding value: from *HanXinVersion.Version01* to *HanXinVersion.Version84*.
   
 | |Version 1|Version 24|Version 84|
 |--|:---:|:------:|:------:|
@@ -35,12 +35,12 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, "1234567890"))
 {
     // Auto (by default)
     var img = bg.GenerateBarCodeImage();
-    img.Save(Global.PathCombine({path}, "ver_auto.png"));
+    img.Save($"{path}ver_auto.png");
 
     // Version 24
     bg.Parameters.Barcode.HanXin.Version = HanXinVersion.Version24;
     img = bg.GenerateBarCodeImage();
-    img.Save(Global.PathCombine({path}, "ver24.png"));
+    img.Save($"{path}ver24.png");
 }
 ```
 
@@ -123,6 +123,8 @@ The *URI* mode indicates the data represented in Han Xin Code is Uniform Resourc
 // URI mode 
 var str = "https://www.test.com/%BC%DE%ab/search=test";
 
+// Output: https://www.test.com/%BC%DE%AB/search=test
+
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
     bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.URI;
@@ -130,9 +132,8 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
     {
-        var found = r.ReadBarCodes();
-        Assert.AreEqual(1, found.Length);
-        Assert.AreEqual(str.ToLower(), found[0].CodeText.ToLower());
+        foreach (BarCodeResult result in r.ReadBarCodes())
+            Console.WriteLine(result.CodeText);
     }
 }
 ```
@@ -150,10 +151,7 @@ Following code examples illustrate how to use all the modes.
 // Extended mode example 1
 var str = @"\auto:abc\000009:ΑΒΓΔΕ\auto:abc";
 
-var expectedStr = str.Replace(@"\auto:", "");
-expectedStr = expectedStr.Replace(@"\000009:", "");
-
-// expectedStr == "abcΑΒΓΔΕabc"
+// Output: abcΑΒΓΔΕabc
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
@@ -162,17 +160,18 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
     {
-        var found = r.ReadBarCodes();
-        Assert.AreEqual(1, found.Length);
-        Assert.AreEqual(expectedStr, found[0].CodeText);
+        foreach (BarCodeResult result in r.ReadBarCodes())
+            Console.WriteLine(result.CodeText);
     }
 }
+```
 
+``` csharp
 // Extended mode example 2
 var str = @"\gb180302b:漄\gb180304b:㐁\region1:全\region2:螅\numeric:123\text:qwe\unicode:ıntəˈnæʃənəl" +
      @"\000009:ΑΒΓΔΕ\auto:abc\binary:abc\uri:backslashes_should_be_doubled\\000555:test";
 
-var expectedStr = @"漄㐁全螅123qweıntəˈnæʃənəlΑΒΓΔΕabcabcbackslashes_should_be_doubled\000555:test";
+// Output: 漄㐁全螅123qweıntəˈnæʃənəlΑΒΓΔΕabcabcbackslashes_should_be_doubled\000555:test
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
@@ -181,12 +180,13 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
     {
-        var found = r.ReadBarCodes();
-        Assert.AreEqual(1, found.Length);
-        Assert.AreEqual(expectedStr, found[0].CodeText);
+        foreach (BarCodeResult result in r.ReadBarCodes())
+            Console.WriteLine(result.CodeText);
     }
 }
+```
 
+``` csharp
 // Extended mode example 3
 // Using HanXinExtCodetextBuilder for Extended mode (same codetext as in previous example)
 // Create codetext
@@ -203,7 +203,7 @@ codeTextBuilder.AddAuto("abc");
 codeTextBuilder.AddBinary("abc");
 codeTextBuilder.AddURI(@"backslashes_should_be_doubled\000555:test");
 
-var expectedStr = @"漄㐁全螅123qweıntəˈnæʃənəlΑΒΓΔΕabcabcbackslashes_should_be_doubled\000555:test";
+// Output: 漄㐁全螅123qweıntəˈnæʃənəlΑΒΓΔΕabcabcbackslashes_should_be_doubled\000555:test
 
 // Generate codetext
 var str = codeTextBuilder.GetExtendedCodetext();
@@ -216,9 +216,8 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
     {
-        var found = r.ReadBarCodes();
-        Assert.AreEqual(1, found.Length);
-        Assert.AreEqual(expectedStr, found[0].CodeText);
+        foreach (BarCodeResult result in r.ReadBarCodes())
+            Console.WriteLine(result.CodeText);
     }
 }
 ```
@@ -243,7 +242,7 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, "1234567890"))
     // L4
     bg.Parameters.Barcode.HanXin.ErrorLevel = HanXinErrorLevel.L4;
     var img = bg.GenerateBarCodeImage();
-    img.Save(Global.PathCombine({path}, "img.png"));
+    img.Save($"{path}img.png");
 }
 ```
 

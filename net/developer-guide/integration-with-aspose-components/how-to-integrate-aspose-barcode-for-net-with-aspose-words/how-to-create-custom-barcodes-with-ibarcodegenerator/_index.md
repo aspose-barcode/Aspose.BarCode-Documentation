@@ -14,9 +14,9 @@ url: /net/how-to-create-custom-barcodes-with-ibarcodegenerator/
 
 ***Microsoft Word*** supports the use of built-in barcodes, which can be inserted into a document using [*DisplayBarcode*](https://support.microsoft.com/en-au/office/field-codes-displaybarcode-6d81eade-762d-4b44-ae81-f9d3d9e07be3) and [*MergeBarcode*](https://support.microsoft.com/en-au/office/field-codes-mergebarcode-812fc43f-cb53-4782-8f9f-290ed08d34f3) field codes. The combined usage of [***Aspose.Words***](https://products.aspose.com/words/net/) and [***Aspose.BarCode***](https://products.aspose.com/barcode/net/) enables converting built-in barcodes into images as a result of saving an MS Word document in other formats. 
 
-The [***Aspose.BarCode***](https://products.aspose.com/barcode/net/) library provides the [***IBarcodeGenerator***](https://reference.aspose.com/words/net/aspose.words.fields/ibarcodegenerator/) interface, which can be used to convert barcodes embedded into Word documents into images. It gets barcode properties using the [*BarcodeParameters*](https://reference.aspose.com/words/net/aspose.words.fields/barcodeparameters/) field and then creates a barcode image in a [raster format](https://en.wikipedia.org/wiki/Raster_graphics). 
+The [***Aspose.Words***](https://products.aspose.com/words/net/) library provides the [***IBarcodeGenerator***](https://reference.aspose.com/words/net/aspose.words.fields/ibarcodegenerator/) interface, which can be used to convert barcodes embedded into Word documents into images. It gets barcode properties using the [*BarcodeParameters*](https://reference.aspose.com/words/net/aspose.words.fields/barcodeparameters/) field and then returns a stream with a barcode image. The example in this article creates images in a [raster format](https://en.wikipedia.org/wiki/Raster_graphics) (PNG). ***Aspose.Words*** also accepts other image formats, including SVG. 
 
-The main limitation of this approach is that raster images are [resolution-dependent](https://en.wikipedia.org/wiki/Raster_graphics#Resolution), imposing the restriction on the size of barcode elements, which must be no less than one pixel. ***Aspose.Words*** supports the embedded resolution of [96 ppi](https://en.wikipedia.org/wiki/Image_resolution#Pixel_count) for images generated with ***IBarcodeGenerator*** and thus restricts the minimal size of a barcode image. To resolve this issue, developers can [manually insert barcode images](/barcode/net/add-barcode-to-word-document/) with a target resolution into a Word document and then save them in the required format.
+Raster images are [resolution-dependent](https://en.wikipedia.org/wiki/Raster_graphics#Resolution), so each barcode element must be no less than one pixel. ***Aspose.Words*** uses the resolution saved in the image. By default, ***Aspose.BarCode*** creates images with a resolution of [96 ppi](https://en.wikipedia.org/wiki/Image_resolution#Pixel_count). To create smaller barcode elements, set a higher value in the [*Resolution*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/basegenerationparameters/properties/resolution) property, for example, `gen.Parameters.Resolution = 300`. The example sets sizes in pixels and converts the barcode height at 96 ppi, so these values must be adjusted to the new resolution. By default, ***Aspose.Words*** can also downsample images to about 220 ppi when saving to PDF, which may make barcodes unreadable. To keep the original resolution, set `pso.DownsampleOptions.DownsampleImages = false` before saving. Developers can also [manually insert barcode images](/barcode/net/add-barcode-to-word-document/) with a target resolution into a Word document and then save them in the required format.
 
 This article describes how to use ***IBarcodeGenerator*** jointly with ***Aspose.Words*** and ***Aspose.BarCode*** to convert built-in barcode images into other formats.
 
@@ -24,7 +24,7 @@ The sample project can be downloaded [here](custombarcode.zip).
 
 ## **Implement IBarcodeGenerator using Aspose.BarCode**
 
-This section explains how to call the ***IBarcodeGenerator*** interface using all possible field codes. The main limitation is the impossibility to create tiny barcode images because ***IBarcodeGenerator*** does not support setting a custom image resolution, and therefore, the minimal size of a barcode element (a cell or a bar) cannot be less than 1 pixel. The following code sample demonstrates how to generate various barcodes with customized properties using ***IBarcodeGenerator***. 
+This section explains how to call the ***IBarcodeGenerator*** interface using all possible field codes. The example requires ***Aspose.Words*** 26.1 or later. In earlier versions, the ***IBarcodeGenerator*** methods return `SKBitmap` or `Image` instead of `Stream`. The following code sample demonstrates how to generate various barcodes with customized properties using ***IBarcodeGenerator***. 
 
 ``` csharp
 //Copyright(c) 2001-2023 Aspose Pty Ltd.All rights reserved
@@ -33,7 +33,6 @@ using System.IO;
 using Aspose.Words.Fields;
 using Aspose.BarCode.Generation;
 #if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER
-using SkiaSharp;
 using Aspose.Drawing;
 using Aspose.Drawing.Imaging;
 #else
@@ -107,7 +106,7 @@ namespace Aspose.BarCode.Utils
                 case "CODE128":
                     return EncodeTypes.Code128;
                 case "CODE39":
-                    return EncodeTypes.Code39Standard;
+                    return EncodeTypes.Code39;
                 case "JPPOST":
                     return EncodeTypes.RM4SCC;
                 case "EAN8":
@@ -195,30 +194,19 @@ namespace Aspose.BarCode.Utils
             return bmp;
         }
 
-#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER
-        public static SKBitmap ConvertImageToWord(Bitmap bmp)
+        public static Stream ConvertImageToWord(Bitmap bmp)
         {
             MemoryStream ms = new MemoryStream();
             bmp.Save(ms, ImageFormat.Png);
             ms.Position = 0;
 
-            return SKBitmap.Decode(ms);
+            return ms;
         }
-#else
-        public static Image ConvertImageToWord(Bitmap bmp)
-        {
-            return bmp;
-        }
-#endif
     }
 
     internal class CustomBarcodeGenerator : IBarcodeGenerator
     {
-#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER        
-        public SKBitmap GetBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
-#else
-        public Image GetBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
-#endif
+        public Stream GetBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
         {
             try
             {
@@ -270,11 +258,7 @@ namespace Aspose.BarCode.Utils
             }
         }
 
-#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER         
-        public SKBitmap GetOldBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
-#else
-        public Image GetOldBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
-#endif
+        public Stream GetOldBarcodeImage(Aspose.Words.Fields.BarcodeParameters parameters)
         {
             throw new NotImplementedException();
         }

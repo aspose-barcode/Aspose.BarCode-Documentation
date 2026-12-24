@@ -35,7 +35,7 @@ However, *QR Code* barcodes are sensitive to substantial damages of a target pat
 
 ## **Layout Settings**
 
-To define the size of the barcode, it is necessary to initialize the properties [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/), [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/), or [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) of the [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters) class for *QR Code*, *Micro QR Code*, and *Rectangular Micro QR Code* barcodes, respectively. The [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/) property can have values of *Auto* or from *Version01* to *Version40*, the [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/) property can have values of *Auto* or from *M1* to *M4*, and the [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) property can have values of *Auto* or from *R7x43* to *R17x139*. When using the *Auto* option, the size of the barcode will be automatically selected based on the data size.
+To define the size of the barcode, it is necessary to initialize the properties [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/), [*MicroQRVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/), or [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) of the [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters) class for *QR Code*, *Micro QR Code*, and *Rectangular Micro QR Code* barcodes, respectively. The [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/) property can have values of *Auto* or from *Version01* to *Version40*, the [*MicroQRVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/) property can have values of *Auto* or from *M1* to *M4*, and the [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) property can have values of *Auto* or from *R7x43* to *R17x139*. When using the *Auto* option, the size of the barcode will be automatically selected based on the data size.
 
 The code sample and barcode images below are provided to illustrate how to generate *QR Code* barcodes of various sizes.
   
@@ -72,7 +72,7 @@ The code sample and barcode images below are provided to illustrate how to gener
     gen.Save($"{path}MicroQRVersionAuto.png", BarCodeImageFormat.Png);
 
     //set MicroQR M4 version
-    gen.Parameters.Barcode.QR.MicroQRVersion = Generation.MicroQRVersion.M4;
+    gen.Parameters.Barcode.QR.MicroQRVersion = MicroQRVersion.M4;
     gen.Save($"{path}MicroQRVersionM4.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -92,7 +92,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.RectMicroQR, "ASP
     gen.Save($"{path}RectMicroQRVersionAuto.png", BarCodeImageFormat.Png);
 
     //set RectMicroQR R11x77 version
-    gen.Parameters.Barcode.QR.RectMicroQrVersion = Generation.RectMicroQRVersion.R11x77;
+    gen.Parameters.Barcode.QR.RectMicroQrVersion = RectMicroQRVersion.R11x77;
     gen.Save($"{path}RectMicroQRVersionR11x77.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -150,7 +150,7 @@ var str = "ΑΒΓΔΕ";
 
 using (var gen = new BarcodeGenerator(EncodeTypes.QR, str))
 {
-    gen.Parameters.Barcode.QR.EncodeMode = QrEncodeMode.ECI;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
     gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.ISO_8859_7;
     var img = gen.GenerateBarCodeImage();
 }
@@ -159,7 +159,7 @@ using (var gen = new BarcodeGenerator(EncodeTypes.QR, str))
 <p align="center"><img src="qrencodemodeeci.png" width="10%"></p>
   
 ### ***Extended* Mode**
-***Aspose.BarCode for .NET*** provides an advanced data encoding mode called *Extended* that enables flexible manual settings for *QR Code* barcode generation. Particularly, this mode includes specific encoding capabilities, such as using the multi-ECI mode and setting FNC symbols (characters used to detect and distinguish fields in variable-length application identifiers). Developers can facilitate the generation of barcodes with extended barcode text using class [*QrExtCodetextBuilder*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrextcodetextbuilder). To replace the text displayed under the generated barcode, it is necessary to initialize the [*TwoDDisplayText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/codetextparameters/properties/twoddisplaytext) property.
+***Aspose.BarCode for .NET*** provides an advanced data encoding mode called *Extended* that enables flexible manual settings for *QR Code* barcode generation. Particularly, this mode includes specific encoding capabilities, such as using the multi-ECI mode and setting FNC symbols (characters used to detect and distinguish fields in variable-length application identifiers). Developers can facilitate the generation of barcodes with extended barcode text using class [*QrExtCodetextBuilder*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrextcodetextbuilder). By default, *QR Code* barcodes are generated without text. To display text under the barcode, set the [*Location*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/codetextparameters/location/) property to *CodeLocation.Below*. To replace the displayed text, initialize the [*TwoDDisplayText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/codetextparameters/properties/twoddisplaytext) property.
 The following code snippet illustrates how to use the multi-encoding ECI regime when the *Extended* mode is applied. 
   
 {{< highlight csharp>}}
@@ -174,6 +174,7 @@ textBuilder.AddPlainCodetext(@"!!!");
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, textBuilder.GetExtendedCodetext())){
     //set the encoding mode to Extended
     gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Extended;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}QrEncodeModeExtended.png", BarCodeImageFormat.Png);
     //attempt to recognize it
@@ -185,6 +186,60 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, textBuilder.G
 {{< /highlight >}}
   
 <p align="center"><img src="qrencodemodeextended.png" width="10%"></p>
+
+#### **Select Compaction Mode Manually**
+The *QR Code* family stores data in four compaction modes: numeric, alphanumeric, byte, and kanji. By default, the library selects the modes automatically to keep the barcode compact. Set the mode manually only if the software that reads the barcode requires a particular one, for example, if it expects all data in byte mode. This may increase the barcode size.
+
+In the *Extended* mode, call [*AddCodetextWithCompactionMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrextcodetextbuilder/addcodetextwithcompactionmode/) of class *QrExtCodetextBuilder* with a value of [*QrExtCompactionMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrextcompactionmode/), or put the corresponding selector directly in the barcode text:
+
+|*QrExtCompactionMode*|Selector|Allowed Data|
+| :-: | :-: | :-- |
+|*Auto*|`\auto`|Characters of ISO/IEC 8859-1 and of the QR Code kanji mode; the mode is selected automatically|
+|*Numeric*|`\num`|Digits 0-9|
+|*AlphaNumeric*|`\alnum`|Digits, uppercase Latin letters, space, and the characters $ % * + - . / :|
+|*Bytes*|`\byte`|Characters of ISO/IEC 8859-1|
+|*Kanji*|`\kanji`|Characters of the QR Code kanji mode (Shift JIS)|
+
+If the text does not fit the *Numeric*, *AlphaNumeric*, *Bytes*, or *Kanji* mode, *ArgumentException* is thrown.
+
+To encode other characters, such as the euro sign or Arabic letters, add the text with [*AddECICodetext*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/extcodetextbuilder/addecicodetext/), for example, in the *UTF8* encoding.
+
+The following code sample encodes each part of the text in its own mode.
+
+{{< highlight csharp>}}
+QrExtCodetextBuilder textBuilder = new QrExtCodetextBuilder();
+textBuilder.AddCodetextWithCompactionMode(QrExtCompactionMode.Numeric, "1234567");
+textBuilder.AddCodetextWithCompactionMode(QrExtCompactionMode.AlphaNumeric, "ASPOSE2026");
+textBuilder.AddCodetextWithCompactionMode(QrExtCompactionMode.Bytes, "aspose2026");
+textBuilder.AddCodetextWithCompactionMode(QrExtCompactionMode.Kanji, "先を行く");
+
+//the same text with selectors: \num1234567\alnumASPOSE2026\byteaspose2026\kanji先を行く
+string codetext = textBuilder.GetExtendedCodetext();
+
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, codetext))
+{
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Extended;
+    gen.Save($"{path}QrCompactionModes.png", BarCodeImageFormat.Png);
+
+    //attempt to recognize it
+    using (BarCodeReader read = new BarCodeReader($"{path}QrCompactionModes.png", DecodeType.QR))
+    {
+        foreach (BarCodeResult result in read.ReadBarCodes())
+            Console.WriteLine("QrCompactionModes:" + result.CodeText);
+    }
+}
+{{< /highlight >}}
+
+<p align="center"><img src="qrcompactionmodes.png" width="10%"></p>
+
+When writing selectors yourself, note the following:
+- A selector applies to the text that follows it, until the next selector or ECI identifier. Use `\auto` to return to automatic selection.
+- An ECI identifier, including `\000003`, turns on automatic selection. Repeat the selector after it if necessary.
+- To encode a whole text without ECI identifiers in byte mode, start it with `\byte`.
+- Double each backslash that is part of the data. The builder does this automatically.
+- After an ECI identifier other than the default `\000003`, switch back with `\000003` before using a selector, as in `\000026é\000003\num12`.
+
+For the encoding of separators in *GS1 QR Code*, see [GS1 QR Code Separators](/barcode/net/gs1-barcodes/#gs1-qr-code-separators).
   
 ## **Error Correction Level Settings**
 The *QR Code* family supports four levels of Reed-Solomon error correction. This mechanism requires adding redundant information to a barcode so as to enable detecting and correcting errors automatically in the case of barcode label damages. In general, to restore 1% of errors, 2% redundancy is needed.  

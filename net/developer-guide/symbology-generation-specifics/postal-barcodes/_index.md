@@ -14,7 +14,7 @@ url: /net/postal-barcode-types/
   
 *Postal* barcodes have been specifically developed for the needs of postal services in different countries; therefore, they are functionally similar to each other and have only minor differences. There are two types of *Postal* symbologies: 2-state barcodes types that can take only numerical digits as input and 4-state ones that encode both numerical digits and uppercase English letters. Using the same barcode type, the former can encode one bit of data, while the latter can encode two bits.  
   
-***Aspose.BarCode for .NET*** enables generation and recognition of the following 2- and 4-state *postal* symbologies: *Planet*, *Postnet*, *RM4SCC*, *Dutch KIX*, *OneCode*, *Australia Post*, and *Mailmark*. These barcode types are discussed further in the article.
+***Aspose.BarCode for .NET*** enables generation and recognition of the following 2- and 4-state *postal* symbologies: *Planet*, *Postnet*, *RM4SCC*, *Dutch KIX*, *OneCode*, *Australia Post*, *Mailmark*, and *Japan Post*. These barcode types are discussed further in the article.
   
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact Aspose [Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
@@ -183,7 +183,7 @@ gen.Save($"{path}PostalPlanetShortBarHeight30Pixels.png", BarCodeImageFormat.Png
 {{< /highlight >}}
    
 ## **4-State Postal Standards**
-***Aspose.BarCode for .NET*** supports the following 4-state postal symbologies: *RM4SCC*, *Dutch KIX*, *OneCode*, *Australia Post*, and *Mailmark*. In **4-state** barcodes, four types of bars are specified to encode information: tracker (T), descender (D), ascender (A), and full (F) bars. Each input character is encoded using four separate bars so that two bits can be encoded by one digit. Most of the 4-state standards are based on the *RM4SCC* barcode type and accordingly, can encode numerical digits and uppercase English letters. All these postal standards besides *Dutch KIX* include a checksum. Moreover, *Australia Post* and *Mailmark* provide the possibility to recover information owing to Reed-Solomon error correction. The specificities of 4-state symbology generation in ***Aspose.BarCode for .NET*** are discussed further in the article.
+***Aspose.BarCode for .NET*** supports the following 4-state postal symbologies: *RM4SCC*, *Dutch KIX*, *OneCode*, *Australia Post*, *Mailmark*, and *Japan Post*. In **4-state** barcodes, four types of bars are specified to encode information: tracker (T), descender (D), ascender (A), and full (F) bars. The number of bars per character depends on the symbology. For example, *RM4SCC* and *Dutch KIX* use four bars for each character, while *Japan Post* uses three bars for a digit. Most of the 4-state standards are based on the *RM4SCC* barcode type and accordingly, can encode numerical digits and uppercase English letters. All these postal standards besides *Dutch KIX* include a checksum. Moreover, *Australia Post* and *Mailmark* provide the possibility to recover information owing to Reed-Solomon error correction. The specificities of 4-state symbology generation in ***Aspose.BarCode for .NET*** are discussed further in the article.
 
 ### **RM4SCC Symbology**
 The *RM4SCC* symbology can encode numerical digits and uppercase English letters. Each character in a barcode is encoded using four bars so that two of them are extended upwards and the other two ones - downwards. Different combinations provide 36 possible symbols: 10 digits and 26 letters. This symbology requires obligatory check digit calculation that is based on the modulo 6 algorithm.
@@ -326,8 +326,37 @@ gen.Parameters.Barcode.XDimension.Pixels = 4;
 gen.Parameters.Barcode.BarHeight.Pixels = 50;
 gen.Save($"{path}PostalMailmarkCType.png", BarCodeImageFormat.Png);
 //create Mailmark L Type
-gen = new BarcodeGenerator(EncodeTypes.Mailmark, "41038422416563762EF61AH8T");
+gen = new BarcodeGenerator(EncodeTypes.Mailmark, "41038422416563762EF61AH8T ");
 gen.Parameters.Barcode.XDimension.Pixels = 4;
 gen.Parameters.Barcode.BarHeight.Pixels = 50;
 gen.Save($"{path}PostalMailmarkLType.png", BarCodeImageFormat.Png);
+{{< /highlight >}}
+
+### **Japan Post Symbology**
+The *Japan Post* symbology is used by Japan Post to sort mail automatically. It encodes a postal code and, optionally, the part of the address that identifies the delivery point. Each digit or hyphen is encoded using three bars. The checksum is calculated and added automatically.  
+
+The barcode text consists of two parts written without a separator:
+- **Postal code** - exactly 7 digits without a hyphen, for example, *1540023* for the postal code 154-0023
+- **Address data** (optional) - digits, uppercase English letters, and hyphens, for example, *3-16-4*. Up to 13 positions are available: a digit or a hyphen takes one position, and a letter takes two
+
+If the text does not match this format, an exception is thrown.  
+  
+|<p align="center">**Japan Post Data**</p>|<p align="center">**Postal Code**</p>|<p align="center">**Postal Code and Address**</p>|
+| :-: | :-: | :-: |
+| |<img src="postaljapanpostcode.png">|<img src="postaljapanpostaddress.png">|
+  
+The following code sample shows how to create *Japan Post* barcodes. To read them, use *DecodeType.JapanPost*.
+    
+{{< highlight csharp>}}
+BarcodeGenerator gen = null;
+//create Japan Post barcode with postal code 154-0023
+gen = new BarcodeGenerator(EncodeTypes.JapanPost, "1540023");
+gen.Parameters.Barcode.XDimension.Pixels = 4;
+gen.Parameters.Barcode.BarHeight.Pixels = 50;
+gen.Save($"{path}PostalJapanPostCode.png", BarCodeImageFormat.Png);
+//create Japan Post barcode with postal code 154-0023 and address 3-16-4
+gen = new BarcodeGenerator(EncodeTypes.JapanPost, "15400233-16-4");
+gen.Parameters.Barcode.XDimension.Pixels = 4;
+gen.Parameters.Barcode.BarHeight.Pixels = 50;
+gen.Save($"{path}PostalJapanPostAddress.png", BarCodeImageFormat.Png);
 {{< /highlight >}}

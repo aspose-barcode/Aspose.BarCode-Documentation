@@ -235,18 +235,12 @@ using (var bg = new BarcodeGenerator(EncodeTypes.Pdf417, str))
 ```
 
 ### **Encoding Mode *Extended***
-In this mode, the information passed to the [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/codetext/) property includes control words besides the main input data. Control words serve to enable extended control over the data encoding process and allow developers to store textual sequences with different encodings in one barcode. To generate *Pdf417* barcodes in this format, it is recommended to use class [*Pdf417ExtCodetextBuilder*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/pdf417extcodetextbuilder/).
+In this mode, the information passed to the [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/codetext/) property includes control words besides the main input data. Control words serve to enable extended control over the data encoding process and allow developers to store textual sequences with different encodings in one barcode. To set the encoding for a part of the text, insert an ECI identifier before it: a backslash followed by six digits, for example, `\000026` for UTF-8. The encoding applies to all the text that follows, up to the next ECI identifier.
 
 ``` csharp
-//create codetext
-Pdf417ExtCodetextBuilder textBuilder = new Pdf417ExtCodetextBuilder();
-textBuilder.AddECICodetext(ECIEncodings.Win1251, "Will");
-textBuilder.AddECICodetext(ECIEncodings.UTF8, "犬Right狗");
-textBuilder.AddECICodetext(ECIEncodings.UTF16BE, "犬Power狗");
-textBuilder.AddPlainCodetext("Plain text");
-
-//generate codetext
-string codetext = textBuilder.GetExtendedCodetext();
+//create codetext with ECI identifiers:
+//\000022 - Win1251, \000026 - UTF8, \000025 - UTF16BE, \000003 - ISO_8859_1
+string codetext = @"\000022Will\000026犬Right狗\000025犬Power狗\000003Plain text";
 
 //generate
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, codetext))
@@ -254,6 +248,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Pdf417, codetext)
     gen.Parameters.Barcode.XDimension.Pixels = 15;
     //set encode mode to Extended
     gen.Parameters.Barcode.Pdf417.EncodeMode = Pdf417EncodeMode.Extended;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}Pdf417EncodeModeExtended.png", BarCodeImageFormat.Png);
 }

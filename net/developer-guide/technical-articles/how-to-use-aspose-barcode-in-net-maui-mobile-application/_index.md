@@ -330,3 +330,5 @@ private void OnReadBarcodeBtn(object sender, EventArgs e)
 
 The application appearance with recognized barcodes you can see on the image:\
 <img style="border:1px solid black;" src="screen_recognized.png" alt="Recognized Barcodes Screen of .Net MAUI App" />
+
+To read barcodes from a live camera preview, pass the raw frames to the reader as described in [Read Barcodes from Camera Frames](/barcode/net/set-barcode-source/#read-barcodes-from-camera-frames).

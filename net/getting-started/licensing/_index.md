@@ -169,7 +169,7 @@ New class [*Metered*](https://reference.aspose.com/barcode/net/aspose.barcode/me
     // set metered public and private keys
     Aspose.BarCode.Metered metered = new Aspose.BarCode.Metered();
 
-    // Access the setMeteredKey property and pass the public and private keys as parameters
+    // Call the SetMeteredKey method and pass the public and private keys as parameters
     metered.SetMeteredKey("*****", "*****");
     
     // DO PROCESSING
@@ -179,4 +179,32 @@ New class [*Metered*](https://reference.aspose.com/barcode/net/aspose.barcode/me
     
     // Display information
     Console.WriteLine("Amount Consumed : " + amount.ToString());
+{{< /highlight >}}
+
+### **Work Offline with a Saved Access Token**
+Metered licensing normally requires a connection to the licensing service when an application starts. To let the application start while the service is unreachable, save an access token in advance:
+1. While online, call [*SetMeteredKey*](https://reference.aspose.com/barcode/net/aspose.barcode/metered/setmeteredkey/) with the public and private keys, and then call [*GetAccessToken*](https://reference.aspose.com/barcode/net/aspose.barcode/metered/getaccesstoken/). Store the returned token securely.
+2. On later starts, pass the saved token to *SetMeteredKey* together with the keys. The library tries online activation first and uses the token only if the licensing service is unreachable.
+
+The token is valid for a limited time. When it expires, repeat the first step to get a new one.
+
+***Getting the token while online***
+{{< highlight csharp >}}
+Aspose.BarCode.Metered metered = new Aspose.BarCode.Metered();
+metered.SetMeteredKey("*****", "*****");
+if (!Aspose.BarCode.Metered.IsMeteredLicensed())
+    throw new InvalidOperationException("Metered activation failed.");
+
+//save this token in a secure store
+string accessToken = metered.GetAccessToken();
+{{< /highlight >}}
+
+***Using the saved token***
+{{< highlight csharp >}}
+//load the token from the secure store
+string accessToken = "*****";
+
+Aspose.BarCode.Metered metered = new Aspose.BarCode.Metered();
+metered.SetMeteredKey("*****", "*****", accessToken);
+Console.WriteLine($"Licensed:{Aspose.BarCode.Metered.IsMeteredLicensed()}");
 {{< /highlight >}}

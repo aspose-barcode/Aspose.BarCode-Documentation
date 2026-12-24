@@ -56,6 +56,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MaxiCode, codetex
     gen.Parameters.Barcode.MaxiCode.Mode = MaxiCodeMode.Mode2;
 
     gen.Parameters.Barcode.XDimension.Pixels = 15;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "MaxiCode Mode 2";
 
     gen.Save($"{path}MaxiCodeMode2First.png", BarCodeImageFormat.Png);
@@ -70,6 +71,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MaxiCode, codetex
     gen.Parameters.Barcode.MaxiCode.Mode = MaxiCodeMode.Mode2;
 
     gen.Parameters.Barcode.XDimension.Pixels = 15;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "MaxiCode Mode 2";
 
     gen.Save($"{path}MaxiCodeMode2Second.png", BarCodeImageFormat.Png);
@@ -173,6 +175,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.MaxiCode, codetex
     gen.Parameters.Barcode.XDimension.Pixels = 15;
     //set encode mode to Extended
     gen.Parameters.Barcode.MaxiCode.EncodeMode = MaxiCodeEncodeMode.Extended;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}MaxiCodeEncodeModeExtended.png", BarCodeImageFormat.Png);
 }
