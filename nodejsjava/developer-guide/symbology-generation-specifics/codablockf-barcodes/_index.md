@@ -1,36 +1,69 @@
 ---
-title: Generate Codablock-F Barcodes
+title: "Generate Codablock F Barcodes"
 type: docs
-description: "Use Aspose.BarCode for Node.js via Java to generate Codablock-F barcodes"
+description: "Arrange a Codablock F message in rows and adjust the row height relative to the module width."
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 130
 url: /nodejsjava/generate-codablockf/
 ---
-{{% alert color="primary" %}}[Generate Codablock-F Barcodes Online](https://products.aspose.app/barcode/generate/codablock?type=codablockf): You can check the quality of ***Aspose.BarCode*** generation for Codablock-F barcodes and view results.{{% /alert %}}
 
-## **Overview**
-*Codablock-F* is a stacked multiple-row barcode type that enables creating barcodes that include many *Code 128* barcodes. This symbology allows encoding at most 2,725 digits and contains from 2 to 44 rows with from 4 to 62 characters. *Codablock-F* benefits from two principle differences compared with the basic *Code 128* symbology. It provides flexible settings of barcode layout in terms of the number of rows and columns and thus allows organizing vertical and horizontal space more efficiently. Moreover, it contains two additional check digits (calculated using the modulo 86 algorithm) for a *Codablock-F* barcode besides obligatory checksum controls that are included in each row of *Code 128* barcodes. Finally, *Codablock-F* can be detected using laser scanners.
-  
-{{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/nodejsjava/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
-  
-## **Height Settings**
+# Generate Codablock F Barcodes
 
-***Aspose.BarCode for Node.js via Java*** allows developers to modify the height of each row in a stacked barcode through the *setAspectRatio* method of class [*CodablockParameters*](https://reference.aspose.com/barcode/nodejs/CodablockParameters). *AspectRatio* is determined as a relative coefficient to *XDimension*. For *Codablock-F* barcodes, the value of *AspectRatio* should be set greater than 10.  
-  
-Following barcode images have been created using various aspect ratio settings. 
-  
-|Aspect Ratio|Is Set to 15|Is Set to 30|
-| :-: | :-: | :-: |
-| |<img src="codablockfaspectratio15.png">|<img src="codablockfaspectratio30.png">|
-  
+Arrange a Codablock F message in rows and adjust the row height relative to the module width.
 
-## **Layout Settings**
-To adjust the layout of a *Codablock-F* barcode in terms of the number of columns and rows, *setColumns* and *setRows* methods of class [*CodablockParameters*](https://reference.aspose.com/barcode/nodejs/CodablockParameters) can be used. The maximum values of columns and rows can be 62 and 44, respectively.  
-  
-Barcode images provided below have been generated using different layout settings.
-  
-|Layout Settings|4 Columns|4 Rows|6 Rows and 4 Columns|
-| :-: | :-: | :-: | :-: | :-: |
-| |<img src="codablockfcol4.png">|<img src="codablockfrow4.png">|<img src="codablockfrow6col4.png">|
-  
+## Fit the symbol to a label
+
+Use `EncodeTypes.CODABLOCK_F` and obtain the format settings through `getCodablock()`. Start with a row count when height is constrained. Use `setColumns()` to control the horizontal layout. A fixed combination must have enough capacity for the payload.
+
+| Four rows | Six rows and four columns |
+| --- | --- |
+| ![Four rows](codablockfrow4.png) | ![Six rows and four columns](codablockfrow6col4.png) |
+
+## Set the row proportions
+
+The example sets four rows and an aspect ratio of 15. It saves the symbol and applies the High Quality preset when checking the result. Change one layout parameter at a time and compare the output dimensions.
+
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/codablock-f.example.js" target="_blank" rel="noopener noreferrer">codablock-f.example.js</a> from the examples repository after `npm ci`.
+
+```bash
+node --test examples/symbology-generation-specifics/codablock-f.example.js
+```
+
+To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
+
+```javascript
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { readOne, save } = require('./examples/common/helpers');
+
+const { BarcodeGenerator, EncodeTypes } = asposebarcode.generation;
+const { DecodeType, QualitySettings } = asposebarcode.recognition;
+
+test("Set the row count and row proportions of Codablock F", () => {
+    const text = 'BATCH-15492-2026-SHELF-A';
+    const generator = new BarcodeGenerator(EncodeTypes.CODABLOCK_F, text);
+    const barcode = generator.getParameters().getBarcode();
+    barcode.getXDimension().setPixels(3);
+    const codablock = barcode.getCodablock();
+    codablock.setRows(4);
+    codablock.setAspectRatio(15);
+    const file = save(generator, 'codablock', 'four-rows.png');
+    readOne(file, DecodeType.CODABLOCK_F, text, {
+        configure: reader => reader.setQualitySettings(QualitySettings.getHighQuality())
+    });
+});
+```
+
+At a constant module width, increasing the aspect ratio makes the rows taller. Test the intended printer and reader with a representative batch identifier.
+
+| Aspect ratio 15 | Aspect ratio 30 |
+| --- | --- |
+| ![Aspect ratio 15](codablockfaspectratio15.png) | ![Aspect ratio 30](codablockfaspectratio30.png) |
+
+Compare the four-row example with a layout constrained to four columns. A column constraint can change the number of rows required to fit the payload.
+
+![Codablock F with four columns](codablockfcol4.png)
+
+**API reference**  
+<a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/codablockparameters/" target="_blank" rel="noopener noreferrer">CodablockParameters</a>

@@ -1,168 +1,102 @@
 ---
-title: Generate PDF417 Barcodes
+title: "Generate PDF417 and Micro PDF417 Barcodes"
 type: docs
-description: "Generate different types of PDF417 barcodes using Aspose.BarCode for Node.js via Java"
-keywords: "Generate PDF417 Barcodes, Create Macro PDF417 Barcode, How to Generate PDF417 barcodes, Aspose.BarCode for Node.js"
+description: "Choose a PDF417 variant and configure the column count, compaction mode and error correction."
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 50
 url: /nodejsjava/generate-pdf417-barcodes/
 ---
-{{% alert color="primary" %}}[Generate PDF417 Barcodes Online](https://products.aspose.app/barcode/generate/pdf417): You can test the quality of ***Aspose.BarCode*** generation for PDF417 barcodes and get the results online.{{% /alert %}}
 
-## **Overview**
-*PDF417* is a family of 2D variable-length stacked barcode standards that enables laser scanning for documents of high quality (with the exception of *Compact PDF417*, which supports only photo scanning). The *PDF417* type provides smaller data density compared with matrix barcode types. However, it is several times larger than the data density of conventional 1D stacked barcode standards. *PDF417* barcodes can be used to encode streams of bytes or Unicode characters and contain recovery data required for Reed-Solomon error correction.  
-  
-One of the main specificities of *PDF417* types is that they support the special format of encoding metadata. This allows dividing a single document into several parts marked with barcode labels indicating file name, creation date, checksum control, and some other additional information. Thereafter, these parts can be transmitted one by one and reassembled together according to barcode markers. Adding metadata to barcodes occupies extra barcode capacity.  
-  
-The *PDF417* layout configuration is composed of multiple rows and columns. Basic *PDF417* can be used to encode at most 1,850 alphanumeric characters or 2,710 numerical digits or 1,108 bytes with the maximal configuration including 90 rows and 30 columns. In turn, the *Micro PDF417* type can encode up to 266 alphanumeric characters or 366 numerical digits or 150 bytes with the maximal configuration of 44 rows and 4 columns.  
-  
-|PDF417 Standard|Description|
-|---|---|
-|[**Basic PDF417**](#pdf417)|Can be used to work with documents of any quality and supports laser scanning|
-|[**Micro PDF417**](#micropdf417)|Allows minimizing the barcode area and can be used as an add-on for GS1 composite symbologies or applied to high-quality documents|
-|[**Macro PDF417**](#macropdf417)|Provides increased encoding capacity and supports metainformation|
-|[**Compact PDF417**](#compactpdf417)|Supports optional metainformation and can be useful in cases of limited printing space. It suggests omitting the right-side block of metadata and removing the stop pattern is removed. Laser scanning is not supported; only photo scanning is available. It is applicable to high-quality documents only|
-  
-{{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/nodejsjava/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
+# Generate PDF417 and Micro PDF417 Barcodes
 
-## **Basic PDF417 and Macro PDF417 Types**
-*Basic PDF417* and *Macro PDF417* support the following configuration: from 1 to 30 columns to encode information; 2 columns to store metainformation (i.e. row indicator, layout information); start and stop patterns. It is possible to add from 3 to 90 rows. The key difference between *Basic PDF417* and *Macro PDF417* is that the latter supports metadata.
-  
-<p align="center"><img src="pdf417basic.png"></p>
-  
-<a name="pdf417"></a>
-  
-## **Micro PDF417 Type**
-The layout of *Micro PDF417* supports adding from 4 to 44 rows and from 1 to 4 columns. Layout options are strictly predefined in terms of maximum and minimum numbers of rows and columns, as well as error correction codewords. Moreover, barcodes include two columns with metadata. Commonly, *Micro PDF417* is suggested for use in high-quality documents to ensure correct recognition. However, this type supports laser scanning. 
+Choose a PDF417 variant and configure the column count, compaction mode and error correction.
 
-<p align="center"><img src="micropdf417basic.png"></p>
-  
-<a name="micropdf417"></a>
+## Select a variant
 
-## **Compact PDF417 Symbology**
-*Compact PDF417* has a specification like *Basic PDF417* and *Macro PDF417*. The difference is that in *Compact PDF417* barcodes, the right-side metainformation column and the corresponding stop pattern are eliminated to decrease barcode size. This is the only barcode type in the *PDF417* family that does not support laser scanning. It should be also noted that reading low-quality barcode images may have issues due to the lack of metainformation redundancy. To enable the *Compact PDF417* mode, developers can use the *setPdf417Truncate* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters).
-  
-<p align="center"><img src="compactpdf417basic.png"></p>
-  
-<a name="compactpdf417"></a>
+Use `EncodeTypes.PDF_417` for a standard symbol. For a truncated PDF417 symbol, call `getPdf417().setTruncate(true)`. Micro PDF417 has its own encoding type and supported layouts. Check that the target scanner accepts the chosen variant.
 
-## **PDF417 Encoding Modes**
-To enable the required encoding mode for *PDF417* generation, it is necessary to call the *setPdf417CompactionMode* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters) that is intended to manage data compaction regimes. Two other methods, i.e. *setPdf417ECIEncoding* and *setCodeTextEncoding*, can be used to enable encoding modes suitable for Unicode symbols. In this article, it is described how to work with different encoding modes.
+| PDF417 | Truncated PDF417 | Micro PDF417 |
+| --- | --- | --- |
+| ![PDF417](pdf417basic.png) | ![Truncated PDF417](compactpdf417basic.png) | ![Micro PDF417](micropdf417basic.png) |
 
-### **ECI Encoding Mode**
-The *setPdf417ECIEncoding* method can be used to encode Unicode symbols to streams of bytes. Moreover, it allows determining an ECI identifier for the present encoding that can be detected and interpreted by decoders. When this method is called passing any value from the [*ECIEncodings*](https://reference.aspose.com/barcode/nodejs/global#ECIEncodings) class besides *ECIEncodings.NONE*, information is processed using the determined ECI encoding. At present, ***Aspose.BarCode*** supports all widely used charset encodings included in the [*ECIEncodings*](https://reference.aspose.com/barcode/nodejs/global#ECIEncodings) class.  
-    
-<p align="center"><img src="pdf417eciencoding.png"></p>
-  
-### **Compaction Mode**
-Developers can enable the desired data compaction mode through the *setPdf417CompactionMode* method passing the value from the [*Pdf417CompactionMode*](https://reference.aspose.com/barcode/nodejs/global#Pdf417CompactionMode) global property.
-  
-|Compaction Mode|Description|
-|---|---|
-|**AUTO**|Automatically selects the data compaction mode with the highest data density. If barcode data contains a digit greater than 255, data compaction is performed with the specified encoding|
-|**BINARY**|Encodes binary streams of bytes comprising digits from 0 to 255. If barcode data has a digit greater than 255, data compaction is conducted using the specified encoding|
-|**NUMERIC**|Legacy mode for numerical digits. Using the *AUTO* mode is recommended|
-|**TEXT**|Legacy mode for alphanumeric characters. Using the *Auto* mode is recommended|
+## Adjust the layout
 
-Following barcodes have been created applying various compaction modes.
-  
-|Compaction Mode|AUTO|BINARY|TEXT|NUMERIC|
-| :-: | :-: | :-: | :-: | :-: |
-| |<img src="pdf417compactionauto.png">|<img src="pdf417compactionbinary.png">|<img src="pdf417compactiontext.png">|<img src="pdf417compactionnumeric.png">|
-  
-   
-### **Unicode Encoding Mode**
-Unicode characters can be encoded using the *setCodeTextEncoding* method. 
-  
-<p align="center"><img src="pdf417codetextencoding.png"></p>
-  
-### **Encoding Streams of Bytes in Binary Mode**
-Developers can encode and transmit an array of bytes through the *BINARY* mode that can be enabled through the *setPdf417CompactionMode* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters). To show the text line under a barcode, the *setTwoDDisplayText* method must be called. 
-  
-<p align="center"><img src="pdf417bytesencoding.png"></p>
-  
-## **Layout Configuration Settings**
-Developers can define the required layout configuration for *PDF417* generation using dedicated methods of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters), i.e. *setRows* and *setColumns*. All *PDF417* standards besides *Micro PDF417* may have the following configuration settings: from 1 to 30 columns and from 3 to 90 rows. The number of rows and columns can be defined separately. The layout of *Micro PDF417* allows adding from 1 to 4 columns.  
-  
-Following *PDF417* barcodes have different layout configurations.
+The first test sets four data columns, automatic compaction and error correction level 2. The second uses the Micro PDF417 type with three columns. Both tests save PNG files and read them back with the corresponding decoder.
 
-|Layout Configuration|2 Columns|6 Rows|9 Rows and 6 Columns|
-| :-: | :-: | :-: | :-: |
-| |<img src="pdf417columns2.png">|<img src="pdf417row6.png">|<img src="pdf417row9columns4.png">|
-  
+Run <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/symbology-generation-specifics/pdf417.example.js" target="_blank" rel="noopener noreferrer">pdf417.example.js</a> from the examples repository after `npm ci`.
 
-## **Managing Error Correction Level**
-The *PDF417* barcode family supports Reed-Solomon error correction to provide data recovery and integrity check. *Micro PDF417* enables determining the size of redundant recovery data automatically. Other *PDF417* standards allow customizing the error correction level through the *setPdf417ErrorLevel* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters). Each additional pair of error correction codewords serves to recover one unknown error or two known missing digits. A higher error correction level requires storing more codewords and enables more efficient data recovery for damaged barcodes. The maximal level of error correction, i.e. *Level8*, means that 265 errors can be corrected. However, data encoding capacity will decrease by 614 bytes. Available error correction levels are represented in the following table.  
-  
-|Error Correction Level**|Number of Codewords|Error Correction Level|Number of Codewords|
-| :-: | :-: | :-: | :-: |
-|**Level 0**|2 codewords|**Level 5**|64 codewords|
-|**Level 1**|4 codewords|**Level 6**|128 codewords|
-|**Level 2**|8 codewords|**Level 7**|256 codewords|
-|**Level 3**|16 codewords|**Level 8**|512 codewords|
-|**Level 4**|32 codewords| |
-  
-Following *PDF417* barcodes have different error correction levels.  
-  
-|Error Correction Level|Is Set to 2|Is Set to 5|
-| :-: | :-: | :-: |
-| |<img src="pdf417errorlevel2.png">|<img src="pdf417errorlevel5.png">|
-  
- 
-## **Aspect Ratio Settings**
-*Aspect Ratio* is one of the main parameters used to manage barcode proportions along X and Y coordinates. *Aspect Ratio* can be determined as the ratio between barcode height and width or as the relative coefficient to the *XDimension* value. Its value can be modified through the *setAspectRatio* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters). To generate *PDF417* barcodes, it is recommended to select the value of *AspectRatio* between 3 and 5.
+```bash
+node --test examples/symbology-generation-specifics/pdf417.example.js
+```
 
-Following *PDF417* barcodes have been generated with different aspect ratio values.  
-  
-|Aspect Ratio|Is Set to 2|Is Set to 5|
-| :-: | :-: | :-: |
-| |<img src="pdf417aspectratio2.png">|<img src="pdf417aspectratio5.png">|
-  
-## **Working withPDF417 Metadata**
-*Micro PDF417* and *Macro PDF417* allow adding special metainformation about barcode data. Such metadata can be encoded together with main barcode information sharing the same blocks of data. It is possible to classify barcode metadata into permanent data and optional data as clarified further. All methods mentioned below correspond to class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters).
+To run this listing on its own, save it as `sample.cjs` in the repository root and run `node --test sample.cjs`.
 
-<a name="macropdf417"></a>
+```javascript
+const { test } = require('node:test');
+const { asposebarcode } = require('aspose.barcode');
+const { readOne, save } = require('./examples/common/helpers');
 
-### **Permanent Metadata**
-Permanent metadata can be used to encode different special parameters through the methods listed below.
-  
-|Permanent Metadata Method|Description|
-|---|---|
-|*setPdf417MacroFileID*|Manually adjusted unique identifier used for a series of barcodes or a PDF417 file|
-|*setPdf417MacroSegmentID*|Identifier of the current barcode segment starting from 0. It is often used together with the *setPdf417MacroSegmentsCount* method that allows setting the number of barcodes in a series|
-  
-<p align="center"><img src="macropdf417permanent.png"></p>
+const { BarcodeGenerator, EncodeTypes, Pdf417EncodeMode, Pdf417ErrorLevel } = asposebarcode.generation;
+const { DecodeType } = asposebarcode.recognition;
 
-### **Optional Metadata**
-Optional metadata are used to store information about various data properties that can be encoded through special methods described below.
-  
-|Optional Metadata Method|Description|
-|---|---|
-|*setPdf417MacroSegmentsCount*|Amount of barcodes in a series|
-|*setPdf417MacroFileName*|File name|
-|*setPdf417MacroChecksum*|Barcode checksum ocomputed based on the CCITT-16 polynomial|
-|*setPdf417MacroFileSize*|Overall size of bytes in a barcode series|
-|*setPdf417MacroTimeStamp*|Time spent to generate/send a file|
-|*setPdf417MacroAddressee*|File sender address|
-|*setPdf417MacroSender*|File sender name|
-  
-<p align="center"><img src="macropdf417optional.png"></p>
-  
-### **Unicode Metadata**
-In ***Aspose.BarCode for Node.js via Java***, it is possible to re-encode optional metadata using the Unicode encoding through the *setPdf417MacroECIEncoding* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters). This method is intended to perform the conversion of metadata and send it along with the related encoding identifier. 
+test("Control PDF417 columns and error correction", () => {
+    const text = 'Packing list 42713';
+    const generator = new BarcodeGenerator(EncodeTypes.PDF_417, text);
+    const barcode = generator.getParameters().getBarcode();
+    barcode.getXDimension().setPixels(3);
+    const pdf = barcode.getPdf417();
+    pdf.setColumns(4);
+    pdf.setErrorLevel(Pdf417ErrorLevel.LEVEL_2);
+    pdf.setEncodeMode(Pdf417EncodeMode.AUTO);
+    readOne(save(generator, 'pdf417', 'standard.png'), DecodeType.PDF_417, text);
+});
 
-<p align="center"><img src="macropdf417eciencoding.png"></p>
-  
-## **Setting Special Parameters**
-The barcode library allows encoding specific control parameters for *PDF417* barcodes, i.e. hardware reader initialization and emulation for the *Code 128* type. 
+test("Generate a Micro PDF417 label", () => {
+    const generator = new BarcodeGenerator(EncodeTypes.MICRO_PDF_417, 'INV-4561');
+    const barcode = generator.getParameters().getBarcode();
+    barcode.getXDimension().setPixels(3);
+    barcode.getPdf417().setColumns(3);
+    readOne(save(generator, 'pdf417', 'micro.png'), DecodeType.MICRO_PDF_417, 'INV-4561');
+});
+```
 
-### **Hardware Reader Initialization**
-The *setReaderInitialization* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters) that allows encoding the special flag used to indicate that barcode data will serve for hardware reader initialization. 
+Use `setRows()` and `setColumns()` together only when the layout has sufficient capacity. `setAspectRatio()` adjusts row proportions. Additional error correction takes space, which can change the required number of rows.
 
-<p align="center"><img src="pdf417readerinitialization.png"></p>
+| Aspect ratio 2 | Aspect ratio 5 |
+| --- | --- |
+| ![Aspect ratio 2](pdf417aspectratio2.png) | ![Aspect ratio 5](pdf417aspectratio5.png) |
 
-### ***Code 128* Emulation**
-In some cases, it may be necessary to make hardware readers emulate information encoded in *Micro PDF417* barcodes in the format of *Code 128* barcode data. This can be done by calling the *setCode128Emulation* method of class [*Pdf417Parameters*](https://reference.aspose.com/barcode/nodejs/Pdf417Parameters) and passing the required value from the [*Code128Emulation*](https://reference.aspose.com/barcode/nodejs/global#Code128Emulation) global property. This method is applicable to *Micro PDF417* barcodes only. 
+These layouts illustrate the choices available for a narrow label or a label with a fixed height. They are independent of the column settings in the tests above.
 
-<p align="center"><img src="pdf417code128emulation.png"></p>
+| Two columns | Six rows | Nine rows and four columns |
+| --- | --- | --- |
+| ![Two columns](pdf417columns2.png) | ![Six rows](pdf417row6.png) | ![Nine rows and four columns](pdf417row9columns4.png) |
+
+A higher error correction level requires more codewords. Allow space for the additional rows when keeping the column count fixed.
+
+| Error correction level 2 | Error correction level 5 |
+| --- | --- |
+| ![Error correction level 2](pdf417errorlevel2.png) | ![Error correction level 5](pdf417errorlevel5.png) |
+
+## Identify Macro PDF417 segments
+
+For a message spanning several symbols, use `EncodeTypes.MACRO_PDF_417`. Give each segment the same file ID and a distinct zero-based segment ID. Supply the total number of segments if known. The metadata example writes the file ID, segment ID and segment count, then reads back the two identifiers.
+
+## Configure the payload and Macro PDF417 fields
+
+Select `Pdf417EncodeMode.AUTO` for automatic encoding. For raw data, choose `Pdf417EncodeMode.BINARY` and pass the bytes to `setCodeText()`. With `Pdf417EncodeMode.ECI`, set the character encoding through `setECIEncoding()`. The `EXTENDED` mode supports an extended payload.
+
+A Macro PDF417 file can include optional metadata. For example, call `setMacroPdf417FileName()`, `setMacroPdf417Sender()` or `setMacroPdf417Addressee()` on the PDF417 parameters. Read the matching fields on `result.getExtended().getPdf417()`. Group segments by file ID and check for missing or duplicate indices before joining their data.
+
+Select compaction according to the payload. Compare the output with automatic compaction on your own data before fixing a mode.
+
+| Text compaction | Numeric compaction | Binary compaction |
+| --- | --- | --- |
+| ![Text compaction](pdf417compactiontext.png) | ![Numeric compaction](pdf417compactionnumeric.png) | ![Binary compaction](pdf417compactionbinary.png) |
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-metadata.example.js" target="_blank" rel="noopener noreferrer">reading-metadata.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/barcode-properties/reading-code-text-raw.example.js" target="_blank" rel="noopener noreferrer">reading-code-text-raw.example.js</a>
+
+**API reference**  
+<a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/pdf417parameters/" target="_blank" rel="noopener noreferrer">Pdf417Parameters</a> · <a href="https://reference.aspose.com/barcode/nodejs/aspose.barcode/pdf417extendedparameters/" target="_blank" rel="noopener noreferrer">Pdf417ExtendedParameters</a>

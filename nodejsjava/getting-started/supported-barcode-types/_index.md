@@ -1,49 +1,50 @@
 ---
-title: Supported Barcode Types
+title: "Supported Barcode Types"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
-weight: 50
+weight: 60
 feedback: BARCODECOM
-description: "1D, 2D, and Postal Barcode Symbologies Supported in Aspose.BarCode for Node.js via Java"
-keywords: "Generate Barcodes, Read Barcodes, How to Generate Barcodes in Java, Barcode Type, Matrix Barcodes, 1D Barcode, 2D Barcode, QR Code, MicroQR Code, Code 128, Aspose.BarCode, Java"
+description: "Choose an EncodeTypes member when generating a barcode and a DecodeType member when recognizing it."
 url: /nodejsjava/barcode-types/
 ---
 
-***Aspose.BarCode for Node.js via Java*** supports over 80
-different <a href="https://en.wikipedia.org/wiki/Barcode#Types_of_barcodes" target="_blank">barcode types</a> used in a
-variety of industries, namely, 1D (linear), 2D (including QR codes), and postal symbologies. The detailed information
-about generating barcodes using various barcode standards can be found in
-section <a href="/barcode/java/generate-barcode-types/" target="_blank">Generation Specifics for Symbologies</a>.
+# Supported Barcode Types
 
-**Linear barcode types**, or *1D barcodes*, correspond to the first generation of one-dimensional barcodes (1D) that are
-used to represent information by varying the widths and spacings of parallel lines. Some 1D symbologies allow encoding
-only numbers, while others permit encoding also letters.
+Choose an EncodeTypes member when generating a barcode and a DecodeType member when recognizing it.
 
-**DataBar barcodes** (former RSS-14) are 1D and 1D stacked barcodes, which were developed to efficiently encode 
-<a href="https://ref.gs1.org/ai/?lang=en" target="_blank">*GS1 Application Identifier*</a> data.
+The two enumerations are in different namespaces. For Code 128, the identifiers are `asposebarcode.generation.EncodeTypes.CODE_128` and `asposebarcode.recognition.DecodeType.CODE_128`. Always choose the value from the enumeration required by the operation.
 
+## Members shared by both enumerations
 
-**Matrix barcodes**, also known as *2D barcodes*, have been introduced as a two-dimensional way to encode information.
-Two-dimensional (2D) barcodes are generated using various symbols and shapes. This barcode type is considered to be more
-efficient, as such barcodes contain more data per unit area, and most of them are self-correctable.
+| Family | Member names |
+| --- | --- |
+| Retail and publication identifiers | `EAN_13`, `EAN_14`, `EAN_8`, `ISBN`, `ISMN`, `ISSN`, `UPCA`, `UPCE` |
+| Code 39, Code 93 and Code 128 | `CODE_128`, `CODE_39`, `CODE_39_FULL_ASCII`, `CODE_93` |
+| Two of five and ITF | `DATA_LOGIC_2_OF_5`, `IATA_2_OF_5`, `INTERLEAVED_2_OF_5`, `ITF_14`, `ITF_6`, `MATRIX_2_OF_5`, `STANDARD_2_OF_5` |
+| Other linear and specialized formats | `CODABAR`, `CODE_11`, `CODE_32`, `MSI`, `OPC`, `PATCH_CODE`, `PHARMACODE`, `PZN`, `SCC_14`, `SSCC_18`, `VIN` |
+| Matrix symbols | `AZTEC`, `DATA_MATRIX`, `DOT_CODE`, `HAN_XIN`, `MAXI_CODE`, `MICRO_QR`, `QR`, `RECT_MICRO_QR` |
+| Stacked symbols and PDF417 | `CODABLOCK_F`, `CODE_16_K`, `MACRO_PDF_417`, `MICRO_PDF_417`, `PDF_417` |
+| Postal and routing labels | `AUSTRALIAN_POSTE_PARCEL`, `AUSTRALIA_POST`, `DEUTSCHE_POST_IDENTCODE`, `DEUTSCHE_POST_LEITCODE`, `DUTCH_KIX`, `ITALIAN_POST_25`, `JAPAN_POST`, `MAILMARK`, `ONE_CODE`, `PLANET`, `POSTNET`, `RM_4_SCC`, `SWISS_POST_PARCEL` |
+| GS1 DataBar | `DATABAR_EXPANDED`, `DATABAR_EXPANDED_STACKED`, `DATABAR_LIMITED`, `DATABAR_OMNI_DIRECTIONAL`, `DATABAR_STACKED`, `DATABAR_STACKED_OMNI_DIRECTIONAL`, `DATABAR_TRUNCATED` |
+| Other GS1 types | `GS_1_AZTEC`, `GS_1_CODE_128`, `GS_1_COMPOSITE_BAR`, `GS_1_DATA_MATRIX`, `GS_1_DOT_CODE`, `GS_1_HAN_XIN`, `GS_1_MICRO_PDF_417`, `GS_1_QR` |
+| HIBC LIC | `HIBCQRLIC`, `HIBC_AZTEC_LIC`, `HIBC_CODE_128_LIC`, `HIBC_CODE_39_LIC`, `HIBC_DATA_MATRIX_LIC` |
+| HIBC PAS | `HIBCQRPAS`, `HIBC_AZTEC_PAS`, `HIBC_CODE_128_PAS`, `HIBC_CODE_39_PAS`, `HIBC_DATA_MATRIX_PAS` |
 
-**Postal barcodes** are specific symbologies used by postal services in different countries.
+## Names specific to one enumeration
 
-**HIBC barcodes** encode data in <a href="https://www.hibcc.org/udi-labeling-standards/barcode-standards/" target="_blank">special format</a> 
-which is used in Health Industry. As transport, the barcodes use other 1D and 2D barcodes and encode data as Alpha-Numeric.
+| Enumeration | Additional members |
+| --- | --- |
+| `EncodeTypes` | `GS_1_CODABLOCK_F`, `SINGAPORE_POST`, `UPCA_GS_1_CODE_128_COUPON`, `UPCA_GS_1_DATABAR_COUPON` |
+| `DecodeType` | `COMPACT_PDF_417`, `MICR_E_13_B`, `SUPPLEMENT` |
 
+These differences refer to the **constant names**. For example, to create Compact PDF417, select `EncodeTypes.PDF_417` and call `getPdf417().setTruncate(true)`. Recognition provides `DecodeType.COMPACT_PDF_417`.
 
-**GS1 barcodes** use other 1D and 2D barcodes to encode 
-<a href="https://ref.gs1.org/ai/?lang=en" target="_blank">*GS1 Application Identifier*</a> data.
+For a mixed image, pass an array of decode types or select a group such as `DecodeType.TYPES_1D`, `DecodeType.TYPES_2D`, `DecodeType.POSTAL_TYPES`, `DecodeType.MOST_COMMON_TYPES` or `DecodeType.ALL_SUPPORTED_TYPES`.
 
-| Barcode Family            | Barcode Types                                                                                                                                                                                                                   |
-|---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1D Numeric (Linear)       | Codabar, Code11, Code128, DataLogic2of5, EAN13, EAN14, EAN8, IATA2of5, ISBN, ISMN, ISSN, ITF14, ITF6, Interleaved2of5, ItalianPost25, MSI, Matrix2of5, OPC, PZN, PatchCode, Pharmacode, SCC14, SSCC18, Standard2of5, UPCA, UPCE |
-| 1D Alpha-Numeric (Linear) | CodablockF, Code128, Code16K, Code32, Code39Extended, Code39Standard, Code93Extended, Code93Standard, VIN                                                                                                                       |
-| DataBar (RSS-14)          | DatabarExpanded, DatabarExpandedStacked, DatabarLimited, DatabarOmniDirectional, DatabarStacked, DatabarStackedOmniDirectional, DatabarTruncated                                                                                |
-| 2D                        | Aztec, CompactPdf417, DataMatrix, DotCode, HanXin, MacroPdf417, MaxiCode, MicroPdf417, MicroQR, Pdf417, QR, RectMicroQR(rMQR), Swiss QR Code                                                                                    |
-| Postal                    | AustraliaPost, AustralianPosteParcel, DeutschePostIdentcode, DeutschePostLeitcode, DutchKIX, Mailmark, Mailmark 2D, OneCode, Planet, Postnet, RM4SCC, SingaporePost, SwissPostParcel                                            |
-| HIBC                      | HIBCAztecLIC, HIBCAztecPAS, HIBCCode128LIC, HIBCCode128PAS, HIBCCode39LIC, HIBCCode39PAS, HIBCDataMatrixLIC, HIBCDataMatrixPAS, HIBCQRLIC, HIBCQRPAS                                                                            |
-| GS1                       | GS1Aztec, GS1CodablockF, GS1Code128, GS1CompositeBar (GS1 Composite barcode), GS1DataMatrix, GS1DotCode, GS1HanXin, GS1MicroPdf417, GS1QR, UpcaGs1Code128Coupon, UpcaGs1DatabarCoupon                                           |
-| Other                     | MicrE13B(recognition only)                                                                                                                                                                                                      |
+## Choose the right payload model
+
+GS1 barcodes use Application Identifiers to describe data fields. HIBC LIC and PAS have industry-specific structures. A Swiss QR payment uses a QR carrier with a structured payment payload. See [Barcode Settings by Symbology](/barcode/nodejsjava/barcode-type-specifics/) for layout options and [Complex Barcodes](/barcode/nodejsjava/developer-guide/complex-barcode/) for structured data.
+
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/recognition/choose-symbology/work-with-symbology-types.example.js" target="_blank" rel="noopener noreferrer">work-with-symbology-types.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/barcode-generation/overview/generate-gs1-128.example.js" target="_blank" rel="noopener noreferrer">generate-gs1-128.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/supported-types/hibc.example.js" target="_blank" rel="noopener noreferrer">hibc.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/complex/supported-types/swiss-qr.example.js" target="_blank" rel="noopener noreferrer">swiss-qr.example.js</a>

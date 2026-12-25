@@ -25,7 +25,7 @@ aliases:
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
   
 ## **Aztec Code Generation Mode Settings**
-To select the required generation mode for *Aztec Code* barcodes in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*AztecSymbolMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/properties/aztecsymbolmode) field of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters). This property can take the following values:
+To select the required generation mode for *Aztec Code* barcodes in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*SymbolMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/properties/symbolmode) field of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters). This property can take the following values:
 - *Auto*. In this generation mode, the library selects the most compact *Aztec Code* barcode type with the capacity sufficient to encode the information inputted into [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/properties/codetext).
 - *Compact*. This mode is used to generate *Compact Aztec Code* barcodes up to 4 layers with the maximal size of 27x27 modules. 
 - *FullRange*. This mode is set to create *Full-Range Aztec Code* barcodes up to 32 layers with the maximal size of 151x151 modules.
@@ -45,26 +45,26 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "Åspóse.
     gen.Parameters.Barcode.XDimension.Pixels = 4;
     //set symbol mode Auto
     gen.CodeText = "Åspóse.Barcóde©";
-    gen.Parameters.Barcode.Aztec.AztecSymbolMode = AztecSymbolMode.Auto;
+    gen.Parameters.Barcode.Aztec.SymbolMode = AztecSymbolMode.Auto;
     gen.Save($"{path}AztecSymbolModeAuto.png", BarCodeImageFormat.Png);
     //set symbol mode FullRange
     gen.CodeText = "Åspóse.Barcóde©";
-    gen.Parameters.Barcode.Aztec.AztecSymbolMode = AztecSymbolMode.FullRange;
+    gen.Parameters.Barcode.Aztec.SymbolMode = AztecSymbolMode.FullRange;
     gen.Save($"{path}AztecSymbolModeFullRange.png", BarCodeImageFormat.Png);
     //set symbol mode Compact
     gen.CodeText = "Åspóse.Barcóde©";
-    gen.Parameters.Barcode.Aztec.AztecSymbolMode = AztecSymbolMode.Compact;
+    gen.Parameters.Barcode.Aztec.SymbolMode = AztecSymbolMode.Compact;
     gen.Save($"{path}AztecSymbolModeCompact.png", BarCodeImageFormat.Png);
     //set symbol mode Auto
     gen.CodeText = "123";
-    gen.Parameters.Barcode.Aztec.AztecSymbolMode = AztecSymbolMode.Rune;
+    gen.Parameters.Barcode.Aztec.SymbolMode = AztecSymbolMode.Rune;
     gen.Save($"{path}AztecSymbolModeRune.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
  
 ## **Set Encoding Mode**
 
-The barcode library supports different encoding modes to generate *Aztec* barcodes. The required mode can be selected by setting the [*AztecEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/aztecencodemode) property of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters). The possible values are defined in the [*AztecEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecencodemode/) enumeration. These modes are briefly described below:
+The barcode library supports different encoding modes to generate *Aztec* barcodes. The required mode can be selected by setting the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/encodemode) property of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters). The possible values are defined in the [*AztecEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecencodemode/) enumeration. These modes are briefly described below:
 
 - *Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value. 
 - *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
@@ -93,9 +93,9 @@ The *Binary* mode serves to encode byte streams. If a Unicode character is encou
 byte[] encodedArr = { 0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9 };
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec))
 {
-    bg.SetCodeText(encodedArr);
+    gen.SetCodeText(encodedArr);
     //set Aztec encode mode to Binary
-    gen.Parameters.Barcode.Aztec.AztecEncodeMode = AztecEncodeMode.Binary;
+    gen.Parameters.Barcode.Aztec.EncodeMode = AztecEncodeMode.Binary;
     gen.Save($"{path}AztecEncodeModeBinary.png", BarCodeImageFormat.Png);
 
 }
@@ -114,7 +114,7 @@ var str = "ΑΒΓΔΕ";
 
 using (var bg = new BarcodeGenerator(EncodeTypes.Aztec, str))
 {
-    bg.Parameters.Barcode.Aztec.AztecEncodeMode = AztecEncodeMode.ECI;
+    bg.Parameters.Barcode.Aztec.EncodeMode = AztecEncodeMode.ECI;
     bg.Parameters.Barcode.Aztec.ECIEncoding = ECIEncodings.ISO_8859_7;
     var img = bg.GenerateBarCodeImage();
 }
@@ -143,7 +143,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, codetext))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 15;
     //set encode mode to Extended
-    gen.Parameters.Barcode.Aztec.AztecEncodeMode = AztecncodeMode.Extended;
+    gen.Parameters.Barcode.Aztec.EncodeMode = AztecEncodeMode.Extended;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}AztecEncodeModeExtended.png", BarCodeImageFormat.Png);
 }
@@ -174,7 +174,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "Åspóse.
 {{< /highlight >}}
 
 ## **Error Correction Level Settings**
-In addition to the main barcode data, *Aztec Code* barcodes contain recovery information that can occupy from 5 to 95% of the entire encoded data stream. It is recommended to set this parameter to 23%. To select the required error correction level for *Aztec Code* in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*AztecErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/properties/aztecerrorlevel) property of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters).  
+In addition to the main barcode data, *Aztec Code* barcodes contain recovery information that can occupy from 5 to 95% of the entire encoded data stream. It is recommended to set this parameter to 23%. To select the required error correction level for *Aztec Code* in ***Aspose.BarCode for .NET***, it is necessary to initialize the [*ErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/properties/errorlevel) property of class [*AztecParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters).  
   
 Sample barcodes demonstrated below have been generated with different error correction level settings.
   
@@ -188,12 +188,12 @@ The following code sample is given to explain how to set the required error corr
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "Åspóse.Barcóde© is a powerful library to generate & recognize 1D & 2D barcodes"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.Aztec.AztecSymbolMode = AztecSymbolMode.FullRange;
+    gen.Parameters.Barcode.Aztec.SymbolMode = AztecSymbolMode.FullRange;
     //set error correction capacity to 5%
-    gen.Parameters.Barcode.Aztec.AztecErrorLevel = 5;
+    gen.Parameters.Barcode.Aztec.ErrorLevel = 5;
     gen.Save($"{path}AztecErrorLevel5.png", BarCodeImageFormat.Png);
     //set error correction capacity to 50%
-    gen.Parameters.Barcode.Aztec.AztecErrorLevel = 50;
+    gen.Parameters.Barcode.Aztec.ErrorLevel = 50;
     gen.Save($"{path}AztecErrorLevel50.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -202,7 +202,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "Åspóse.
 ***Aspose.BarCode for .NET*** supports a special generation mode to create *Aztec Code* barcodes with a structured append. This mode allows combining up to 26 *Aztec Code* barcodes. To enable this generation mode, it is necessary to initialize the following properties:
 -	[*StructuredAppendBarcodesCount*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/structuredappendbarcodescount/) – the number of barcodes to be combined (value from 1 to 26)
 -	[*StructuredAppendBarcodeId*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/structuredappendbarcodeid/) – the position of a barcode in the set (value from 1 to StructuredAppendBarcodesCount)  
--	[*StructuredAppendFileId*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/structuredappendfileid/) – an optional field that must be the same in all symbols that make up the message. It should not contain spaces.
+-	[*StructuredAppendFileId*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/aztecparameters/structuredappendfileid/) – an optional field that must be the same in all symbols that make up the message. It should not contain spaces. Barcodes with different *StructuredAppendFileId* values will not be combined during recognition.
 
 The following code sample shows how to enable the *Structured Append* mode.    
   
@@ -212,7 +212,7 @@ The following code sample shows how to enable the *Structured Append* mode.
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "Aspose"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 15;
-    //set Aztec strucutured append mode
+    //set Aztec structured append mode
     gen.Parameters.Barcode.Aztec.StructuredAppendBarcodeId = 3;
     gen.Parameters.Barcode.Aztec.StructuredAppendBarcodesCount = 5;
     gen.Parameters.Barcode.Aztec.StructuredAppendFileId = "ABCD";

@@ -21,7 +21,7 @@ With the minimum error correction level settings, Han Xin Code can encode up to 
 ## **Version Settings**
 Han Xin Code provides 84 variants of different sizes denoted as Version 1, Version 2 … Version 84. Version 1 has 23 modules × 23 modules; Version 2 contains 25 modules × 25 modules, and so on, increasing by modules per side up to Version 84, which has 189 modules × 189 modules.
 
-By default, the [*HanXinVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/hanxinversion/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters) is set to *HanXinVersion.Auto*. In this mode, the encoder automatically picks the smallest possible version. To set a specific version, [*HanXinVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinversion/) needs to be initizalized with the corresponding value: from *HanXinVersion.Version01* to *HanXinVersion.Version84*.
+By default, the [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters) is set to *HanXinVersion.Auto*. In this mode, the encoder automatically picks the smallest possible version. To set a specific version, [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/version/) needs to be initizalized with the corresponding value: from *HanXinVersion.Version01* to *HanXinVersion.Version84*.
   
 | |Version 1|Version 24|Version 84|
 |--|:---:|:------:|:------:|
@@ -38,14 +38,14 @@ using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, "1234567890"))
     img.Save(Global.PathCombine({path}, "ver_auto.png"));
 
     // Version 24
-    bg.Parameters.Barcode.HanXin.HanXinVersion = HanXinVersion.Version24;
+    bg.Parameters.Barcode.HanXin.Version = HanXinVersion.Version24;
     img = bg.GenerateBarCodeImage();
     img.Save(Global.PathCombine({path}, "ver24.png"));
 }
 ```
 
 ## **Encoding Mode Settings**
-The barcode library supports different encoding modes to generate Han Xin barcodes. The required mode can be selected by setting the [*HanXinEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/hanxinencodemode/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters). The possible values are defined in the [*HanXinEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinencodemode/) enumeration. These modes are briefly described below:
+The barcode library supports different encoding modes to generate Han Xin barcodes. The required mode can be selected by setting the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/encodemode/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters). The possible values are defined in the [*HanXinEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinencodemode/) enumeration. These modes are briefly described below:
 - *Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value.
 - *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
 - *ECI*. The Extended Channel Interpretation (ECI) mode indicates the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications.
@@ -64,7 +64,7 @@ var str = "abc123全ň全漄灟漄灟螅全ň螅螅螅";
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Auto; // It is already Auto by default
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Auto; // It is already Auto by default
     var img = bg.GenerateBarCodeImage();
 }
 ```
@@ -79,13 +79,13 @@ byte[] encodedArr = { 0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9 };
 using (BarcodeGenerator bg = new BarcodeGenerator(EncodeTypes.HanXin))
 {
     bg.SetCodeText(encodedArr);
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Binary;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Binary;
     var img = bg.GenerateBarCodeImage();
 }
 ```
 
 ### ***ECI* Mode**
-The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*HanXinECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/hanxineciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*HanXinECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/hanxineciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
+The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
 
 The following code sample demonstrates how to use the *ECI* mode.
 
@@ -95,8 +95,8 @@ var str = "ΑΒΓΔΕ";
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.ECI;
-    bg.Parameters.Barcode.HanXin.HanXinECIEncoding = ECIEncodings.ISO_8859_7;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.ECI;
+    bg.Parameters.Barcode.HanXin.ECIEncoding = ECIEncodings.ISO_8859_7;
     var img = bg.GenerateBarCodeImage();
 }
 ```
@@ -111,7 +111,7 @@ var str = "abcd АБВ ıntəˈnæʃənəl 语言语言 แผ่นดินฮ
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Unicode;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Unicode;
     var img = bg.GenerateBarCodeImage();
 }
 ```
@@ -125,7 +125,7 @@ var str = "https://www.test.com/%BC%DE%ab/search=test";
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.URI;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.URI;
     var img = bg.GenerateBarCodeImage();
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
@@ -157,7 +157,7 @@ expectedStr = expectedStr.Replace(@"\000009:", "");
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Extended;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Extended;
     var img = bg.GenerateBarCodeImage();
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
@@ -176,7 +176,7 @@ var expectedStr = @"漄㐁全螅123qweıntəˈnæʃənəlΑΒΓΔΕabcabcbacksla
 
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Extended;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Extended;
     var img = bg.GenerateBarCodeImage();
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
@@ -211,7 +211,7 @@ var str = codeTextBuilder.GetExtendedCodetext();
 // Generate
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, str))
 {
-    bg.Parameters.Barcode.HanXin.HanXinEncodeMode = HanXinEncodeMode.Extended;
+    bg.Parameters.Barcode.HanXin.EncodeMode = HanXinEncodeMode.Extended;
     var img = bg.GenerateBarCodeImage();
 
     using (var r = new BarCodeReader(img, DecodeType.HanXin))
@@ -233,7 +233,7 @@ Han Xin Code supports the four levels of Reed-Solomon error correction as explai
 |L3|23%|
 |L4|30%|
   
-The required error correction level can be defined using the [*HanXinErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/hanxinerrorlevel/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters). By default, it is set to the *HanXinErrorLevel.L1* value.
+The required error correction level can be defined using the [*ErrorLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters/errorlevel/) property of class [*HanXinParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/hanxinparameters). By default, it is set to the *HanXinErrorLevel.L1* value.
 
 The following code sample explains how to set the error correction level.
 
@@ -241,7 +241,7 @@ The following code sample explains how to set the error correction level.
 using (var bg = new BarcodeGenerator(EncodeTypes.HanXin, "1234567890"))
 {
     // L4
-    bg.Parameters.Barcode.HanXin.HanXinErrorLevel = HanXinErrorLevel.L4;
+    bg.Parameters.Barcode.HanXin.ErrorLevel = HanXinErrorLevel.L4;
     var img = bg.GenerateBarCodeImage();
     img.Save(Global.PathCombine({path}, "img.png"));
 }

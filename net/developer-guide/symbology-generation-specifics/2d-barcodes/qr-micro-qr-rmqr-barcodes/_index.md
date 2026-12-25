@@ -35,7 +35,7 @@ However, *QR Code* barcodes are sensitive to substantial damages of a target pat
 
 ## **Layout Settings**
 
-To define the size of the barcode, it is necessary to initialize the properties [*QrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qrversion/), [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/), or [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) of the [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters) class for *QR Code*, *Micro QR Code*, and *Rectangular Micro QR Code* barcodes, respectively. The [*QrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qrversion/) property can have values of *Auto* or from *Version01* to *Version40*, the [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/) property can have values of *Auto* or from *M1* to *M4*, and the [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) property can have values of *Auto* or from *R7x43* to *R17x139*. When using the *Auto* option, the size of the barcode will be automatically selected based on the data size.
+To define the size of the barcode, it is necessary to initialize the properties [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/), [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/), or [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) of the [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters) class for *QR Code*, *Micro QR Code*, and *Rectangular Micro QR Code* barcodes, respectively. The [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/version/) property can have values of *Auto* or from *Version01* to *Version40*, the [*MicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/microqrversion/) property can have values of *Auto* or from *M1* to *M4*, and the [*RectMicroQrVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/rectmicroqrversion/) property can have values of *Auto* or from *R7x43* to *R17x139*. When using the *Auto* option, the size of the barcode will be automatically selected based on the data size.
 
 The code sample and barcode images below are provided to illustrate how to generate *QR Code* barcodes of various sizes.
   
@@ -52,7 +52,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "ASPOSE"))
     gen.Save($"{path}QRVersionAuto.png", BarCodeImageFormat.Png);
 
     //set QR version 05
-    gen.Parameters.Barcode.QR.QrVersion = QRVersion.Version05;
+    gen.Parameters.Barcode.QR.Version = QRVersion.Version05;
     gen.Save($"{path}QRVersion05.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -98,14 +98,14 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.RectMicroQR, "ASP
 {{< /highlight >}}
    
 ## **Data Encoding Modes**
-***Aspose.BarCode for .NET*** supports several most widespread data encoding modes, including the Unicode standard. To set the required encoding mode, it is necessary to initialize the [*QrEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/properties/qrencodemode) property of class [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters). This property can take the following values:
+***Aspose.BarCode for .NET*** supports several most widespread data encoding modes, including the Unicode standard. To set the required encoding mode, it is necessary to initialize the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/properties/encodemode) property of class [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters). This property can take the following values:
 -	*Auto*. In Auto mode, the CodeText is encoded with maximum data compactness. This is the default value. 
 -   *Binary*. The *Binary* mode is used to encode binary data with maximum data compactness. 
 -   *ECI*. The Extended Channel Interpretation (ECI) mode indicates the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications.
 -   *Extended*. The *Extended* mode provides flexible encoding controls and allows for manually specifying the required encoding for a part of Codetext.
   
 ### ***Auto* Mode**
-In Auto mode, the CodeText is encoded with maximum data compactness. Unicode characters are encoded in kanji mode if possible, or they are re-encoded using the encoding specified in the [*QrECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qreciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*QrECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qreciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026"). The following code sample shows how to generate QR Code barcode in the *Auto* mode.    
+In Auto mode, the CodeText is encoded with maximum data compactness. Unicode characters are encoded in kanji mode if possible, or they are re-encoded using the encoding specified in the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026"). The following code sample shows how to generate QR Code barcode in the *Auto* mode.    
 
 {{< highlight csharp>}}
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "Aspose常に先を行く"))
@@ -131,7 +131,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
 {
     gen.SetCodeText(encodedArr);
     //set QR Code encode mode to Binary
-    gen.Parameters.Barcode.QR.QrEncodeMode = QREncodeMode.Binary;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Binary;
     gen.Save($"{path}QrEncodeModeBinary.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -140,7 +140,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
 
 
 ### ***ECI* Mode**
-The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*QrECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qreciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*QrECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/qreciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
+The Extended Channel Interpretation (ECI) mode indicates that the encoded data is interpreted according to the ECI protocol defined by the AIM ECI Specifications. When the ECI mode is selected, the entire CodeText is re-encoded using the encoding specified in the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/eciencoding/) parameter, with an ECI identifier inserted. If a character is found that is not supported by the selected ECI encoding, an exception is thrown. By default, the [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/eciencoding/) property is set to [*ECIEncodings*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/eciencodings/).UTF8 (ECI ID:"\000026").
 
 The following code sample demonstrates how to use the *ECI* mode.
 
@@ -150,7 +150,7 @@ var str = "ΑΒΓΔΕ";
 
 using (var gen = new BarcodeGenerator(EncodeTypes.QR, str))
 {
-    gen.Parameters.Barcode.QR.QrEncodeMode = QrEncodeMode.ECI;
+    gen.Parameters.Barcode.QR.EncodeMode = QrEncodeMode.ECI;
     gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.ISO_8859_7;
     var img = gen.GenerateBarCodeImage();
 }
@@ -173,7 +173,7 @@ textBuilder.AddPlainCodetext(@"!!!");
 //generate barcode
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, textBuilder.GetExtendedCodetext())){
     //set the encoding mode to Extended
-    gen.Parameters.Barcode.QR.QrEncodeMode = QREncodeMode.Extended;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Extended;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}QrEncodeModeExtended.png", BarCodeImageFormat.Png);
     //attempt to recognize it
@@ -209,16 +209,16 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "A QR code is
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
     //set error level L
-    gen.Parameters.Barcode.QR.QrErrorLevel = QRErrorLevel.LevelL;
+    gen.Parameters.Barcode.QR.ErrorLevel = QRErrorLevel.LevelL;
     gen.Save($"{path}QrErrorLevelL.png", BarCodeImageFormat.Png);
     //set error level M
-    gen.Parameters.Barcode.QR.QrErrorLevel = QRErrorLevel.LevelM;
+    gen.Parameters.Barcode.QR.ErrorLevel = QRErrorLevel.LevelM;
     gen.Save($"{path}QrErrorLevelM.png", BarCodeImageFormat.Png);
     //set error level Q
-    gen.Parameters.Barcode.QR.QrErrorLevel = QRErrorLevel.LevelQ;
+    gen.Parameters.Barcode.QR.ErrorLevel = QRErrorLevel.LevelQ;
     gen.Save($"{path}QrErrorLevelQ.png", BarCodeImageFormat.Png);
     //set error level H
-    gen.Parameters.Barcode.QR.QrErrorLevel = QRErrorLevel.LevelH;
+    gen.Parameters.Barcode.QR.ErrorLevel = QRErrorLevel.LevelH;
     gen.Save($"{path}QrErrorLevelH.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -227,7 +227,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, "A QR code is
 *QR Code* symbologies (except *Micro QR* and *Rectangular Micro QR*) support the possibility to generate composite barcodes using the so-called **Structured Append** mechanism. In this mode, the input data can be divided among different *QR Code* barcodes and then composed into a single image. ***Aspose.BarCode for .NET*** does not enable distributing information inputted into [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/properties/codetext) across several *QR Code* barcodes; however, it allows creating a composite *QR Code* label manually. This can be done by initializing the [*StructuredAppend*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/properties/structuredappend) property using the following fields: 
 - *TotalCount* - the number of barcodes in a composite *QR Code* image (can take values from 2 to 16)
 - *SequenceIndicator* - the sequence number of the current barcode (starting from 0)
-- *ParityByte* - a byte that serves as a checksum identifier. In the general case, it is calculated as *XOR* of all bytes in which UTF16BE symbols are encoded using two bytes  
+- *ParityByte* - a byte that serves as a checksum identifier. In the general case, it is calculated as *XOR* of all bytes in which UTF16BE symbols are encoded using two bytes. The *ParityByte* value **must be identical across all barcodes** in the structured append set — a scanner uses it to verify that all parts belong to the same composite message.  
   
 Sample barcode images provided below have been created using the structured append mechanism implemented in the following code snippet.
   
@@ -251,8 +251,8 @@ foreach (char val in secondMessage.ToCharArray())
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, firstMessage))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.QR.QrEncodeMode = QREncodeMode.ECIEncoding;
-    gen.Parameters.Barcode.QR.QrECIEncoding = ECIEncodings.UTF8;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
+    gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.UTF8;
     gen.Parameters.Barcode.QR.StructuredAppend.ParityByte = parity;
     gen.Parameters.Barcode.QR.StructuredAppend.TotalCount = 2;
     gen.Parameters.Barcode.QR.StructuredAppend.SequenceIndicator = 0;
@@ -261,8 +261,8 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, firstMessage)
     using (BarCodeReader read = new BarCodeReader(gen.GenerateBarCodeImage(), DecodeType.QR))
     {
         foreach (BarCodeResult result in read.ReadBarCodes())
-            Console.WriteLine($"QrStructuredAppend: Count:{result.Extended.QR.QRStructuredAppendModeBarCodesQuantity} " +
-                $"Index: {result.Extended.QR.QRStructuredAppendModeBarCodeIndex} Parity:{result.Extended.QR.QRStructuredAppendModeParityData.ToString()} " +
+            Console.WriteLine($"QrStructuredAppend: Count:{result.Extended.QR.StructuredAppendModeBarCodesQuantity} " +
+                $"Index: {result.Extended.QR.StructuredAppendModeBarCodeIndex} Parity:{result.Extended.QR.StructuredAppendModeParityData.ToString()} " +
                 $"Codetext: {result.CodeText}");
     }
 }
@@ -270,8 +270,8 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, firstMessage)
 //generate second barcode
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, secondMessage)) { 
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    gen.Parameters.Barcode.QR.QrEncodeMode = QREncodeMode.ECIEncoding;
-    gen.Parameters.Barcode.QR.QrECIEncoding = ECIEncodings.UTF8;
+    gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.ECI;
+    gen.Parameters.Barcode.QR.ECIEncoding = ECIEncodings.UTF8;
     gen.Parameters.Barcode.QR.StructuredAppend.ParityByte = parity;
     gen.Parameters.Barcode.QR.StructuredAppend.TotalCount = 2;
     gen.Parameters.Barcode.QR.StructuredAppend.SequenceIndicator = 1;
@@ -280,8 +280,8 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, secondMessage
     using (BarCodeReader read = new BarCodeReader(gen.GenerateBarCodeImage(), DecodeType.QR))
     {
         foreach (BarCodeResult result in read.ReadBarCodes())
-            Console.WriteLine($"QrStructuredAppend: Count:{result.Extended.QR.QRStructuredAppendModeBarCodesQuantity} " +
-                $"Index: {result.Extended.QR.QRStructuredAppendModeBarCodeIndex} Parity:{result.Extended.QR.QRStructuredAppendModeParityData.ToString()} " +
+            Console.WriteLine($"QrStructuredAppend: Count:{result.Extended.QR.StructuredAppendModeBarCodesQuantity} " +
+                $"Index: {result.Extended.QR.StructuredAppendModeBarCodeIndex} Parity:{result.Extended.QR.StructuredAppendModeParityData.ToString()} " +
                 $"Codetext: {result.CodeText}");
     }
 }

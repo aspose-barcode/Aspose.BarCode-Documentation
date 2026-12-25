@@ -33,7 +33,7 @@ The following code snippet explains how to specify several target barcode types 
   
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png", DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadSimpleExample:");
     foreach (BarCodeResult result in reader.ReadBarCodes())
@@ -41,7 +41,7 @@ using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png", Dec
 }
 {{< /highlight >}}
   
-<p align="center"><img src="multiple_codes.png" hight="50%" width="50%"></p>  
+<p align="center"><img src="multiple_codes.png" height="50%" width="50%"></p>  
 
 
 ## **Get Recognition Results**
@@ -51,7 +51,7 @@ The following code sample illustrates how to load recognition results for the im
   
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png", DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     //Read barcodes
     reader.ReadBarCodes();
@@ -73,7 +73,7 @@ The following code snippet demonstrates an example of aborting the recognition p
   
 {{< highlight csharp>}}
 using (BarCodeReader reader = new BarCodeReader($"{path}multiple_codes.png", DecodeType.Pdf417, DecodeType.DataMatrix, DecodeType.QR,
-    DecodeType.Code39Extended, DecodeType.Code128, DecodeType.RM4SCC))
+    DecodeType.Code39FullASCII, DecodeType.Code128, DecodeType.RM4SCC))
 {
     Console.WriteLine("ReadWithTimeout:");
     reader.Timeout = 50;

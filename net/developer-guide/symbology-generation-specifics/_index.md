@@ -91,7 +91,7 @@ Below, two barcode types, *Code 39* and *QR Code*, are considered as examples to
 The code snippet provided below illustrates how to generate a barcode using the *Code 39* symbology.
   
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39Extended, "$&This Code#*");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39FullASCII, "$&This Code#*");
 gen.Save($"{path}Code39Extended.png", BarCodeImageFormat.Png);
 {{< /highlight >}}  
   

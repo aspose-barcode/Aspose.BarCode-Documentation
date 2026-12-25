@@ -1,108 +1,208 @@
 ---
-title: "Result Validation (Checksum Validation, Confidence, Quality Scores)"
-description: "How to validate results using checksum behavior, confidence score, and strict vs relaxed recognition settings."
+title: "Result Validation"
+description: "Learn how to validate barcode recognition results with checksum metadata, confidence values, incorrect-result settings, and quality presets in Aspose.BarCode for Java."
 type: docs
-weight: 50
-url: /java/developer-guide/barcode-recognition/barcode-properties/result-validation
+weight: 60
+url: /java/developer-guide/barcode-recognition/barcode-properties/result-validation/
 ---
 
-# Result Validation (Checksum Validation, Confidence, Quality Scores)
+# Result Validation in Barcode Recognition
 
-In production systems you usually need to decide whether a recognized barcode is trustworthy.
-Typical signals are checksum validity (when available), recognition confidence, and your own business rules.
+Barcode recognition should not rely only on whether a result was returned. A production workflow may also need to evaluate checksum information, confidence, recognition settings, and application-specific acceptance rules.
 
-## Use strict mode by default
+Aspose.BarCode for Java provides several mechanisms that can help validate recognition results:
 
-Strict mode means you do not allow potentially incorrect barcodes.
+- checksum-related metadata for one-dimensional barcodes;
+- the confidence value exposed by `BarCodeResult`;
+- `QualitySettings.setAllowIncorrectBarcodes(...)`;
+- quality presets such as `HighPerformance` and `HighQuality`.
 
-By default (`AllowIncorrectBarcodes` is `false`), the library **internally validates the checksum** if the symbology supports it (e.g. EAN-13, Code 128). If the checksum is invalid, the barcode is considered incorrectly read and is **not returned**.
+The complete source code for the examples in this article is available on GitHub:
 
-> Note: The `getCheckSum()` method available in metadata is for reading the value (e.g. for logging). You do not need to manually calculate and verify it if you rely on the default strict behavior.
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/recognition/barcode_properties/ResultValidationExample.java" target="_blank">View ResultValidationExample.java</a>
+
+## Validate checksum-related metadata
+
+For supported one-dimensional symbologies, recognition results can expose checksum-related information through extended parameters.
+
+The following example reads an EAN-13 barcode, disables incorrect barcode results, and inspects the one-dimensional checksum metadata.
 
 ```java
-import com.aspose.barcode.barcoderecognition.BarCodeReader;
-import com.aspose.barcode.barcoderecognition.BarCodeResult;
-import com.aspose.barcode.barcoderecognition.DecodeType;
+String imagePath = "rv_ean13_valid.png";
 
-BarCodeReader barCodeReader = new BarCodeReader("rv_ean13_valid.png", DecodeType.EAN_13);
-// Default is false: invalid checksums are discarded automatically
-barCodeReader.getQualitySettings().setAllowIncorrectBarcodes(false);
+BarCodeReader reader = new BarCodeReader(imagePath, DecodeType.EAN_13);
+reader.getQualitySettings().setAllowIncorrectBarcodes(false);
 
-BarCodeResult[] results = barCodeReader.readBarCodes();
+BarCodeResult[] results = reader.readBarCodes();
+
+if (results.length == 0) {
+        throw new IllegalStateException("Expected a valid EAN-13 barcode.");
+}
+
+BarCodeResult result = results[0];
+BarCodeExtendedParameters extended = result.getExtended();
+
+if (extended == null || extended.getOneD() == null) {
+        throw new IllegalStateException("One-dimensional extended parameters are not available.");
+}
+
+        System.out.println("Recognized text: " + result.getCodeText());
+        System.out.println("Confidence: " + result.getConfidence());
+        System.out.println("Checksum: " + extended.getOneD().getCheckSum());
 ```
 
-## Compare strict vs relaxed mode on damaged input
+`setAllowIncorrectBarcodes(false)` requests stricter filtering of incorrect recognition candidates. If the barcode is severely damaged, the reader may return no result rather than expose an unreliable candidate.
 
-If you set `AllowIncorrectBarcodes(true)`, the engine may return results with invalid checksums or partial reads. Use this only if you need to recover data from damaged labels and perform your own validation.
+Checksum metadata should be combined with validation of the recognized type, text or bytes, and application rules.
+
+## Compare strict and lenient recognition
+
+For damaged input, you can compare recognition with incorrect barcode results disabled and enabled.
 
 ```java
-import com.aspose.barcode.barcoderecognition.BarCodeReader;
-import com.aspose.barcode.barcoderecognition.BarCodeResult;
-import com.aspose.barcode.barcoderecognition.DecodeType;
-
 String imagePath = "rv_code39_damaged.png";
 
 BarCodeReader strictReader = new BarCodeReader(imagePath, DecodeType.CODE_39);
 strictReader.getQualitySettings().setAllowIncorrectBarcodes(false);
-int strictCount = strictReader.readBarCodes().length;
+BarCodeResult[] strictResults = strictReader.readBarCodes();
 
-BarCodeReader relaxedReader = new BarCodeReader(imagePath, DecodeType.CODE_39);
-relaxedReader.getQualitySettings().setAllowIncorrectBarcodes(true);
-BarCodeResult[] relaxedResults = relaxedReader.readBarCodes();
+BarCodeReader lenientReader = new BarCodeReader(imagePath, DecodeType.CODE_39);
+lenientReader.getQualitySettings().setAllowIncorrectBarcodes(true);
+BarCodeResult[] lenientResults = lenientReader.readBarCodes();
 
-System.out.println("Strict count:  " + strictCount);
-System.out.println("Relaxed count: " + relaxedResults.length);
+System.out.println("Strict count: " + strictResults.length);
+System.out.println("Lenient count: " + lenientResults.length);
+```
 
-if (relaxedResults.length > 0) {
-    System.out.println("Text: " + relaxedResults[0].getCodeText());
-    System.out.println("Confidence: " + relaxedResults[0].getConfidence());
+Allowing incorrect results can expose additional candidates for diagnostics. It does not mean that every returned candidate should be accepted.
+
+When lenient recognition is used, validate each candidate carefully:
+
+- confirm the recognized symbology;
+- compare the decoded text or bytes with the expected format;
+- inspect confidence and checksum metadata where available;
+- apply application-specific validation rules.
+
+A common workflow is to use strict recognition for normal processing and lenient recognition only as a diagnostic or fallback step.
+
+## Compare confidence values
+
+Each `BarCodeResult` exposes a confidence value. It can be useful when comparing results produced from the same barcode under different image conditions.
+
+The following example compares a clean QR image with a noisy version of the same barcode.
+
+```java
+String cleanImagePath = "rv_qr_clean.png";
+String noisyImagePath = "rv_qr_noisy.png";
+
+BarCodeReader cleanReader = new BarCodeReader(cleanImagePath, DecodeType.QR);
+cleanReader.setQualitySettings(QualitySettings.getHighQuality());
+BarCodeResult[] cleanResults = cleanReader.readBarCodes();
+
+BarCodeReader noisyReader = new BarCodeReader(noisyImagePath, DecodeType.QR);
+noisyReader.setQualitySettings(QualitySettings.getHighQuality());
+BarCodeResult[] noisyResults = noisyReader.readBarCodes();
+
+if (cleanResults.length == 0 || noisyResults.length == 0) {
+    throw new IllegalStateException("Both QR images must be recognized for confidence comparison.");
+}
+
+double cleanConfidence = cleanResults[0].getConfidence();
+double noisyConfidence = noisyResults[0].getConfidence();
+
+System.out.println("Clean confidence: " + cleanConfidence);
+System.out.println("Noisy confidence: " + noisyConfidence);
+```
+
+Confidence is a heuristic value, not a calibrated probability that the result is correct.
+
+Use it to compare similar recognition cases, such as:
+
+- clean and degraded versions of the same barcode;
+- different quality presets on the same image;
+- different capture conditions for the same barcode type.
+
+Do not rely on confidence alone. Combine it with the recognized type, decoded content, checksum information, and business rules.
+
+## Use quality presets for difficult input
+
+Aspose.BarCode provides quality presets that apply different recognition strategies.
+
+Two common presets are:
+
+- `QualitySettings.getHighPerformance()` for faster recognition;
+- `QualitySettings.getHighQuality()` for more thorough processing.
+
+The following example compares both presets on a small Code 128 image.
+
+```java
+String imagePath = "rv_c128_small.png";
+
+BarCodeReader highPerformanceReader = new BarCodeReader(imagePath, DecodeType.CODE_128);
+highPerformanceReader.setQualitySettings(QualitySettings.getHighPerformance());
+BarCodeResult[] highPerformanceResults = highPerformanceReader.readBarCodes();
+
+BarCodeReader highQualityReader = new BarCodeReader(imagePath, DecodeType.CODE_128);
+highQualityReader.setQualitySettings(QualitySettings.getHighQuality());
+BarCodeResult[] highQualityResults = highQualityReader.readBarCodes();
+
+System.out.println("HighPerformance count: " + highPerformanceResults.length);
+System.out.println("HighQuality count: " + highQualityResults.length);
+```
+
+Different presets can return different candidate counts for the same image. For example, `HighPerformance` may return no result while `HighQuality` detects a candidate.
+
+A detected candidate still requires validation. Check:
+
+- `getCodeType()` for the recognized symbology;
+- `getCodeText()` or `getCodeBytes()` for the decoded content;
+- `getConfidence()` for diagnostic comparison;
+- checksum metadata where supported;
+- the expected format and business constraints.
+
+A practical fallback strategy is:
+
+1. Run `HighPerformance` as the initial pass.
+2. If no acceptable result is found, run `HighQuality`.
+3. Validate the returned candidate before accepting it.
+
+Quality presets influence recognition behavior, but they do not guarantee that every returned candidate is correct.
+
+## Validate the recognized type and content
+
+A result should normally be accepted only after its type and decoded value have been checked.
+
+```java
+BarCodeResult result = results[0];
+
+if (!result.getCodeType().equals(DecodeType.CODE_128)) {
+        throw new IllegalStateException("Unexpected barcode type: " + result.getCodeType());
+        }
+
+        if (!result.getCodeText().matches("[A-Z0-9-]+")) {
+        throw new IllegalStateException("Recognized text does not match the expected format.");
 }
 ```
 
-## Fine-tune validation with ChecksumValidation enum
+For binary data, validate `getCodeBytes()` instead of converting arbitrary bytes to text.
 
-For more control, especially with symbologies where checksums are optional (like Code 39 or Code 11), use `ChecksumValidation`.
+Validation rules should reflect the actual application. Examples include:
 
-- `ChecksumValidation.DEFAULT`:
-  - For types with **mandatory** checksum (e.g. EAN-13): Validates checksum.
-  - For types with **optional** checksum (e.g. Code 39): Does **not** validate checksum.
-- `ChecksumValidation.ON`: Forces checksum validation for all types.
-- `ChecksumValidation.OFF`: Disables checksum validation.
+- expected symbology;
+- fixed or maximum length;
+- numeric-only content;
+- required prefixes;
+- identifier check digits;
+- membership in an application database.
 
-```java
-import com.aspose.barcode.barcoderecognition.BarCodeReader;
-import com.aspose.barcode.barcoderecognition.DecodeType;
-import com.aspose.barcode.barcoderecognition.ChecksumValidation;
+## Recommendations
 
-String imagePath = "code39_with_checksum.png";
-BarCodeReader reader = new BarCodeReader(imagePath, DecodeType.CODE_39_EXTENDED);
-
-// Force checksum validation for Code 39 (normally optional)
-reader.getBarcodeSettings().setChecksumValidation(ChecksumValidation.ON);
-
-reader.readBarCodes();
-```
-
-## Use confidence as a filter
-
-The confidence score indicates how sure the engine is about the result.
-The value ranges from **0 to 100**, where 100 is the highest confidence.
-
-Low confidence often indicates a partial match or significant noise.
-
-```java
-import com.aspose.barcode.barcoderecognition.BarCodeReader;
-import com.aspose.barcode.barcoderecognition.BarCodeResult;
-import com.aspose.barcode.barcoderecognition.DecodeType;
-
-BarCodeReader reader = new BarCodeReader("barcode.png", DecodeType.ALL_SUPPORTED_TYPES);
-
-for (BarCodeResult result : reader.readBarCodes()) {
-    // Filter out weak matches
-    if (result.getConfidence() >= 80) {
-        System.out.println("Accepted: " + result.getCodeTypeName() + " -> " + result.getCodeText());
-    } else {
-        System.out.println("Rejected (low confidence): " + result.getCodeText());
-    }
-}
-```
+- Do not accept a result only because the reader returned one candidate.
+- Validate the recognized symbology and decoded content.
+- Use `setAllowIncorrectBarcodes(false)` for strict recognition workflows.
+- Use lenient recognition only when additional diagnostic candidates are useful.
+- Treat confidence as a comparative heuristic rather than a probability.
+- Use `HighQuality` as a fallback for difficult images when appropriate.
+- Validate every candidate returned by a fallback pass.
+- Combine engine metadata with application-specific rules.
+- Test validation logic on representative clean, noisy, damaged, and low-resolution images.

@@ -73,7 +73,7 @@ In ***Aspose.BarCode for .NET***, the **wide-to-narrow ratio** defines the relat
 The code snippet provided below illustrates how to adjust the setting of the wide-to-narrow ratio for *Code 39*.  
 
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39Extended, "ASPOSE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39FullASCII, "ASPOSE");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 //set Wide-to-Narrow Ratio to 2
 gen.Parameters.Barcode.WideNarrowRatio = 2;

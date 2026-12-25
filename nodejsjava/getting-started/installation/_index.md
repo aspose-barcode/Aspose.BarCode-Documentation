@@ -1,108 +1,73 @@
 ---
-title: Installation
+title: "Installation"
 type: docs
 ai_search_scope: "barcode_nodejsjava_doc"
 ai_search_endpoint: "https://docsearch.api.aspose.cloud/ask"
 weight: 30
 url: /nodejsjava/installation/
+description: "Install Aspose.BarCode for Node.js via Java in an application or run the published examples."
 ---
 
-### **Platform and Compatibility**
+# Installation
 
-**Aspose.BarCode for Node.js via Java** is a cross-platform product that runs on any operating system (**Windows**, **Linux**, **macOS**, **Solaris**) where both **Node.js** and **Java** are installed.
+Install Aspose.BarCode for Node.js via Java in an application or run the published examples.
 
-### **System Requirements**
+## Check the runtime
 
-- **Node.js**: Version 18 or higher
-- **Java**: JDK 1.8 or higher
-
-It supports various JDK distributions, including but not limited to:
-- **Oracle JDK**
-- **BellSoft Liberica JDK**
-- **Amazon Corretto**
-- **OpenJDK**
-- **Other compatible distributions**
-
-### **Installation Options**
-
-You can install the product in two main ways:
-
-#### **1. Install via npm**
-The recommended way is to install the package from npm:  
-<a href="https://www.npmjs.com/package/aspose.barcode" target="_blank">Aspose.BarCode for Node.js on npm</a>
+The `aspose.barcode` 26.11.0 package declares Node.js 18 or later and requires a Java runtime version 11 or later. The examples repository requires **Node.js 22 or later**. The examples have been tested on Node.js 22 and 24 with JDK 21.
 
 ```bash
-npm install aspose.barcode
+node --version
+npm --version
+java -version
 ```
-or specific version
+
+The package uses `java-bridge` to load the JVM into the Node.js process. Install matching CPU architectures for Node.js and Java. If the bridge cannot locate Java, set `JAVA_HOME` to the Java installation directory and restart the shell. On Windows, install the Microsoft Visual C++ Redistributable required by the native bridge.
+
+## Add the package to an application
+
+Run this command in a project with a `package.json` file to use the same version as the examples.
+
 ```bash
-npm i aspose.barcode@25.6.0
+npm install aspose.barcode@26.11.0
 ```
-The library will be installed to `node_modules`.
-#### **2. Manual ZIP Installation**
 
-If you do not want to use npm to install the package, you can download Aspose.BarCode for Node.js via Java as a ZIP archive from the  
-<a href="https://releases.aspose.com/barcode/nodejs/" target="_blank">official Aspose website</a>.
+For the default version offered by npm, use `npm install aspose.barcode`. The package installs the bridge as a dependency. Keep the Java and JavaScript files from the same distribution together.
 
-1. **Download** the ZIP file and extract its contents.
-This archive contains:
+## Verify the installation
 
-``doc`` — API documentation
-``license`` — End User License Agreement and third-party licenses
-``libs`` — Java JAR file and supporting files
-``examples`` — code examples
-``readme.txt`` — general instructions
-
-2. **Copy the extracted folder** (for example, `libs` or `barcode-lib`) into your project directory.  
-   You can rename it if you wish (for example, to `barcode-lib`).
-
-   **Example project structure:**
-<pre> 
-    your-project/
-    ├── barcode-lib/
-    │ ├── index.js
-    │ └── lib/
-    │ ├── AsposeBarcode.js
-    │ ├── ...other .js files
-    │ └── aspose-barcode-nodejs-25.5.jar
-    ├── node_modules/
-    ├── package.json
-    ├── index.js
-    └── ...
-</pre>
-3. **Add the required dependency** to your project's `package.json` if it is not already there:
-```json
-"dependencies": {
-  "java": "^0.12.1"
-}
-```
-Then run:
-```bash
-npm install
-```
-4. Use the library in your code:
+Save this CommonJS example as `verify.cjs` and run `node verify.cjs`. It creates a Code 39 image in memory, decodes the Base64 image to a Node.js buffer and checks the recognized text. It prints `QUICK-START-39` on success.
 
 ```javascript
-const { AsposeBarcode } = require('./barcode-lib');
-const { BarcodeGenerator, EncodeTypes, BarCodeImageFormat, BarCodeReader, License } = AsposeBarcode;
-const license = new License();
-license.setLicense('Aspose.BarCode.NodeJsviaJava.lic');
-const generator = new BarcodeGenerator(EncodeTypes.CODE_11, "12345678");
-const base64Image = generator.generateBarCodeImage(BarCodeImageFormat.PNG);
-const reader = new BarCodeReader(base64Image);
-const resultsArray = reader.readBarCodes();
-const barCodeResult = resultsArray[0];
-console.log("codeText", barCodeResult.getCodeText());
-console.log("codeType", barCodeResult.getCodeTypeName());
-process.exit(0);
+const { asposebarcode } = require('aspose.barcode');
+const { BarcodeGenerator, BarCodeImageFormat, EncodeTypes } = asposebarcode.generation;
+const { BarCodeReader, DecodeType } = asposebarcode.recognition;
+
+const generator = new BarcodeGenerator(EncodeTypes.CODE_39, 'QUICK-START-39');
+const bytes = Buffer.from(generator.generateBarCodeImage(BarCodeImageFormat.PNG), 'base64');
+const results = new BarCodeReader(bytes, null, DecodeType.CODE_39).readBarCodes();
+if (results.length !== 1 || results[0].getCodeText() !== 'QUICK-START-39') {
+    throw new Error('The Code 39 verification failed.');
+}
+console.log(results[0].getCodeText());
 ```
 
+## Run the example project
 
+Extract the examples ZIP or clone the repository. Open the directory containing `package-lock.json`. Install the locked dependencies and start the tests.
 
+```bash
+npm ci
+npm test
+```
 
+`npm ci` installs the dependency versions in the lockfile. On Windows, you can run `.\scripts\install-dependencies.ps1` in PowerShell for this step. `npm test` runs the example suite. See [Run the Quick Start Examples](/barcode/nodejsjava/developer-guide/quick-start/) to run just the generation or recognition examples.
 
+## Use a downloaded distribution
 
+For the product ZIP, extract the entire distribution and follow the instructions shipped with that release. Its directory structure can vary by version. The product download, example project and HTML API reference are separate artifacts.
 
+<a href="https://www.npmjs.com/package/aspose.barcode" target="_blank" rel="noopener noreferrer">npm package</a> · <a href="https://releases.aspose.com/barcode/nodejs/" target="_blank" rel="noopener noreferrer">Product downloads</a>
 
-
-
+**Source on GitHub**  
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-generation.example.js" target="_blank" rel="noopener noreferrer">quick-generation.example.js</a> · <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/examples/quickstart/quick-recognition.example.js" target="_blank" rel="noopener noreferrer">quick-recognition.example.js</a>

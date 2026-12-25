@@ -1,29 +1,35 @@
 ---
-title: Barcode Generation
+title: "Barcode Generation"
+description: "Generate and configure barcodes with Aspose.BarCode for Java."
 type: docs
-weight: 10
-url: /java/developer-guide/barcode-generation2/
+weight: 30
+url: /java/developer-guide/barcode-generation/
 ---
 
 # Barcode Generation
 
-This section explains how to generate barcodes with Aspose.BarCode for Java.
+Aspose.BarCode for Java provides a unified generation API for linear, postal, and two-dimensional barcode symbologies. A typical workflow consists of selecting an encode type, supplying the code text, configuring generation parameters, and saving the result.
 
-## What you can do here
+```java
+BarcodeGenerator generator = new BarcodeGenerator(
+        EncodeTypes.CODE_128,
+        "BARCODE-GENERATION"
+);
 
-You can generate a barcode by selecting a symbology (`EncodeTypes`), providing the value to encode, tuning visual parameters (size, colors, text, rotation), and saving the result to a file or stream.
+generator.save("barcode.png", BarCodeImageFormat.PNG);
+```
 
-## Typical workflow
+The generation API is organized around `BarcodeGenerator` and its parameter tree. Common parameters control image size, resolution, colors, borders, captions, human-readable text, padding, and rotation. Symbology-specific parameter objects expose options such as QR error correction, Data Matrix versions, ITF-14 bearer bars, or Australian Post short-bar height.
 
-1. Create a `BarcodeGenerator` with `EncodeTypes` and code text.
-2. Configure geometry and layout (X-Dimension, bar height, padding, AutoSizeMode).
-3. Configure visual settings (code text, captions, colors, rotation).
-4. Save the result to a file or an `OutputStream`.
+This section contains the following topics:
 
-## Pages in this section
+- Set Barcode Symbology and Text
+- Visual Parameters & Layout
+- Save Generated Barcodes
+- Set Barcode Checksum
+- Printing
 
-- [Set Barcode Symbology and Text](/barcode/java/developer-guide/barcode-generation2/set-barcode-symbology-and-text/)
-- [Visual Parameters & Layout](/barcode/java/developer-guide/barcode-generation2/visual-parameters-and-layout/)
-- [Save Generated Barcodes](/barcode/java/developer-guide/barcode-generation2/save-generated-barcodes/)
-- [Set Barcode Checksum](/barcode/java/developer-guide/barcode-generation2/set-barcode-checksum/)
-- [Printing](/barcode/java/developer-guide/barcode-generation2/printing/)
+## Complete example
+
+
+set

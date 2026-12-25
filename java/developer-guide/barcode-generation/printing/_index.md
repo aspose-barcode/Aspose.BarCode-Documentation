@@ -1,95 +1,52 @@
 ---
-title: Printing
+title: "Printing"
+description: "Configure output resolution, DPI-based physical dimensions, wide-to-narrow ratio, and anti-aliasing."
 type: docs
-weight: 60
-url: /java/developer-guide/barcode-generation2/printing/
+weight: 50
+url: /java/developer-guide/barcode-generation/printing/
 ---
 
 # Printing
 
-## Overview
+Printer-oriented barcode generation requires control over physical dimensions, raster resolution, and rendering behavior.
 
-When you generate barcodes for printing, you typically need to control resolution (DPI), geometry (X-Dimension and bar height), and symbology-specific parameters such as wide-to-narrow ratio.
-
-## Printing Checklist
-
-For reliable printed barcodes, verify these key parameters:
-
-1.  **Resolution**: Ensure at least **300 DPI** for thermal/label printers and **600 DPI** for laser printers.
-2.  **X-Dimension**: Set explicitly (e.g., 0.33mm). Do not rely on default pixel sizes.
-3.  **Quiet Zones**: Ensure mandatory white space (padding) around the barcode.
-4.  **Contrast**: Use high contrast (black on white) and avoid glossy materials that reflect scanner light.
-5.  **Bar Width Reduction**: If using inkjet or wet ink, apply reduction to compensate for ink spread.
-
-## Resolution (DPI)
-
-Use `setResolution` to control output DPI.
+## Set resolution and physical dimensions
 
 ```java
-import com.aspose.barcode.generation.*;
-
-public class DpiExample {
-    public static void main(String[] args) throws Exception {
-        BarcodeGenerator generator = new BarcodeGenerator(EncodeTypes.CODE_128, "HIGH-RES");
-
-        generator.getParameters().setResolution(300.0f);
-        generator.getParameters().getImageWidth().setPixels(400);
-        generator.getParameters().getImageHeight().setPixels(200);
-
-        generator.save("barcode_300dpi.png", BarCodeImageFormat.PNG);
-    }
-}
+generator.getParameters().setResolution(300.0f);
+generator.getParameters().getBarcode().getXDimension()
+        .setMillimeters(0.33f);
+generator.getParameters().getBarcode().getBarHeight()
+        .setMillimeters(18.0f);
 ```
 
-### Resolution guidelines
+Resolution determines how physical units are converted to pixels. At a higher DPI, the same physical X-dimension is represented by more pixels. Setting DPI does not add detail when every dimension is already fixed in pixels.
 
-| Medium | DPI | Notes |
-|---|---|---|
-| Screen / web | 72–96 | Low precision |
-| Office printer | 200 | Basic documents |
-| Label printer | 300 | Recommended |
-| Laser / industrial | 600 | Fine detail |
+The dimensions in an example are not universal print defaults. Verify them against the applicable barcode application specification, printer resolution, substrate, ink spread, and scanner distance.
 
-> If your build does not contain `setResolution()`, manage print density through `ImageWidth` and `ImageHeight` parameters.
+## Configure wide-to-narrow ratio
 
-## Anti-aliasing
-
-Some workflows enable anti-aliasing for smoother rendering.
-
-Anti-aliasing can improve visual appearance, but for some printing and scanning pipelines it can make edges less crisp. If you enable it, validate the printed result with your scanners.
+Some linear symbologies use narrow and wide elements.
 
 ```java
-import com.aspose.barcode.generation.*;
-
-public class AntiAliasExample {
-    public static void main(String[] args) throws Exception {
-        BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DATA_MATRIX, "DMX-INV-000042");
-
-        gen.getParameters().getBarcode().getXDimension().setMillimeters(0.4f);
-        gen.getParameters().setUseAntiAlias(true);
-
-        gen.save("datamatrix_antialias.png", BarCodeImageFormat.PNG);
-    }
-}
+generator.getParameters().getBarcode().setWideNarrowRatio(2.5f);
 ```
 
-## Wide-to-narrow ratio
+Use a ratio supported by the selected symbology and printing process. See the <a href="https://docs.aspose.com/barcode/info-cards/code-39/" target="_blank">Code 39 standard overview</a>.
 
-Some 1D symbologies such as Code 39, Interleaved 2 of 5, and Standard 2 of 5 allow you to set the ratio of wide to narrow elements (bars or spaces). Decoders use this ratio to distinguish wide and narrow elements.
-
-If you change this value, verify the result against the symbology standard and the target scanners.
-
-Set the ratio using `setWideNarrowRatio`.
+## Configure anti-aliasing
 
 ```java
-import com.aspose.barcode.generation.*;
-
-public class WideNarrowRatioExample {
-    public static void main(String[] args) throws Exception {
-        BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.CODE_39_STANDARD, "123456");
-
-        gen.getParameters().getBarcode().setWideNarrowRatio(3.0f);
-        gen.save("code39_ratio_3.png", BarCodeImageFormat.PNG);
-    }
-}
+generator.getParameters().setUseAntiAlias(false);
 ```
+
+Disabling anti-aliasing keeps raster module edges crisp. Enabling it can produce smoother visual edges but may introduce intermediate colors around very small bars or modules. Test both the printed result and the target scanner.
+
+For thermal printers, calculate physical dimensions for the actual device resolution, such as 203 or 300 DPI, rather than resizing a previously rendered bitmap.
+
+## Complete example
+
+
+<a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/blob/master/src/test/java/com/aspose/barcode/guide/generation/print_options/PrintOptionsExample.java" target="_blank">View PrintOptionsExample.java</a>
+
+set

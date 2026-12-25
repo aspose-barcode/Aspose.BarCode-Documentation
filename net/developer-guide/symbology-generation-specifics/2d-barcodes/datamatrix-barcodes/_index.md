@@ -21,16 +21,16 @@ url: /net/datamatrix-barcode/
 
 ### **Data Matrix Rectangular Extension**
 
-Data Matrix Rectangular Extension (DMRE) has been introduced as a part of the Data Matrix standard to enable the creation of rectangular symbols. This subtype supports all capabilities of *ECC 200* and uses the Reed-Solomon error correction algorithm to detect and fix recognition errors. To generate DMRE barcodes, it is necessary to initialize the [*DataMatrixVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/datamatrixversion/) parameter using the values from DMRE_8x48 to DMRE_26x64.
+Data Matrix Rectangular Extension (DMRE) has been introduced as a part of the Data Matrix standard to enable the creation of rectangular symbols. This subtype supports all capabilities of *ECC 200* and uses the Reed-Solomon error correction algorithm to detect and fix recognition errors. To generate DMRE barcodes, it is necessary to initialize the [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/version/) parameter using the values from DMRE_8x48 to DMRE_26x64.
 
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
 
 ## **Data Matrix ECC Standard Settings**
-To select the required *Data Matrix* standard for barcode generation, ***Aspose.BarCode for .NET*** provides the [*DataMatrixEcc*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/datamatrixecc) property in class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters). This property can be used to set one of the following standards: *ECC 000-140* (a set of the outdated standards) and *ECC 200* (the new universal standard). By default, [*DataMatrixEcc*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/datamatrixecc) is set to *DataMatrixEccType.Ecc200*.
+To select the required *Data Matrix* standard for barcode generation, ***Aspose.BarCode for .NET*** provides the [*EccType*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/ecctype) property in class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters). This property can be used to set one of the following standards: *ECC 000-140* (a set of the outdated standards) and *ECC 200* (the new universal standard). By default, [*EccType*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/ecctype) is set to *DataMatrixEccType.Ecc200*.
   
 ### ***ECC 200***
-To enable the *ECC 200* standard explicitly, it is required to set the [*DataMatrixEcc*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/datamatrixecc) property to *EccAuto* or *Ecc200*. This standard supports all data encoding modes defined in [*DataMatrixEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixencodemode), including the possibility to work with Unicode characters using [*CodeTextEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/codetextencoding). Recovery capacity values for error correction are strictly specified in the standard for barcodes of different sizes.  
+To enable the *ECC 200* standard explicitly, it is required to set the [*EccType*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/ecctype) property to *EccAuto* or *Ecc200*. This standard supports all data encoding modes defined in [*DataMatrixEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixencodemode), including the possibility to work with Unicode characters using the [*SetCodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/setcodetext/) method. Recovery capacity values for error correction are strictly specified in the standard for barcodes of different sizes.  
   
 The following code snippet illustrates how to set the *ECC 200* encoding standard.
   
@@ -38,14 +38,14 @@ The following code snippet illustrates how to set the *ECC 200* encoding standar
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.XDimension.Pixels = 4;
 //set DataMatrix ECC to 140
-gen.Parameters.Barcode.DataMatrix.DataMatrixEcc = DataMatrixEccType.Ecc200;
+gen.Parameters.Barcode.DataMatrix.EccType = DataMatrixEccType.Ecc200;
 gen.Save($"{path}DatamatrixEcc200Basic.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
   
 <p align="center"><img src="datamatrixecc200basic.png"></p>  
   
 ### ***ECC 000-140***  
-*ECC 000-140* standards are supported only by the following encoding modes specified in [*DataMatrixEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixencodemode): *Auto*, *ASCII*, and *Bytes*; other encoding modes in this case are automatically processed as *Bytes*. [*CodeTextEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/properties/codetextencoding), [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/eciencoding/), *StructuredAppend*, [*MacroCharacters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/macrocharacters/), and [*IsReaderProgramming*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/isreaderprogramming/) properties are not supported in these standards. *ECC 000-140* standards have barcode layout settings that differ from those of *ECC 200*. Among each other, they vary only in terms of damaged data recovery percentage for different error correction levels, as outlined below. 
+*ECC 000-140* standards are supported only by the following encoding modes specified in [*DataMatrixEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixencodemode): *Auto*, *ASCII*, and *Base256*; other encoding modes in this case are automatically processed as *Base256*. [*ECIEncoding*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/eciencoding/), *StructuredAppend*, [*MacroCharacters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/macrocharacters/), and [*IsReaderProgramming*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/isreaderprogramming/) properties are not supported in these standards. *ECC 000-140* standards have barcode layout settings that differ from those of *ECC 200*. Among each other, they vary only in terms of damaged data recovery percentage for different error correction levels, as outlined below. 
   
 |Error Correction Level|Damage Recovery Capacity|
 | :-: | :-: |
@@ -61,14 +61,14 @@ The following code sample shows how to enable the *ECC 140* standard.
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Åspóse.Barcóde©");
 gen.Parameters.Barcode.XDimension.Pixels = 4;
 //set DataMatrix ECC to 140
-gen.Parameters.Barcode.DataMatrix.DataMatrixEcc = DataMatrixEccType.Ecc140;
+gen.Parameters.Barcode.DataMatrix.EccType = DataMatrixEccType.Ecc140;
 gen.Save($"{path}DatamatrixEcc000140Basic.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
   
 <p align="center"><img src="datamatrixecc000140basic.png"></p>
    
 ## **Encoding Mode Settings**
-In ***Aspose.BarCode for .NET***, developers can enable different encoding modes by initializing the [*DataMatrixEncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixencodemode) property of class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters). The library supports nine different encoding modes that are listed below. By default, the *Auto* encoding mode is set.
+In ***Aspose.BarCode for .NET***, developers can enable different encoding modes by initializing the [*EncodeMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/encodemode/) property of class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters). The library supports nine different encoding modes that are listed below. By default, the *Auto* encoding mode is set.
   
 |Encoding Mode|Description|
 |---|---|
@@ -90,7 +90,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Aspo
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
     //set encode mode to Auto
-    gen.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.Auto;
+    gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Auto;
     gen.Save($"{path}DataMatrixEncodeModeAuto.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -107,7 +107,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Aspo
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
     //set encode mode to ASCII
-    gen.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.ASCII;
+    gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.ASCII;
     gen.Save($"{path}DataMatrixEncodeModeASCII.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -121,9 +121,9 @@ The *Binary* mode serves to encode byte streams. If a Unicode character is encou
 byte[] encodedArr = { 0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9 };
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix))
 {
-    bg.SetCodeText(encodedArr);
+    gen.SetCodeText(encodedArr);
     //set DataMatrix encode mode to Binary
-    gen.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.Binary;
+    gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Binary;
     gen.Save($"{path}DataMatrixEncodeModeBinary.png", BarCodeImageFormat.Png);
 
 }
@@ -144,7 +144,7 @@ var str = "ΑΒΓΔΕ";
 
 using (var bg = new BarcodeGenerator(EncodeTypes.DataMatrix, str))
 {
-    bg.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.ECI;
+    bg.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.ECI;
     bg.Parameters.Barcode.DataMatrix.ECIEncoding = ECIEncodings.ISO_8859_7;
     var img = bg.GenerateBarCodeImage();
 }
@@ -174,7 +174,7 @@ using (var generator = new BarcodeGenerator(EncodeTypes.DataMatrix, codetext))
     generator.Parameters.Barcode.XDimension.Pixels = 4;
     generator.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended";
     //set encode mode to Extended
-    generator.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.Extended;
+    generator.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Extended;
 
     generator.Save($"{path}DatamatrixExtended.png", BarCodeImageFormat.Png);
 
@@ -196,14 +196,14 @@ The following code sample explains how to set the *C40* encoding mode.
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "ASPOSE.BARCODE");
 gen.Parameters.Barcode.XDimension.Pixels = 6;
 //set encode mode to C40
-gen.Parameters.Barcode.DataMatrix.DataMatrixEncodeMode = DataMatrixEncodeMode.C40;
+gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.C40;
 gen.Save($"{path}DatamatrixEncodeModeC40.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
   
 <p align="center"><img src="datamatrixencodemodec40.png"></p> 
   
 ## **Layout Settings**
-Data Matrix enables different layout variants, which can be set to generate barcodes with required size parameters. To set a layout, it is necessary to initialize the [*DataMatrixVersion*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/datamatrixversion/) property of class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/). It can take the following values:
+Data Matrix enables different layout variants, which can be set to generate barcodes with required size parameters. To set a layout, it is necessary to initialize the [*Version*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/version/) property of class [*DataMatrixParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/datamatrixparameters/). It can take the following values:
 -	*Auto*. The barcode size will be selected automatically depending on the amount of data to be encoded.
 -	Values from *ECC000_9x9* to *ECC000_140_49x49*. These options can be used to set the barcode size manually for standards *ECC000-140*. If the amount of input data does not fit to the selected format, an exception will be thrown.
 -	Values from *ECC200_10x10* to *ECC200_144x144*, from *ECC200_8x18* to *ECC200_16x48*, as well as from *DMRE_8x48* to DMRE_26x64. These settings allow selecting the barcode size manually for standard *ECC200*. If the amount of input data does not fit to the selected format, an exception will be thrown.
@@ -217,18 +217,18 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Åsp
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
     //set ECC type to Ecc200
-    gen.Parameters.Barcode.DataMatrix.DataMatrixEcc = DataMatrixEccType.Ecc200;
+    gen.Parameters.Barcode.DataMatrix.EccType = DataMatrixEccType.Ecc200;
     //set rows 22 columns 22
-    gen.Parameters.Barcode.DataMatrix.DataMatrixVersion = DataMatrixVersion.ECC200_22x22;
+    gen.Parameters.Barcode.DataMatrix.Version = DataMatrixVersion.ECC200_22x22;
     gen.Save($"{path}DatamatrixRows22Columns22Ecc200.png", BarCodeImageFormat.Png);
     //set rows 12 columns 64
-    gen.Parameters.Barcode.DataMatrix.DataMatrixVersion = DataMatrixVersion.DMRE_12x64;
+    gen.Parameters.Barcode.DataMatrix.Version = DataMatrixVersion.DMRE_12x64;
     gen.Save($"{path}DatamatrixRows12Columns64Ecc200.png", BarCodeImageFormat.Png);
 
     //set ECC type to Ecc140
-    gen.Parameters.Barcode.DataMatrix.DataMatrixEcc = DataMatrixEccType.Ecc140;
+    gen.Parameters.Barcode.DataMatrix.EccType = DataMatrixEccType.Ecc140;
     //set rows 23 columns 23
-    gen.Parameters.Barcode.DataMatrix.DataMatrixVersion = DataMatrixVersion.ECC000_140_29x29;
+    gen.Parameters.Barcode.DataMatrix.Version = DataMatrixVersion.ECC000_140_29x29;
     gen.Save($"{path}DatamatrixRows29Columns29Ecc140.png", BarCodeImageFormat.Png);
 }
 {{< /highlight >}}
@@ -281,7 +281,7 @@ gen.Save($"{path}DatamatrixAspectRatio0.5.png", BarCodeImageFormat.Png);
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "Aspose"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 4;
-    //set DataMatrix strucutured append mode
+    //set DataMatrix structured append mode
     gen.Parameters.Barcode.DataMatrix.StructuredAppendBarcodeId = 3;
     gen.Parameters.Barcode.DataMatrix.StructuredAppendBarcodesCount = 5;
     gen.Parameters.Barcode.DataMatrix.StructuredAppendFileId = 150;

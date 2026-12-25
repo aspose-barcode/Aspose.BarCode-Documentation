@@ -53,7 +53,7 @@ The following table shows difference in recognition quality, depends on [*Barcod
 Console.WriteLine("ReadBarcodeQualityDeconvolutionDocument:");
 //recognize image with BarcodeQualityMode High, DeconvolutionMode Fast
 Console.WriteLine("BarcodeQualityMode: High, DeconvolutionMode: Fast");
-using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
+using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
 {
     read.QualitySettings.BarcodeQuality = BarcodeQualityMode.High;
     read.QualitySettings.Deconvolution = DeconvolutionMode.Fast;
@@ -64,7 +64,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_decon
 
 //recognize image with BarcodeQualityMode Normal, DeconvolutionMode Normal
 Console.WriteLine("BarcodeQualityMode: Normal, DeconvolutionMode: Normal");
-using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
+using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
 {
     read.QualitySettings.BarcodeQuality = BarcodeQualityMode.Normal;
     read.QualitySettings.Deconvolution = DeconvolutionMode.Normal;
@@ -75,7 +75,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_decon
 
 //recognize image with BarcodeQualityMode Low, DeconvolutionMode Normal
 Console.WriteLine("BarcodeQualityMode: Low, DeconvolutionMode: Normal");
-using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
+using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
 {
     read.QualitySettings.BarcodeQuality = BarcodeQualityMode.Low;
     read.QualitySettings.Deconvolution = DeconvolutionMode.Normal;
@@ -86,7 +86,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_decon
 
 //recognize image with BarcodeQualityMode Normal, DeconvolutionMode Slow
 Console.WriteLine("BarcodeQualityMode: Normal, DeconvolutionMode: Slow");
-using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
+using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
 {
     read.QualitySettings.BarcodeQuality = BarcodeQualityMode.Normal;
     read.QualitySettings.Deconvolution = DeconvolutionMode.Slow;
@@ -97,7 +97,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_decon
 
 //recognize image with BarcodeQualityMode Low, DeconvolutionMode Slow
 Console.WriteLine("BarcodeQualityMode: Low, DeconvolutionMode: Slow");
-using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39Extended, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
+using (BarCodeReader read = new BarCodeReader($"{path}manybarcodes_quality_deconvolution.png", DecodeType.Code128, DecodeType.Code39FullASCII, DecodeType.Planet, DecodeType.QR, DecodeType.MicroQR, DecodeType.DataMatrix))
 {
     read.QualitySettings.BarcodeQuality = BarcodeQualityMode.Low;
     read.QualitySettings.Deconvolution = DeconvolutionMode.Slow;
@@ -115,14 +115,14 @@ ReadBarcodeQualityDeconvolutionDocument:
 BarcodeQualityMode: High, DeconvolutionMode: Fast
 Barcodes read: 4
 Code128:Aspose Code 04
-Code39Extended:/YYAD25HL
-Code39Extended:0058
+Code39FullASCII:/YYAD25HL
+Code39FullASCII:0058
 MicroQR:FV50CE
 BarcodeQualityMode: Normal, DeconvolutionMode: Normal
 Barcodes read: 6
 Code128:Aspose Code 04
-Code39Extended:/YYAD25HL
-Code39Extended:0058
+Code39FullASCII:/YYAD25HL
+Code39FullASCII:0058
 Planet:990000837284
 DataMatrix:D19-WQ9-F91046-0811
 MicroQR:FV50CE
@@ -130,7 +130,7 @@ BarcodeQualityMode: Low, DeconvolutionMode: Normal
 Barcodes read: 9
 Code128:Aspose Code 04
 Code128:JJBEA129955634111200235
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 DataMatrix:250623022021032007010300
 DataMatrix:StarDatamatrix
@@ -140,9 +140,9 @@ MicroQR:FV50CE
 BarcodeQualityMode: Normal, DeconvolutionMode: Slow
 Barcodes read: 7
 Code128:Aspose Code 04
-Code39Extended:/YYAD25HL
+Code39FullASCII:/YYAD25HL
 Code128:EASYAPANEXO
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 DataMatrix:D19-WQ9-F91046-0811
 MicroQR:FV50CE
@@ -151,7 +151,7 @@ Barcodes read: 10
 Code128:Aspose Code 04
 Code128:JJBEA129955634111200235
 Code128:EASYAPANEXO
-Code39Extended:0058
+Code39FullASCII:0058
 Planet:990000837284
 DataMatrix:250623022021032007010300
 DataMatrix:StarDatamatrix

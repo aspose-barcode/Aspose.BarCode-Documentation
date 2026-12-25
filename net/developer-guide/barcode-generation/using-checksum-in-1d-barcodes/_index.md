@@ -71,7 +71,7 @@ The following code snippet illustrates how to enable and disable the checksum fo
   
 ``` csharp
 
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39Extended, "CODE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code39FullASCII, "CODE");
 //default value with no checksum
 gen.Parameters.Barcode.IsChecksumEnabled = EnableChecksum.No;
 gen.Save($"{path}OneCSCode39WithoutChecksum.png", BarCodeImageFormat.Png);
@@ -89,11 +89,11 @@ For barcodes with obligatory checksum control, the [*IsChecksumEnabled*](https:/
 The following sample image illustrates the barcode label generated with obligatory checksum settings.     
 <p align="center"><img src="onecscode93withchecksum.png"></p>
 
-The code sample provided below shows checksum settings for *Code 39*. Upon the attempt to set the *EnableChecksum* property to "*No*", the following exception is thrown: "*Unable to use Code93Extended symbology without checksum*".
+The code sample provided below shows checksum settings for *Code 93*. Upon the attempt to set the *EnableChecksum* property to "*No*", the following exception is thrown: "*Unable to use Code93 symbology without checksum*".
 
 ``` csharp
 
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code93Extended, "CODE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code93, "CODE");
 //default value with checksum
 gen.Parameters.Barcode.IsChecksumEnabled = EnableChecksum.Yes;
 gen.Save($"{path}OneCSCode93WithChecksum.png", BarCodeImageFormat.Png);
