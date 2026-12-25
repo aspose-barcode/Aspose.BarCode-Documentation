@@ -25,3 +25,5 @@ This section gathers practical implementation articles for common .NET platform 
 - [Get Product Name and DLL Version](/net/get-product-name-and-dll/) - Read product and assembly version information at runtime.
 - [Read Barcodes from Multipage TIFF Images in C#](/net/read-barcode-from-multipage-tiff/) - Recognize barcodes across all pages of TIFF files.
 - [Aspose.Barcode in .Net MAUI Mobile Application](/net/aspose-barcode-in-net-maui-mobile-application/) - Integrate barcode generation and recognition into a .NET MAUI app.
+
+For barcodes in SQL Server Reporting Services and Power BI Report Server reports, see [Aspose.BarCode for Reporting Services](/barcode/reportingservices/) and its [Power BI Report Server](/barcode/reportingservices/power-bi-report-server/) section.

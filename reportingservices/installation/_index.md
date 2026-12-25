@@ -14,4 +14,5 @@ To find out more about ***Aspose.BarCode for Reporting Services*** installation,
 - [Add Visual Component to Toolbox](/barcode/reportingservices/add-visual-component-to-toolbox/) – provides information about addition of configured library as visual component to Visual Studio Toolbox.
 - [Manual Package Installation for SSRS](/barcode/reportingservices/manual-package-installation-for-ssrs/) – provides information about manual library configuration for SQL Server Reporting Services.
 - [Manual Package Installation for VS](/barcode/reportingservices/manual-package-installation-for-vs/) – provides information about manual library configuration for Visual Studio.
+- [Power BI Report Server](/barcode/reportingservices/power-bi-report-server/) – provides information about using the library with Microsoft Power BI Report Server.
 

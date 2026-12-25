@@ -16,3 +16,7 @@ This documentation chapter provides articles that describe how to integrate [***
 - [Integration with Aspose.Cells](/barcode/net/integrate-with-aspose-cells/)
 
 These articles explain how to add and read barcodes in raster and vector image formats from PDF, MS Word, and MS Excel files.
+
+## Barcodes in Reporting Services and Power BI Report Server
+
+To add barcodes to paginated reports (RDL) on SQL Server Reporting Services or Microsoft Power BI Report Server, use [***Aspose.BarCode for Reporting Services***](/barcode/reportingservices/). It is a separate product with its own installation package. For Power BI Report Server, see [Power BI Report Server](/barcode/reportingservices/power-bi-report-server/).
