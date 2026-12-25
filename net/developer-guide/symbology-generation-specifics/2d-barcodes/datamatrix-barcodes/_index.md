@@ -172,11 +172,12 @@ string codetext = codetextBuilder.GetExtendedCodetext();
 using (var generator = new BarcodeGenerator(EncodeTypes.DataMatrix, codetext))
 {
     generator.Parameters.Barcode.XDimension.Pixels = 4;
+    generator.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     generator.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended";
     //set encode mode to Extended
     generator.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Extended;
 
-    generator.Save($"{path}DatamatrixExtended.png", BarCodeImageFormat.Png);
+    generator.Save($"{path}DatamatrixEncodeModeExtended.png", BarCodeImageFormat.Png);
 
     //attempt to recognize the generated barcode
     using (var reader = new BarCodeReader(generator.GenerateBarCodeImage(), DecodeType.DataMatrix))

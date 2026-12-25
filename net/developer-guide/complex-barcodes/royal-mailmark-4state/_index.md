@@ -36,7 +36,7 @@ The following code snippet explains how to generate *Mailmark 4-state* barcodes.
 MailmarkCodetext mailmarkCode = new MailmarkCodetext();
 mailmarkCode.Format = 4;
 mailmarkCode.VersionID = 1;
-mailmarkCode.Class = "0";
+mailmarkCode.MailClass = "0";
 mailmarkCode.SupplychainID = 384224;
 mailmarkCode.ItemID = 16563762;
 mailmarkCode.DestinationPostCodePlusDPS = "EF61AH8T ";

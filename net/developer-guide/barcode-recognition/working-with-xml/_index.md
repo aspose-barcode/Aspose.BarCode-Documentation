@@ -12,14 +12,14 @@ url: /net/barcode-reading-in-xml/
 ---
 
 ## **Overview**
-In addition to barcode recognition functionality, class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) allows performing the serialization of the barcode recognition state and uploading it in the XML format. The recognition state can be saved both to a file [*ExportToXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/exporttoxml/methods/1) or a stream [*ExportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/exporttoxml). Moreover, it can be imported in the XML format from a file or a stream using functions [*ImportFromXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/importfromxml/methods/1) and [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/importfromxml). 
+In addition to barcode recognition functionality, class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) allows performing the serialization of the barcode recognition state and uploading it in the XML format. The recognition state can be saved both to a file [*ExportToXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/exporttoxml/#exporttoxml_1) or a stream [*ExportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/exporttoxml/#exporttoxml). Moreover, it can be imported in the XML format from a file or a stream using functions [*ImportFromXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/importfromxml/#importfromxml_1) and [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/importfromxml/#importfromxml). 
   
-It should be noted that the serialization of the information about a barcode image, the link to a source image file, or the image itself cannot be performed automatically. In the case of such a need, this functionality has to be set explicitly using the family of functions called [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/setbarcodeimage/index).    
+It should be noted that the serialization of the information about a barcode image, the link to a source image file, or the image itself cannot be performed automatically. In the case of such a need, this functionality has to be set explicitly using the family of functions called [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/setbarcodeimage/).    
 
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out to [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
 ## **Save Barcode Recognition State to XML**
-***Aspose.BarCode for .NET*** provides two ways to obtain the current state of class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader): to an XML file through the [*ImportToXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/importfromxml/methods/1) function or a stream using the [*ImportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/importfromxml) function. The code snippet below illustrates how to perform the serialization of the barcode recognition state to an XML file.   
+***Aspose.BarCode for .NET*** provides two ways to obtain the current state of class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader): to an XML file through the [*ExportToXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/exporttoxml/#exporttoxml_1) function or a stream using the [*ExportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/exporttoxml/#exporttoxml) function. The code snippet below illustrates how to perform the serialization of the barcode recognition state to an XML file.   
 ``` csharp
 //init barcode reader
 using (BarCodeReader read = new BarCodeReader())
@@ -32,19 +32,20 @@ using (BarCodeReader read = new BarCodeReader())
 ```
 
 ## **Load Barcode Recognition State from XML**
-The current state of class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) can be loaded from an XML file through the [*ImportFromXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/importfromxml/methods/1) function or from a stream through the [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/importfromxml) function. The target barcode image needs to be specified using the group of properties called [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/setbarcodeimage/index). The following code snippet explains how to load the state of a [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) object from an XML file. 
+The current state of class [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) can be loaded from an XML file through the [*ImportFromXml(String)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/importfromxml/#importfromxml_1) function or from a stream through the [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/importfromxml/#importfromxml) function. The target barcode image needs to be specified using the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/setbarcodeimage/) method. The following code snippet explains how to load the state of a [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) object from an XML file. 
 
 ``` csharp
 //load BarCodeReader from file
 Console.WriteLine("BarCodeReaderSerialization:");
 using (BarCodeReader read = BarCodeReader.ImportFromXml($"{path}readerPdf417.xml"))
 {
-    //set the recognized file and barcode type because they are not stored
+    //set the recognized file because it is not stored
     read.SetBarCodeImage($"{recpath}many_pdf417.png");
+    //set the barcode type because it was not set before saving
     read.BarCodeReadType = DecodeType.Pdf417;
     //initialized data
     Console.WriteLine($"StripFNC:{read.BarcodeSettings.StripFNC}");
-    Console.WriteLine($"MedianSmoothingWindowSize:{read.QualitySettings.XDimension.ToString()}");
+    Console.WriteLine($"XDimension:{read.QualitySettings.XDimension.ToString()}");
     //read
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
     foreach (BarCodeResult result in read.FoundBarCodes)
@@ -54,9 +55,11 @@ using (BarCodeReader read = BarCodeReader.ImportFromXml($"{path}readerPdf417.xml
 
 
 ## **Load and Save Barcode Recognition State from Stream**
-***Aspose.BarCode for .NET*** enables saving the barcode recognition state or loading it from streams using special functions [*ExportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/exporttoxml) and [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/importfromxml), respectively. The target barcode image needs to be set explicitly using the group of properties called [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/methods/setbarcodeimage/index). The following code snippet demonstrates how to save the barcode recognition state and load it from a stream. 
+***Aspose.BarCode for .NET*** enables saving the barcode recognition state or loading it from streams using special functions [*ExportToXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/exporttoxml/#exporttoxml) and [*ImportFromXml(Stream)*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/importfromxml/#importfromxml), respectively. The target barcode image needs to be set explicitly using the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/setbarcodeimage/) method. The following code snippet demonstrates how to save the barcode recognition state and load it from a stream. 
 
 ``` csharp
+MemoryStream ms = new MemoryStream();
+
 //init barcode reader
 using (BarCodeReader read = new BarCodeReader())
 {
@@ -68,16 +71,15 @@ using (BarCodeReader read = new BarCodeReader())
     ms.Position = 0;
 }
 
-//load BarCodeReader from file
+//load BarCodeReader from stream
 Console.WriteLine("BarCodeReaderStreamSerialization:");
 using (BarCodeReader read = BarCodeReader.ImportFromXml(ms))
 {
-    //set the recognized file and barcode type because they are not stored
+    //set the recognized file because it is not stored; the barcode type is restored
     read.SetBarCodeImage($"{recpath}many_pdf417.png");
-    read.BarCodeReadType = DecodeType.Pdf417;
     //initialized data
     Console.WriteLine($"StripFNC:{read.BarcodeSettings.StripFNC}");
-    Console.WriteLine($"MedianSmoothingWindowSize:{read.QualitySettings.XDimension.ToString()}");
+    Console.WriteLine($"XDimension:{read.QualitySettings.XDimension.ToString()}");
     //read
     Console.WriteLine($"Barcodes read: {read.ReadBarCodes().Length}");
     foreach (BarCodeResult result in read.FoundBarCodes)

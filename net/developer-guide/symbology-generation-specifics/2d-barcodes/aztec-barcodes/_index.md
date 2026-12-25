@@ -87,7 +87,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, "çŠ¬Rightç
 ### ***Binary* Encoding Mode**
 The *Binary* mode serves to encode byte streams. If a Unicode character is encountered, an exception is thrown. The code sample below explains how to work with this encoding mode.
 
-<p align="center"><img src="aztecencodemodebytes.png" width="20%" height="20%"></p>  
+<p align="center"><img src="aztecencodemodebinary.png" width="20%" height="20%"></p>  
   
 ``` csharp
 byte[] encodedArr = { 0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9 };
@@ -144,6 +144,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Aztec, codetext))
     gen.Parameters.Barcode.XDimension.Pixels = 15;
     //set encode mode to Extended
     gen.Parameters.Barcode.Aztec.EncodeMode = AztecEncodeMode.Extended;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}AztecEncodeModeExtended.png", BarCodeImageFormat.Png);
 }

@@ -188,9 +188,9 @@ Bar width reduction (BWR) is a method to adjust a graphic design file of a barco
   
 The sample barcodes shown below have been generated with and without applying bar width reduction.
   
-|Barcode Type|Bar Width Reduction 0|Bar Width Reduction 3|  
+|Barcode Type|Bar Width Reduction 0 Pixels|Bar Width Reduction 4 Pixels|  
 | :-: | :-: | :-: |  
-|**Code 128**|<img src="code128barwidthreduction0.png" width="50%" height="50%">|<img src="code128barwidthreduction3.png" width="50%" height="50%">| 
+|**Code 128**|<img src="code128barwidthreduction0.png" width="50%" height="50%">|<img src="code128barwidthreduction4.png" width="50%" height="50%">| 
 |**Data Matrix**|<img src="datamatrixbarwidthreduction0.png" width="50%" height="50%">|<img src="datamatrixbarwidthreduction4.png" width="50%" height="50%">|
   
 The following code example describes how to set bar width reduction.
@@ -200,20 +200,20 @@ The following code example describes how to set bar width reduction.
 //Code 128
 BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.Code128, "ASPOSE");
 gen.Parameters.Barcode.XDimension.Pixels = 10;
-//Code 128 without barwidth rediction
+//Code 128 without bar width reduction
 gen.Parameters.Barcode.BarWidthReduction.Pixels = 0;
 gen.Save($"{path}Code128BarWidthReduction0.png", BarCodeImageFormat.Png);
-//Code 128 with 4 pix barwidth rediction
+//Code 128 with 4 pix bar width reduction
 gen.Parameters.Barcode.BarWidthReduction.Pixels = 4;
 gen.Save($"{path}Code128BarWidthReduction4.png", BarCodeImageFormat.Png);
 
 //DataMatrix
 gen = new BarcodeGenerator(EncodeTypes.DataMatrix, "ASPOSE");
 gen.Parameters.Barcode.XDimension.Pixels = 10;
-//DataMatrix without barwidth rediction
+//DataMatrix without bar width reduction
 gen.Parameters.Barcode.BarWidthReduction.Pixels = 0;
 gen.Save($"{path}DataMatrixBarWidthReduction0.png", BarCodeImageFormat.Png);
-//DataMatrix with 4 pix barwidth rediction
+//DataMatrix with 4 pix bar width reduction
 gen.Parameters.Barcode.BarWidthReduction.Pixels = 4;
 gen.Save($"{path}DataMatrixBarWidthReduction4.png", BarCodeImageFormat.Png);
 

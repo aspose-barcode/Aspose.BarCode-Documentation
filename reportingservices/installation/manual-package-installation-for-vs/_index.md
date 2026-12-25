@@ -27,6 +27,7 @@ Following package folders contain Visual Studio SSRS versions:
 - The **Visual Studio 2017** with **SSRS15.X** version is located in the ***Bin\VS2017SSRS15*** directory.
 - The **Visual Studio 2019** with **SSRS15.X** version is located in the ***Bin\VS2019SSRS15*** directory.
 - The **Visual Studio 2022** with **SSRS16.X** version is located in the ***Bin\VS2022SSRS16*** directory.
+- The **Visual Studio 2026** with **SSRS16.X** version is located in the ***Bin\VS2026SSRS16*** directory.
 
 ## **Locate and copy dll to Reporting Services Extension directory**
 You need to copy proper ***Aspose.BarCode for Reporting Services*** library to Visual Studio Reporting Services Extension directory. Some version of Visual Studios require library copping into two folders because visual component, built by Custom Report Item technology and Custom Code can be run from different folders. You can locate Visual Studio Reporting Services Extension directories by following paths:
@@ -40,6 +41,8 @@ You need to copy proper ***Aspose.BarCode for Reporting Services*** library to V
 - The ***VS 2019 SSRS Custom Code*** folder is located in the ***C:\Program Files (x86)\Microsoft Visual Studio\2019\\{Edition}\Common7\IDE\PrivateAssemblies*** directory.
 - The ***VS 2022 SSRS Extension*** folder is located in the ***C:\Program Files\Microsoft Visual Studio\2022\\{Edition}\Common7\IDE\CommonExtensions\Microsoft\SSRS*** directory.
 - The ***VS 2022 SSRS Custom Code*** folder is located in the ***C:\Program Files\Microsoft Visual Studio\2022\\{Edition}\Common7\IDE\PrivateAssemblies*** directory.
+- The ***VS 2026 SSRS Extension*** folder is located in the ***C:\Program Files\Microsoft Visual Studio\18\\{Edition}\Common7\IDE\CommonExtensions\Microsoft\SSRS*** directory.
+- The ***VS 2026 SSRS Custom Code*** folder is located in the ***C:\Program Files\Microsoft Visual Studio\18\\{Edition}\Common7\IDE\PrivateAssemblies*** directory.
 
 ## **Register Visual Component**
 To use visual component, you need to register it in configuration file ***RSReportDesigner.config*** which is located in Visual Studio Reporting Services Extension directory. You need to add the following rows:
@@ -77,7 +80,7 @@ Add ***FullTrust*** to ***Report_Expressions_Default_Permissions*** to allow Asp
 						<CodeGroup class="FirstMatchCodeGroup" version="1" PermissionSetName="Execution" Description="This code group grants MyComputer code Execution permission. ">
 							<!-- Start config of Aspose.BarCode for Reporting Services-->
 							<CodeGroup class="UnionCodeGroup" version="1" PermissionSetName="FullTrust" Name="BarcodeGenerator" Description="Aspose.BarCode for Reporting Services">
-								<IMembershipCondition class="StrongNameMembershipCondition" version="1" PublicKeyBlob="0x00240000048000009400000006020000002400005253413100040000010001005542E99CECD28842DAD186257B2C7B6AE9B5947E51E0B17B4AC6D8CECD3E01C4D20658C5E4EA1B9A6C8F854B2D796C4FDE740DAC65E834167758CFF283EED1BE5C9A812022B015A902E0B97D4E95569EB8C0971834744E633D9CB4C4A6D8EDA03C12F486E13A1A0CB1AA101AD94943236384CBBF5C679944B994DE9546E493BF"/>
+								<IMembershipCondition class="StrongNameMembershipCondition" version="1" PublicKeyBlob="00240000048000009400000006020000002400005253413100040000010001005542E99CECD28842DAD186257B2C7B6AE9B5947E51E0B17B4AC6D8CECD3E01C4D20658C5E4EA1B9A6C8F854B2D796C4FDE740DAC65E834167758CFF283EED1BE5C9A812022B015A902E0B97D4E95569EB8C0971834744E633D9CB4C4A6D8EDA03C12F486E13A1A0CB1AA101AD94943236384CBBF5C679944B994DE9546E493BF"/>
 							</CodeGroup>
 							<!-- End of config -->
 						</CodeGroup>

@@ -77,6 +77,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix))
     //set encode mode to binary
     gen.SetCodeText(encodedArr);
     gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Binary;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Binary mode";
     gen.Save($"{path}Encoding2DBinary.png", BarCodeImageFormat.Png);
 
@@ -103,6 +104,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DataMatrix))
     //set encode mode to binary
     gen.SetCodeText(encodedArr);
     gen.Parameters.Barcode.DataMatrix.EncodeMode = DataMatrixEncodeMode.Binary;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Binary mode";
     gen.Save($"{path}Encoding2DBinaryStream.png", BarCodeImageFormat.Png);
 
@@ -162,6 +164,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
     gen.Parameters.Barcode.XDimension.Pixels = 8;
     gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Auto;
     gen.SetCodeText("Aspose常に先を行", Encoding.UTF8);
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Aspose常に先を行";
     gen.Save($"{path}Encoding2DUnicodeUTF8.png", BarCodeImageFormat.Png);
 
@@ -172,6 +175,24 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
 ```
 <p align="center"><img src="encoding2dunicodeutf8.png"></p>
 
+### Byte order mark in manually encoded data
+For Unicode encodings, such as UTF-8 and UTF-16, the [SetCodeText](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/setcodetext/) function adds a byte order mark (BOM) before the text. The mark helps the reader detect the encoding, but it takes 3 bytes in UTF-8 and 2 bytes in UTF-16, and some scanners return it as extra characters. To encode the text without it, pass *false* as the third parameter:
+``` csharp
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
+{
+    //the last parameter turns off the byte order mark
+    gen.SetCodeText("Aspose常に先を行", Encoding.UTF8, false);
+
+    using (BarCodeReader reader = new BarCodeReader(gen.GenerateBarCodeImage(), DecodeType.QR))
+        foreach (BarCodeResult result in reader.ReadBarCodes())
+            Console.WriteLine($"CodeText:{result.CodeText}");
+}
+```
+
+***Aspose.BarCode*** detects UTF-8 text with or without the mark. UTF-16 text without the mark is not detected, so keep the mark or decode the text manually with [GetCodeText](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcoderesult/getcodetext/).
+
+Use [SetCodeText](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/setcodetext/) with an encoding only for regular 2D barcodes. The standards of 1D, GS1, and HIBC barcodes do not support such data, and the result may be unpredictable.
+
 ### Encode Unicode data manually in custom encoding
 The example shows how to encode Unicode data manually in ***QR code*** with undetectable [Windows-1253](https://en.wikipedia.org/wiki/Windows-1253) encoding with manual decoding on reader side.
 ``` csharp
@@ -180,6 +201,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR))
     gen.Parameters.Barcode.XDimension.Pixels = 8;
     gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Auto;
     gen.SetCodeText("AsposeΣΑΩ", Encoding.GetEncoding(1253));
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "AsposeΣΑΩ";
     gen.Save($"{path}Encoding2DUnicodeCustom.png", BarCodeImageFormat.Png);
 
@@ -208,6 +230,7 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.QR, textBuilder.G
 {
     gen.Parameters.Barcode.XDimension.Pixels = 8;
     gen.Parameters.Barcode.QR.EncodeMode = QREncodeMode.Extended;
+    gen.Parameters.Barcode.CodeTextParameters.Location = CodeLocation.Below;
     gen.Parameters.Barcode.CodeTextParameters.TwoDDisplayText = "Extended mode";
     gen.Save($"{path}Encoding2DExtended.png", BarCodeImageFormat.Png);
 

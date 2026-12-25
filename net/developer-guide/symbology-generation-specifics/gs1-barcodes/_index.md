@@ -21,6 +21,8 @@ The table below outlines the barcode types that support all GS1 Application Iden
 |---|---|
 |All GS1 Application Identifiers Are Supported|DataBar Expanded, DataBar Expanded Stacked, GS1 Codablock-F, GS1 Code 128, GS1 DataMatrix, GS1 QR Code, UPC-A GS1 DataBar Coupon, UPC-A GS1 Code 128 Coupon|
 |Only GS1AI_01 Is Supported|DataBar OmniDirectional, DataBar Stacked OmniDirectional, DatabarLimited, DataBar Truncated, DataBar Stacked, EAN14, ITF14|
+
+For *ITF14*, pass only the 14 digits of the GTIN, without the "(01)" prefix.
   
 {{% alert color="primary" %}}*If you need any clarifications, feel free to reach out [Aspose Technical Support](/barcode/net/technical-support/): ask your questions at [Aspose.Barcode Forum](https://forum.aspose.com/c/barcode/13) or contact [Aspose Paid Support Helpdesk](https://helpdesk.aspose.com/).*{{% /alert %}}
 
@@ -53,23 +55,70 @@ gen.Save($"{path}Gs1DataMatrixExample.png", BarCodeImageFormat.Png);
   
 <p align="center"><img src="gs1datamatrixexample.png"></p>
   
+## **GS1 Data Validation**
+For most GS1 barcode types, the library checks the data before it generates a barcode and throws an exception, usually [*GS1ValidationException*](https://reference.aspose.com/barcode/net/aspose.barcode.common/gs1validationexception/), if the data is not valid. The [*ValidationLevel*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/gs1parameters/validationlevel/) property sets how strict the check is:
+
+|Validation Level|What Is Checked|
+|---|---|
+|*Syntax*|The format of the text, Application Identifiers, and the length of their values|
+|*Content* (default)|Everything that *Syntax* checks, and also allowed characters, check digits, dates, and other rules for the values|
+
+Use *Syntax* only if you need to encode existing data that does not fully comply with GS1 rules, because other systems may reject such barcodes.
+
+In the following code snippet, the value of AI 17 is not a valid date. With the default level, the library throws an exception; with *Syntax*, it generates the barcode.
+
+{{< highlight csharp>}}
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1Code128))
+{
+    gen.CodeText = "(01)12345678901231(17)261399";
+    try
+    {
+        gen.GenerateBarCodeImage();
+    }
+    catch (Aspose.BarCode.Common.GS1ValidationException e)
+    {
+        Console.WriteLine(e.Message);
+    }
+
+    gen.Parameters.Barcode.GS1.ValidationLevel = GS1ValidationLevel.Syntax;
+    gen.Save($"{path}GS1SyntaxValidation.png", BarCodeImageFormat.Png);
+}
+{{< /highlight >}}
+
+GS1 data in *UPC-A GS1 DataBar Coupon* barcodes is not checked. Validate it yourself with the [*GS1Codetext.Validate*](https://reference.aspose.com/barcode/net/aspose.barcode.complexbarcode/gs1codetext/validate/) method before you generate the barcode.
+
+To check data without generating a barcode or to work with GS1 Digital Links, see [GS1 and GS1 Digital Link](/barcode/net/gs1-digital-link-barcodes/).
+
+## **GS1 QR Code Separators**
+In GS1 barcodes, a separator marks the end of a variable-length element. In alphanumeric mode, the QR Code standard represents the separator as the *%* character, and a *%* in the data as *%%*. Some older scanners do not support this rule and may return *%* instead of the separator.
+
+If your scanner has this problem, set the [*EncodeGS1SeparatorInByteMode*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/encodegs1separatorinbytemode/) property of class [*QrParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/qrparameters/) to *true*. The separators and *%* characters are then encoded in byte mode, with the separator as the byte 0x1D. The default value is *false*. The encoded data stays the same, but the barcode may become larger.
+
+{{< highlight csharp>}}
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1QR, "(10)ASPOSE2001(21)ASPOSE2026"))
+{
+    gen.Parameters.Barcode.QR.EncodeGS1SeparatorInByteMode = true;
+    gen.Save($"{path}GS1QRSeparatorInByteMode.png", BarCodeImageFormat.Png);
+}
+{{< /highlight >}}
+
 ## **GS1 UPC-A Coupon Generation**
-For the *UPC-A* symbology, ***Aspose.BarCode for .NET*** allows generating a barcode label with an additional coupon barcode (*DataBar Expanded* or *GS1 Code128*) placed in the same image. This operation can be also performed by generating two barcodes separately and then combining them in an image using an appropriate graphic library; however, the feature provided by ***Aspose.BarCode for .NET*** facilitates generating such barcodes in a much simpler and faster way.  
+For the *UPC-A* symbology, ***Aspose.BarCode for .NET*** allows generating a barcode label with an additional coupon barcode (*DataBar Expanded Stacked* or *GS1 Code128*) placed in the same image. This operation can be also performed by generating two barcodes separately and then combining them in an image using an appropriate graphic library; however, the feature provided by ***Aspose.BarCode for .NET*** facilitates generating such barcodes in a much simpler and faster way.  
   
 As mentioned above, in ***Aspose.BarCode for .NET***, it is possible to generate two types of coupon barcodes:
-- *UPC-A GS1 DataBar Coupon* that allows combining *UPC-A* and *DataBar Expanded*
+- *UPC-A GS1 DataBar Coupon* that allows combining *UPC-A* and *DataBar Expanded Stacked*
 - *UPC-A GS1 Code 128 Coupon* that allows merging *UPC-A* and *GS1 Code128*
   
 In the library, these two barcode types can be specified by initializing instances of the [*EncodeTypes*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/encodetypes) class using the following fields: ["*UpcaGs1Code128Coupon*"](https://reference.aspose.com/barcode/net/aspose.barcode.generation/encodetypes/fields/upcags1code128coupon) and ["*UpcaGs1DatabarCoupon*"](https://reference.aspose.com/barcode/net/aspose.barcode.generation/encodetypes/fields/upcags1databarcoupon). To generate a barcode with coupon, it is necessary to initialize the [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/properties/codetext) parameter of class [*BarcodeGenerator*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator) using an input string in the following format:  
 <p align="center"><mark>"UPC-A Input Data(Application Identifier)GS1 Barcode Text"</mark></p>  
   
-For example, [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/properties/codetext) can take the following value: "123456789012(8110)ASPOSE". 
+For example, [*CodeText*](https://reference.aspose.com/barcode/net/aspose.barcode.generation/barcodegenerator/properties/codetext) can take the following value: "123456789012(8110)106141416543213500110000". 
   
-Below, the code samples are provided to explain how to generate barcodes with coupons for *UpcaGs1DatabarCoupon* and *UpcaGs1DatabarCoupon* barcode types along with corresponding sample barcode labels.  
+Below, the code samples are provided to explain how to generate barcodes with coupons for *UpcaGs1DatabarCoupon* and *UpcaGs1Code128Coupon* barcode types along with corresponding sample barcode labels.  
   
-### **UPC-A + DataBar Expanded**
+### **UPC-A + DataBar Expanded Stacked**
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1DatabarCoupon, "123456789012(8110)ASPOSE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1DatabarCoupon, "123456789012(8110)106141416543213500110000");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 gen.Save($"{path}Gs1CouponUpcaDatabar.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
@@ -78,7 +127,7 @@ gen.Save($"{path}Gs1CouponUpcaDatabar.png", BarCodeImageFormat.Png);
 
 ### **UPC-A + GS1 Code 128**
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1Code128Coupon, "123456789012(8110)ASPOSE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1Code128Coupon, "123456789012(8110)106141416543213500110000");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 gen.Save($"{path}Gs1CouponUpcaCode128.png", BarCodeImageFormat.Png);
 {{< /highlight >}}
@@ -97,7 +146,7 @@ Sample barcode images provided below have been generated using the *UPC-A GS1 Da
 The following code snippet shows how to modify the size of spacing between coupon barcodes.
     
 {{< highlight csharp>}}
-BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1Code128Coupon, "123456789012(8110)ASPOSE");
+BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.UpcaGs1DatabarCoupon, "123456789012(8110)106141416543213500110000");
 gen.Parameters.Barcode.XDimension.Pixels = 2;
 //set coupon supplement space 30 pixels
 gen.Parameters.Barcode.Coupon.SupplementSpace.Pixels = 30;

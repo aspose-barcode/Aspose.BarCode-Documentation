@@ -398,7 +398,7 @@ using (BarCodeReader read = new BarCodeReader($"{path}ExtGS1CompositeBarMeta.png
     }
 }
 ```
-<p align="center"><img src="extgs1compositebarmeta.png "></p>
+<p align="center"><img src="extgs1compositebarmeta.png"></p>
 
 ## **Read Metadata from DataBar Barcodes with 2D Components**
 To read metadata from *DataBar* barcodes with 2D components, the library provides a group of properties called [*DataBarExtendedParameters*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/databarextendedparameters). This property group includes a special parameter called [*Is2DCompositeComponent*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/databarextendedparameters/properties/is2dcompositecomponent) that is used to enable or disable a 2D component in *DataBar* barcodes.  
@@ -407,7 +407,7 @@ The following code sample illustrates how to get metadata from a sample *DataBar
   
 {{< highlight csharp>}}
 //generate Databar with metadata
-using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "ASPOSE.BARCODE"))
+using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.DatabarExpandedStacked, "(01)12345678901231(21)ASPOSE"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 2;
     gen.Parameters.Barcode.DataBar.Rows = 2;

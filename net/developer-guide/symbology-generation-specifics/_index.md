@@ -52,7 +52,7 @@ In substance, barcode symbologies are similar to file formats, as they define th
 - [**Recognition precision**](#precision). Some 1D barcode types do not include checksum and corresponding controls, and thus it is impossible to verify whether all data contained in a barcode have been recognized and decrypted correctly. Such barcodes have low recognition precision. In contrast, 2D barcodes not only allow recovering partially corrupted data but also have high recognition precision because they provide mechanisms to guarantee that all barcode data have been read properly. 
   
 ### **Supported Barcode Types**
-All barcode type supported in ***Aspose.BarCode for .NET*** are outlined below.
+The barcode types supported in ***Aspose.BarCode for .NET*** are listed below.
   
 <table> 
 <tr> <th></th><th></th> 
@@ -60,19 +60,19 @@ All barcode type supported in ***Aspose.BarCode for .NET*** are outlined below.
 </tr> 
 <tr> <th rowspan="2">1D</th> 
 <th>Numerical Only</th> 
-<td>Code 11, Code 32, Codabar, Databar Omnidirectional, Databar Stacked Omnidirectional, Databar Limited, Databar Truncated, Databar Stacked, EAN 13, EAN 14, EAN 8,
-IATA 2-of-5, Italian Post 25, Interleaved 2-of-5, ISBN ISMN, ISSN, ITF 6, ITF 14, Matrix 2-of-5, MSI, OPC, PatchCode, Pharmacode, PZN, SSCC 14, SSCC 18, 
+<td>Code 11, Code 32, Codabar, DataLogic 2-of-5, Databar Omnidirectional, Databar Stacked Omnidirectional, Databar Limited, Databar Truncated, Databar Stacked, EAN 13, EAN 14, EAN 8,
+IATA 2-of-5, Italian Post 25, Interleaved 2-of-5, ISBN ISMN, ISSN, ITF 6, ITF 14, Matrix 2-of-5, MSI, OPC, PatchCode, Pharmacode, PZN, SCC 14, SSCC 18, 
 Standard 2-of-5, EAN 5, EAN 2, UPC-A, UPC-E, UpcaGs1DatabarCoupon
 </td> 
 </tr> 
 <tr> <th>Alpha-Numeric</th> 
-<td>Code 128, Code 39, Code 93, Code 16K, CodablockF, Databar Expanded, Databar Expanded Stacked, GS1 CodablockF, GS1 Code 128, VIN</td> 
+<td>Code 128, Code 39, Code 93, Code 16K, CodablockF, Databar Expanded, Databar Expanded Stacked, GS1 CodablockF, GS1 Code 128, HIBC Code 39 (LIC, PAS), HIBC Code 128 (LIC, PAS), UpcaGs1Code128Coupon, VIN</td> 
  </tr> 
 <tr> <th colspan ="2" >2D</th> 
-<td>QR Code, Micro QR Code, PDF417, Compact PDF417, Macro PDF417, Micro PDF417, Aztec, DataMatrix, DotCode, GS1 Data Matrix, GS1 QR Code, MaxiCode, DotCode, Han Xin Code</td> 
+<td>QR Code, Micro QR Code, Rectangular Micro QR Code (rMQR), PDF417, Compact PDF417, Macro PDF417, Micro PDF417, Aztec, DataMatrix, MaxiCode, DotCode, Han Xin Code, GS1 Aztec, GS1 Composite Bar (1D and 2D components), GS1 Data Matrix, GS1 DotCode, GS1 Han Xin Code, GS1 Micro PDF417, GS1 QR Code, HIBC Aztec (LIC, PAS), HIBC Data Matrix (LIC, PAS), HIBC QR Code (LIC, PAS)</td> 
  </tr> 
  <tr> <th colspan ="2">Postal</th> 
-<td>Australia Post, Australian Post Parcel, Deutsche Post Identcode, Deutsche Post Leticode, Planet, Postnet, RM4SCC, Singapore Post, Swiss Post Parcel, USPS OneCode</td> 
+<td>Australia Post, Australian Post Parcel, Deutsche Post Identcode, Deutsche Post Leitcode, Dutch KIX, Japan Post, Mailmark, Planet, Postnet, RM4SCC, Singapore Post, Swiss Post Parcel, USPS OneCode</td> 
  </tr> 
 </tr> 
 </table>

@@ -16,7 +16,7 @@ Deploying to http://localhost/reportserver
 Error pvInvalidDefinition : The definition of the report '\xxxx.rdl' is invalid.
 {{< /highlight >}}
 
-VS2017 and VS2019 requires ***dlls***, referenced in Custom Code, placed to ***PrivateAssemblies*** folder. Moreover the ***dlls*** versions **must be the same** as described in assembly references.
+VS2017, VS2019 and VS2026 require ***dlls***, referenced in Custom Code, placed to ***PrivateAssemblies*** folder. Moreover the ***dlls*** versions **must be the same** as described in assembly references.
 <img style="border:1px solid black;" src="deploy_assemblies.png" alt="Deployed assemblies" />
 
 In this way, ***Aspose.BarCode.ReportingServices.dll*** must be placed to both ***SSRS*** and ***PrivateAssemblies*** folders:
@@ -25,6 +25,8 @@ C:\Program Files (x86)\Microsoft Visual Studio\2017\{Edition}\Common7\IDE\Common
 C:\Program Files (x86)\Microsoft Visual Studio\2017\{Edition}\Common7\IDE\PrivateAssemblies
 C:\Program Files (x86)\Microsoft Visual Studio\2019\{Edition}\Common7\IDE\CommonExtensions\Microsoft\SSRS 
 C:\Program Files (x86)\Microsoft Visual Studio\2019\{Edition}\Common7\IDE\PrivateAssemblies
+C:\Program Files\Microsoft Visual Studio\18\{Edition}\Common7\IDE\CommonExtensions\Microsoft\SSRS
+C:\Program Files\Microsoft Visual Studio\18\{Edition}\Common7\IDE\PrivateAssemblies
 {{< /highlight >}}
 
 ## Preview Error with Incorrect Version of the Library
@@ -45,6 +47,10 @@ To fix it, you need to add correct version of the library (***SSRS*** and ***Pri
 <img style="border:1px solid black;" src="incorrectversionreferences.png" alt="References with new version" />
 
 ## Custom Code with the Library Versions Previous to 21.5
+
+{{% alert color="primary" %}} 
+On Power BI Report Server, ***FullTrust*** is also required for later versions of the library. See [Generate Barcodes with Custom Code in Power BI Report Server](/barcode/reportingservices/custom-code-in-power-bi-report-server/).
+{{% /alert %}} 
 
 When you use Custom Code with ***Aspose.BarCode for Reporting Services*** with versions previous to 21.5 you can see absent barcode image in Visual Studio Preview Mode or on SSRS server.
 

@@ -67,8 +67,19 @@ SQL Server Express Editions don't support Custom Report Items technology and acc
 - Microsoft SQL Server 2022 Reporting Services with its latest service pack.
 - Aspose.BarCode for Reporting Services component from ***SSRS2022*** folder.
 
+### **Deploying Reports on Power BI Report Server**
+- Microsoft Power BI Report Server. The configuration is tested with the September 2026 release.
+- Aspose.BarCode for Reporting Services component from ***SSRS2022*** folder.
+
+For configuration steps, see [Power BI Report Server](/barcode/reportingservices/power-bi-report-server/).
+
 ## **Developing Reports with Visual Studio**
 Visual Studio allows to develop RDL-reports, preview them locally or deploy them on SSRS server. For this it needs installed [SQL Server Data Tools](https://docs.microsoft.com/sql/ssdt/download-sql-server-data-tools-ssdt), [Microsoft Reporting Services Projects Extension](https://marketplace.visualstudio.com/items?itemName=ProBITools.MicrosoftReportProjectsforVisualStudio) or [Microsoft Reporting Services Projects 2022](https://marketplace.visualstudio.com/items?itemName=ProBITools.MicrosoftReportProjectsforVisualStudio2022).
+
+### **Developing Reports with Visual Studio 2026**
+- Visual Studio 2026 Community+ Edition with last updates.
+- [Microsoft Reporting Services Projects 2022](https://marketplace.visualstudio.com/items?itemName=ProBITools.MicrosoftReportProjectsforVisualStudio2022).
+- Aspose.BarCode for Reporting Services 26.9 or later, component from ***VS2026SSRS16*** folder.
 
 ### **Developing Reports with Visual Studio 2022**
 Visual Studio 2022 supports development and deploying reports up to SQL Server 2022.

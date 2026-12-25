@@ -256,7 +256,7 @@ Sometimes we need to encode *non GS1* data in *2D* component. For this you can u
 <p align="center"><img src="GS1Composite2D_NotGS1TwoDSupplement.png"></p>
 
 ``` csharp
-//Encode GS1Composite barcode with not GS1 complaint 2D component
+//Encode GS1Composite barcode with not GS1 compliant 2D component
 using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1CompositeBar, "(01)98898765432106(3202)012345|Aspose.Barcode"))
 {
     gen.Parameters.Barcode.XDimension.Pixels = 2;
@@ -322,7 +322,8 @@ using (BarcodeGenerator gen = new BarcodeGenerator(EncodeTypes.GS1CompositeBar, 
     gen.Parameters.Barcode.GS1CompositeBar.LinearComponentType = EncodeTypes.GS1Code128;
     gen.Parameters.Barcode.GS1CompositeBar.AllowOnlyGS1Encoding = false;
 
-    
+    gen.Save($"{path}GS1CompositeMode_0_Letters.png", BarCodeImageFormat.Png);
+}
 ```
 **Punctuation encoding**:
 <p align="center"><img src="GS1CompositeMode_0_Punctuation.png"></p>

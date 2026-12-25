@@ -17,7 +17,7 @@ url: /net/set-target-regions/
 ***Aspose.BarCode for .NET*** enables setting one or many objects of the [*Rectangle*](https://docs.microsoft.com/dotnet/api/system.drawing.rectangle) type to limit target areas for barcode detection. This property allows improving recognition efficiency and avoiding the recognition of irrelevant barcodes placed in the areas out of interest. At the same time, it is necessary to select target regions justifiably because the Aspose library applies heuristic methods to localize regions for barcode recognition; hence, simply enumerating multiple areas can deteriorate reading efficiency.
 
 ## **Set Single Region**
-To set a target region for barcode recognition, it is necessary to define an object of the [*Rectangle*](https://docs.microsoft.com/dotnet/api/system.drawing.rectangle) type using the [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) constructor or the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/setbarcodeimage/methods/1) method.  
+To set a target region for barcode recognition, it is necessary to define an object of the [*Rectangle*](https://docs.microsoft.com/dotnet/api/system.drawing.rectangle) type using the [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) constructor or the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/setbarcodeimage/) method.  
   
 The following code samples illustrate how to set a target recognition region in the source image using the two ways mentioned above.
 
@@ -52,7 +52,7 @@ using (BarCodeReader reader = new BarCodeReader())
 {{< /highlight >}}
 
 ## **Set Multiple Target Regions**
-In cases when it is required to specify several regions for barcode reading in the same source image, developers can define target areas in the same way as for the single region, namely, using the [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) constructor or the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition.barcodereader/setbarcodeimage/methods/1) method.  
+In cases when it is required to specify several regions for barcode reading in the same source image, developers can define target areas in the same way as for the single region, namely, using the [*BarCodeReader*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader) constructor or the [*SetBarCodeImage*](https://reference.aspose.com/barcode/net/aspose.barcode.barcoderecognition/barcodereader/setbarcodeimage/) method.  
   
 The following code snippet explains how to multiple target areas for barcode reading in the source image.
   
